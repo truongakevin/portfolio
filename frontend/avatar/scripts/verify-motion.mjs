@@ -7,8 +7,11 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 // clothing intersections require rendered review in addition to these checks.
 const bytes=await readFile(process.argv[2]||'public/models/kevin.glb');
 const data=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
-const gltf=await new GLTFLoader().parseAsync(data,'');
-assert(gltf.animations.length>=5,'Expected five clips');
+// This Node test evaluates skinning only. Texture rendering is checked in-browser.
+const loader=new GLTFLoader();
+loader.register(()=>({name:'NumericalTestMaterials',loadMaterial:async()=>new THREE.MeshStandardMaterial()}));
+const gltf=await loader.parseAsync(data,'');
+assert(gltf.animations.length===4,'Expected four clips');
 const meshes=[];
 gltf.scene.traverse(o=>{if(o.isSkinnedMesh)meshes.push(o);});
 assert(meshes.length,'Expected skinned geometry');

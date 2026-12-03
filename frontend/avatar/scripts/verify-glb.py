@@ -12,7 +12,7 @@ length, kind = struct.unpack_from('<II', data, 12)
 assert kind == 0x4e4f534a, 'Missing JSON chunk'
 doc = json.loads(data[20:20+length])
 names = {a.get('name') for a in doc.get('animations', [])}
-assert {'idle', 'wave', 'walk', 'dance', 'sleepy'} <= names, f'Missing required clips: {names}'
+assert {'idle', 'wave', 'walk', 'dance'} == names, f'Missing required clips: {names}'
 assert doc.get('skins'), 'No exported skin'
 skinned = [n for n in doc.get('nodes', []) if 'skin' in n and 'mesh' in n]
 assert skinned, 'No mesh bound to skeleton'

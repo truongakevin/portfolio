@@ -21,7 +21,7 @@ is bundled with the frontend's pinned Three.js and esbuild dependencies.
 Astro then copies the generated output into `dist/avatar/`.
 Do not edit generated `public/avatar/` or `dist/avatar/` files.
 
-Before publishing the completed model, require it and all five animation clips:
+Before publishing the completed model, require it and all four animation clips:
 
 ```sh
 node avatar/scripts/check-build.mjs --require-model
@@ -30,25 +30,29 @@ node avatar/scripts/check-build.mjs --require-model
 ## Model assets
 
 Place the final self-contained GLB at `avatar/public/models/kevin.glb`.
-It must contain named `idle`, `wave`, `walk`, `dance`, and `sleepy` clips.
+It must contain named `idle`, `wave`, `walk`, and `dance` clips.
 `src/model-loader.js` centers and scales it for the viewer and uses its actual
 embedded clips. Missing clips disable their buttons rather than faking motion.
-The older rejected procedural model in `src/avatar.js` is retained only as an
-explicitly labeled loading/error fallback, not the accepted replacement.
+The older procedural source is retained for history but is not imported by the
+viewer. Loading and errors never substitute the rejected model. The default
+pose and idle use relaxed arms alongside the body, not hands in pockets.
 
 `public/concept.png` is the approved Animal Crossing / subtle low-poly target.
 The viewer provides orbit/zoom, camera presets, auto rotation, a concept panel,
-five animation controls, pause, and speed. Assets use relative links for `/avatar/`.
+four animation controls, pause, and speed. Assets use relative links for `/avatar/`.
 
 ## Blender source
 
-The replacement is authored directly in Blender, without fal. `blender/build_character.py`
-creates the sculptable reference-based surfaces and static review scene.
-`blender/rig_and_export.py` adds the weighted skeleton, eyelid movement and five actions,
-then exports into `public/models/kevin.glb`. Run these sequentially with Blender 4.3.1
-in background mode (`blender -b -t 4 --python <script>`). The scripts create local
-blend files, logs and renders for review. The approved image guides the character;
-hidden surfaces are interpreted and the result is not an exact reconstruction.
+The original procedural builders in `blender/` are retained for history. Their
+published result was rejected for likeness and is not the replacement pipeline.
+
+The replacement source is maintained in `blender/reconstruction/`. FLUX.3 Klein produced a
+technical T-pose from the approved arms-down reference using a free generation.
+The official Tencent Hunyuan3D-2.1 Space reconstructed the mesh. Blender cleanup,
+materials, skinning and four original animations follow. The final rig returns
+the character to relaxed arms down. The technical T-pose does not replace the
+approved appearance reference. Reconstruction and hidden surfaces remain
+interpretations, not an exact scan. See its README for offline rebuild commands, provenance and remaining limits.
 
 Run `python3 avatar/scripts/verify-glb.py avatar/public/models/kevin.glb` and
 `node avatar/scripts/verify-motion.mjs avatar/public/models/kevin.glb` from frontend

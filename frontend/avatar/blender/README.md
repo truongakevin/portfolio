@@ -1,3 +1,5 @@
+> Historical procedural model, retained for reference. Its five-clip result was rejected for likeness. The active four-clip reconstruction is documented in [reconstruction/README.md](reconstruction/README.md). Do not run these legacy builders to replace the current asset.
+
 # Kevin Blender reconstruction
 
 This is an original, editable Blender reconstruction guided by the approved

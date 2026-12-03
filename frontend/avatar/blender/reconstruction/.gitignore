@@ -1,0 +1,10 @@
+*.blend
+*.blend1
+*.log
+candidate.glb
+projection-atlas.png
+front.png
+three.png
+back.png
+color-*.png
+pose-*.png

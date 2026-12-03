@@ -1,0 +1,28 @@
+{
+  "generator": "Tencent Hunyuan3D-2.1",
+  "input": "FLUX.3 Klein T-pose edit of approved arms-down reference",
+  "parameters": {
+    "model": {
+      "shapegen": "tencent/Hunyuan3D-2.1/hunyuan3d-dit-v2-1",
+      "texgen": "tencent/Hunyuan3D-2.1"
+    },
+    "params": {
+      "caption": null,
+      "steps": 30,
+      "guidance_scale": 5,
+      "seed": 1234,
+      "octree_resolution": 256,
+      "check_box_rembg": true,
+      "num_chunks": 8000
+    },
+    "number_of_faces": 478654,
+    "number_of_vertices": 239325,
+    "time": {
+      "remove background": 0.8911902904510498,
+      "shape generation": 17.17834973335266,
+      "export to trimesh": 0.12971138954162598,
+      "total": 18.20195960998535
+    }
+  },
+  "source": "source.glb"
+}

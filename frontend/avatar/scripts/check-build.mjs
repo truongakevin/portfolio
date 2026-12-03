@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../../public/avatar/',import.meta.url));
 const html=await readFile(`${root}index.html`,'utf8');
 for(const asset of ['index.html','app.js','style.css','concept.png'])assert((await stat(`${root}${asset}`)).size>0,`${asset} missing or empty`);
-for(const motion of ['idle','wave','walk','dance','sleep'])assert(html.includes(`data-pose="${motion}"`),`${motion} control missing`);
+assert.deepEqual([...html.matchAll(/data-pose="([^"]+)"/g)].map(m=>m[1]).sort(),['dance','idle','walk','wave'],'Expected exactly four animation controls');
 for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){
  const path=match[1];
  if(path==='./'||path.startsWith('http')||path.startsWith('#'))continue;
@@ -22,7 +22,8 @@ if(process.argv.includes('--require-model')){
  assert(gltf.meshes?.length,'Model must contain meshes');
  assert(gltf.skins?.length,'Model must contain an articulated skin');
  assert(gltf.nodes?.some(n=>n.skin!==undefined&&n.mesh!==undefined),'No mesh bound to skeleton');
- for(const name of ['idle','wave','walk','dance','sleepy'])assert(gltf.animations?.some(a=>(a.name?.toLowerCase()===name||(name==='sleepy'&&a.name?.toLowerCase()==='sleep'))&&a.channels?.length),`Missing embedded ${name} animation`);
- console.log(`GLB checked: ${gltf.meshes.length} meshes; all five named animations present.`);
+ assert.deepEqual(gltf.animations.map(a=>a.name.toLowerCase()).sort(),['dance','idle','walk','wave'],'Expected exactly the four requested clips');
+ for(const name of ['idle','wave','walk','dance'])assert(gltf.animations.some(a=>a.name.toLowerCase()===name&&a.channels?.length),`Missing embedded ${name} animation`);
+ console.log(`GLB checked: ${gltf.meshes.length} meshes; all four named animations present.`);
 }
-console.log('Avatar build assets, route-relative links, and five animation controls checked.');
+console.log('Avatar build assets, route-relative links, and four animation controls checked.');
