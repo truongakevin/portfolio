@@ -37,7 +37,9 @@ The older procedural source is retained for history but is not imported by the
 viewer. Loading and errors never substitute the rejected model. The default
 pose and idle use relaxed arms alongside the body, not hands in pockets.
 
-`public/concept.png` is the approved Animal Crossing / subtle low-poly target.
+`public/concept.png` is the newly approved front arms-down reference, generated directly
+from Kevin’s original three-quarter concept and adopted on December 3, 2026.
+The prior front derivative is retained in the comparison history.
 The viewer provides orbit/zoom, camera presets, auto rotation, a concept panel,
 four animation controls, pause, and speed. Assets use relative links for `/avatar/`.
 

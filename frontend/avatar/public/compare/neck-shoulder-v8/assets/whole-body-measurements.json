@@ -1,0 +1,292 @@
+{
+  "reference": "adopted reference-front-v7/front-arms-down.png",
+  "baseline_sha256": "c51bdd9293e2c2bc9844b06573ad73cced48ae172616898c245a51edd1ebb9bb",
+  "height_px": 1027,
+  "widths": [
+    {
+      "label": "Hair envelope",
+      "y": 260,
+      "reference": [
+        135,
+        654
+      ],
+      "before": [
+        123,
+        654
+      ],
+      "widths": [
+        519,
+        531
+      ],
+      "endpoint_uncertainty_px": 5,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Visible cheek width",
+      "y": 400,
+      "reference": [
+        246,
+        550
+      ],
+      "before": [
+        247,
+        550
+      ],
+      "widths": [
+        304,
+        303
+      ],
+      "endpoint_uncertainty_px": 8,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Neck skin",
+      "y": 470,
+      "reference": [
+        363,
+        422
+      ],
+      "before": [
+        338,
+        448
+      ],
+      "widths": [
+        59,
+        110
+      ],
+      "endpoint_uncertainty_px": 4,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Outer hood approximate",
+      "y": 510,
+      "reference": [
+        246,
+        540
+      ],
+      "before": [
+        254,
+        539
+      ],
+      "widths": [
+        294,
+        285
+      ],
+      "endpoint_uncertainty_px": 10,
+      "note": "Hood boundary blends into sleeve in model, not a reliable independent width"
+    },
+    {
+      "label": "Upper sleeve envelope",
+      "y": 590,
+      "reference": [
+        214,
+        575
+      ],
+      "before": [
+        210,
+        579
+      ],
+      "widths": [
+        361,
+        369
+      ],
+      "endpoint_uncertainty_px": 6,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Lower sleeve envelope",
+      "y": 680,
+      "reference": [
+        177,
+        611
+      ],
+      "before": [
+        185,
+        605
+      ],
+      "widths": [
+        434,
+        420
+      ],
+      "endpoint_uncertainty_px": 5,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Left lower sleeve",
+      "y": 680,
+      "reference": [
+        177,
+        273
+      ],
+      "before": [
+        188,
+        263
+      ],
+      "widths": [
+        96,
+        75
+      ],
+      "endpoint_uncertainty_px": 8,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Hem excluding sleeves",
+      "y": 755,
+      "reference": [
+        262,
+        529
+      ],
+      "before": [
+        262,
+        530
+      ],
+      "widths": [
+        267,
+        268
+      ],
+      "endpoint_uncertainty_px": 4,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Thigh envelope",
+      "y": 860,
+      "reference": [
+        219,
+        570
+      ],
+      "before": [
+        226,
+        564
+      ],
+      "widths": [
+        351,
+        338
+      ],
+      "endpoint_uncertainty_px": 5,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Calf balloon envelope",
+      "y": 940,
+      "reference": [
+        201,
+        585
+      ],
+      "before": [
+        218,
+        572
+      ],
+      "widths": [
+        384,
+        354
+      ],
+      "endpoint_uncertainty_px": 5,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Left sole",
+      "y": 1050,
+      "reference": [
+        257,
+        366
+      ],
+      "before": [
+        256,
+        369
+      ],
+      "widths": [
+        109,
+        113
+      ],
+      "endpoint_uncertainty_px": 3,
+      "note": "Image span, not anatomical dimension"
+    },
+    {
+      "label": "Right sole",
+      "y": 1050,
+      "reference": [
+        421,
+        532
+      ],
+      "before": [
+        421,
+        534
+      ],
+      "widths": [
+        111,
+        113
+      ],
+      "endpoint_uncertainty_px": 3,
+      "note": "Image span, not anatomical dimension"
+    }
+  ],
+  "vertical_landmarks": [
+    {
+      "label": "Crown",
+      "reference_y": 48,
+      "before_y": 48,
+      "uncertainty_px": 2
+    },
+    {
+      "label": "Chin / neck start",
+      "reference_y": 460,
+      "before_y": 460,
+      "uncertainty_px": 5
+    },
+    {
+      "label": "Neck skin bottom",
+      "reference_y": 485,
+      "before_y": 495,
+      "uncertainty_px": 5
+    },
+    {
+      "label": "Hood shoulder turned lip",
+      "reference_y": 525,
+      "before_y": 510,
+      "uncertainty_px": 10
+    },
+    {
+      "label": "Hoodie hem bottom",
+      "reference_y": 760,
+      "before_y": 774,
+      "uncertainty_px": 4
+    },
+    {
+      "label": "Cuff bottom",
+      "reference_y": 744,
+      "before_y": 758,
+      "uncertainty_px": 5
+    },
+    {
+      "label": "Hand lowest tip",
+      "reference_y": 822,
+      "before_y": 851,
+      "uncertainty_px": 5
+    },
+    {
+      "label": "Crotch split start",
+      "reference_y": 840,
+      "before_y": 846,
+      "uncertainty_px": 10
+    },
+    {
+      "label": "Trouser ankle opening",
+      "reference_y": 997,
+      "before_y": 998,
+      "uncertainty_px": 8
+    },
+    {
+      "label": "Sole top",
+      "reference_y": 1040,
+      "before_y": 1027,
+      "uncertainty_px": 4
+    },
+    {
+      "label": "Sole bottom",
+      "reference_y": 1075,
+      "before_y": 1075,
+      "uncertainty_px": 2
+    }
+  ],
+  "caution": "Approximate image landmarks. Manual edges may be shade-defined. Symmetric-camera reference is generated, not calibrated. Quantities within combined endpoint uncertainty are not meaningful corrections."
+}
