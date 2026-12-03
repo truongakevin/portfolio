@@ -1,0 +1,59 @@
+{
+  "source": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/three-fit-v13/before.glb",
+  "sha256": "073838ffa0cdd04c71b75b35b44b042633bd8211ac11ab96f422e4834a086183",
+  "pose": "idle frame 1",
+  "projection": "orthographic",
+  "ortho_scale": 4.484149932861328,
+  "resolution": [
+    768,
+    1152
+  ],
+  "samples": 16,
+  "views": {
+    "front": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        -0.03892499953508377,
+        -0.0,
+        1.9423500299453735
+      ],
+      "location": [
+        -0.03892499953508377,
+        -12.0,
+        1.9423500299453735
+      ],
+      "file": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/three-fit-v13/before-front.png"
+    },
+    "three": {
+      "yaw": -25.0,
+      "pitch": 6.0,
+      "target": [
+        -0.03527802973985672,
+        0.016450416296720505,
+        1.9423500299453735
+      ],
+      "location": [
+        -5.078915119171143,
+        -10.799664497375488,
+        3.1966915130615234
+      ],
+      "file": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/three-fit-v13/before-three.png"
+    },
+    "side": {
+      "yaw": 90,
+      "pitch": 0,
+      "target": [
+        -2.3834688226929584e-18,
+        -0.03892499953508377,
+        1.9423500299453735
+      ],
+      "location": [
+        12.0,
+        -0.03892499953508377,
+        1.9423500299453735
+      ],
+      "file": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/three-fit-v13/before-side.png"
+    }
+  }
+}

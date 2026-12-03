@@ -48,7 +48,9 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The latest contour-guided hood, lower-pants, and inner-sleeve correction is
+The latest depth-only fit against the generated three-quarter arms-down reference is maintained in `blender/three-fit-v13/`. Before/After controls at the comparison root show the new reference and exact model renders. Hood and lower inner-sleeve residuals remain visible.
+
+The contour-guided hood, lower-pants, and inner-sleeve correction is
 maintained in `blender/contour-fit-v12/`, using v11 as its source. The simplified
 comparison root provides Before/After versions and fresh contour snapshots.
 
@@ -94,8 +96,10 @@ already served files. To roll back an update, redeploy its prior known-good comm
 
 ## Reference comparison
 
-`public/compare/` serves `/avatar/compare/`, with six matched-view comparisons,
-height and width landmarks, and uniform crown-to-sole alignment. The front
-reference is authoritative. Five generated additional views are labeled inferred
-and do not establish hidden geometry. Comparison renders currently document
-model SHA `075ce3fa9141`; they are a fixed audit snapshot, not live model renders.
+`public/compare/` serves the simplified `/avatar/compare/` controls. The current
+`live-v13` snapshot uses exact v12 and v13 model renders, a new generated
+three-quarter arms-down reference, uniform crown-to-sole alignment and the same
+frozen camera for Before/After. Outer contours are segmented silhouettes;
+dashed internal guides are approximate shaded boundaries with about10px uncertainty.
+Front remains available, and its projected silhouette is preserved by this pass.
+Historical comparison directories remain as fixed audit snapshots.

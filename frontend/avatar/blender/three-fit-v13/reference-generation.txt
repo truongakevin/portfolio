@@ -1,0 +1,3 @@
+Built-in image_gen edit, December 3 2026. Input: original reference-three.png.
+Prompt: Recreate the same three-quarter stylized character, changing only both arms and hands: hands out of hoodie pockets, arms relaxed down alongside body, hands visible beside upper thighs. Preserve camera angle, framing, head/body proportions, face, black layered fringe, gray half-zipped hoodie, white shirt, baggy black cargo pants, black/white platform shoes, lighting and background. No text or outlines.
+The generated image is a pose-consistent design target, not a calibrated scan.
