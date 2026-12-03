@@ -1,0 +1,11 @@
+mode,fraction,reference_y,reference_width,model_y,model_width,inner_edge_uncertainty_px
+same_body_row,0,540,51,540,53,10
+same_body_row,0.25,582,71,582,59,10
+same_body_row,0.5,625,91,625,62,10
+same_body_row,0.75,668,95,668,71,10
+same_body_row,1,710,73,710,80,10
+normalized_shoulder_to_cuff,0,540,51,540,53,10
+normalized_shoulder_to_cuff,0.25,582,71,588,59,10
+normalized_shoulder_to_cuff,0.5,625,91,635,64,10
+normalized_shoulder_to_cuff,0.75,668,95,682,76,10
+normalized_shoulder_to_cuff,1,710,73,730,70,10
