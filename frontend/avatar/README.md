@@ -48,7 +48,9 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The latest torso-to-inner-sleeve surface smoothing is maintained in
+The latest four-view contour fit is maintained in `blender/four-fit-v18/`. It adjusts lower-leg drape, hand orientation and head placement, with frozen camera and Before/After overlays for all four views. The hood repair was rejected and is not included.
+
+The preceding torso-to-inner-sleeve surface smoothing is maintained in
 `blender/torso-smoothing-v15/`. It rounds the concave contact channel, with
 textured and uniform-clay before/after close-ups at the comparison root.
 
@@ -106,11 +108,11 @@ already served files. To roll back an update, redeploy its prior known-good comm
 ## Reference comparison
 
 `public/compare/` serves `/avatar/compare/` with front, three-quarter, back and
-front T-pose views. The `live-v17` snapshot uses exact v14 and v15 model renders,
+front T-pose views. The `live-v18` snapshot uses exact v15 and v18 model renders,
 uniform crown-to-sole alignment and a frozen camera per view. The generated
 back and T-pose references are design interpretations derived from the approved
 front and three-quarter images, not calibrated evidence of hidden geometry.
-See `blender/multiview-v17/` for the static pose and contour recipes.
+See `blender/four-fit-v18/` for the corrected static hand pose, contour measurements and rebuild recipes. The initial reference generation remains in `blender/multiview-v17/`.
 
 T-pose uses a landscape canvas so full hands and feet fit. It is a temporary
 render pose and does not alter the viewer's arms-down default or four clips.

@@ -1,0 +1,44 @@
+{
+  "source": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-deploy/frontend/avatar/public/models/kevin.glb",
+  "sha256": "0c0ffcee33900c7d89d72b275a7507406d337ed1a28ec8b72a1c46872138f413",
+  "pose": "idle frame 1",
+  "projection": "orthographic",
+  "ortho_scale": 4.484149932861328,
+  "resolution": [
+    768,
+    1152
+  ],
+  "samples": 16,
+  "views": {
+    "front": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        -0.03892499953508377,
+        -0.0,
+        1.9423500299453735
+      ],
+      "location": [
+        -0.03892499953508377,
+        -12.0,
+        1.9423500299453735
+      ],
+      "file": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/four-fit-v18/before-front.png"
+    },
+    "three": {
+      "yaw": -30,
+      "pitch": 6.0,
+      "target": [
+        -0.033710040152072906,
+        0.019462499767541885,
+        1.9423500299453735
+      ],
+      "location": [
+        -6.00084114074707,
+        -10.315912246704102,
+        3.1966915130615234
+      ],
+      "file": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/four-fit-v18/before-three.png"
+    }
+  }
+}

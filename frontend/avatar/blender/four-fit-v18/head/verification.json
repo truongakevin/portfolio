@@ -1,0 +1,31 @@
+{
+  "source_sha": "0c0ffcee33900c7d89d72b275a7507406d337ed1a28ec8b72a1c46872138f413",
+  "candidate_sha": "d6f17634ed55a57a47195962e5ce66cab3baf7df15a83ecddf4a6201f20ab56e",
+  "idle_full_head_delta_error_max": 2.9802320611338473e-08,
+  "idle_anchored_cloth_position_error_max": 1.1002642352764289e-08,
+  "uv_joint_weights_topology_unchanged": true,
+  "head_rest_pivot_and_all_translation_tracks_offset": true,
+  "inverse_bind_updated": true,
+  "sampled_motion": {
+    "idle": {
+      "rigid_head_core_max_delta_error": 3.3320011010862155e-08,
+      "lower_jaw_mixed_weight_max_delta_error": 0.00021546009387882044,
+      "anchored_idle_cloth_max_animated_pivot_coupling": 0.0015787192387696138
+    },
+    "walk": {
+      "rigid_head_core_max_delta_error": 3.332000911855879e-08,
+      "lower_jaw_mixed_weight_max_delta_error": 0.004768262822698801,
+      "anchored_idle_cloth_max_animated_pivot_coupling": 0.0022552204555766992
+    },
+    "wave": {
+      "rigid_head_core_max_delta_error": 3.3320011154487974e-08,
+      "lower_jaw_mixed_weight_max_delta_error": 4.2073339727462456e-08,
+      "anchored_idle_cloth_max_animated_pivot_coupling": 0.0064432193070231535
+    },
+    "dance": {
+      "rigid_head_core_max_delta_error": 3.332001107366679e-08,
+      "lower_jaw_mixed_weight_max_delta_error": 0.0023213375949273324,
+      "anchored_idle_cloth_max_animated_pivot_coupling": 0.0033892508192696937
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "before_sha256": "0c0ffcee33900c7d89d72b275a7507406d337ed1a28ec8b72a1c46872138f413",
+  "after_sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "topology_materials_uvs_weights_colors_identical": true,
+  "shoe_vertices_identical": 2355,
+  "allowed_animation_track_changes": [
+    [
+      "dance",
+      "head",
+      "translation"
+    ],
+    [
+      "dance",
+      "hand.L",
+      "rotation"
+    ],
+    [
+      "dance",
+      "hand.R",
+      "rotation"
+    ],
+    [
+      "idle",
+      "head",
+      "translation"
+    ],
+    [
+      "idle",
+      "hand.L",
+      "rotation"
+    ],
+    [
+      "idle",
+      "hand.R",
+      "rotation"
+    ],
+    [
+      "walk",
+      "head",
+      "translation"
+    ],
+    [
+      "walk",
+      "hand.L",
+      "rotation"
+    ],
+    [
+      "walk",
+      "hand.R",
+      "rotation"
+    ],
+    [
+      "wave",
+      "head",
+      "translation"
+    ],
+    [
+      "wave",
+      "hand.L",
+      "rotation"
+    ],
+    [
+      "wave",
+      "hand.R",
+      "rotation"
+    ]
+  ],
+  "other_animation_keys_times_and_bind_matrices_identical": true,
+  "head_pivot_translation_and_head_inverse_bind_updated": true,
+  "scope": "Data invariants only. Shape and deformation require rendered review."
+}

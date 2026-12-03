@@ -1,0 +1,123 @@
+{
+  "source_sha256": "033e6062e3b626deda7f7e80dd06f71d79368d38f39fc0c570e95645a6a62ebf",
+  "sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "delta_world": [
+    0.0,
+    0.0,
+    0.25
+  ],
+  "local_head_translation_delta": [
+    0.0,
+    -1.4901170963810842e-08,
+    0.25000001490116164
+  ],
+  "head_translation_track_accessors": [
+    124,
+    186,
+    248,
+    308
+  ],
+  "head_bind_matrix_updated": true,
+  "changes": [
+    {
+      "mesh": "geometry_0",
+      "material": 0,
+      "changed_rest": 13911,
+      "changed_idle": 13911,
+      "idle_changed_bounds": [
+        [
+          -1.0667672157287598,
+          2.270894223708124,
+          -1.3952461458369556
+        ],
+        [
+          1.0084477663040161,
+          3.997421166861535,
+          0.47235075208739197
+        ]
+      ],
+      "max_displacement": 0.25000000000000006,
+      "min_jacobian": 0.999999999999669
+    },
+    {
+      "mesh": "geometry_0",
+      "material": 1,
+      "changed_rest": 490,
+      "changed_idle": 490,
+      "idle_changed_bounds": [
+        [
+          -0.8771024346351624,
+          2.340446617489035,
+          -0.4025512734850245
+        ],
+        [
+          0.8703035116195679,
+          2.7762268245125497,
+          0.22294459451012155
+        ]
+      ],
+      "max_displacement": 0.25,
+      "min_jacobian": 1.0000000000018896
+    },
+    {
+      "mesh": "geometry_0",
+      "material": 3,
+      "changed_rest": 1605,
+      "changed_idle": 1605,
+      "idle_changed_bounds": [
+        [
+          -0.9238072633743286,
+          2.8461316576473115,
+          -1.1635193643527502
+        ],
+        [
+          0.9122170209884644,
+          3.187166099906821,
+          0.06188039141090676
+        ]
+      ],
+      "max_displacement": 0.25,
+      "min_jacobian": 1.00000000000189
+    },
+    {
+      "mesh": "geometry_0",
+      "material": 4,
+      "changed_rest": 1215,
+      "changed_idle": 1215,
+      "idle_changed_bounds": [
+        [
+          -0.8748253583908081,
+          2.340254464904624,
+          -0.5403860615773713
+        ],
+        [
+          0.8703035116195679,
+          2.8221903589764836,
+          0.14231451361948264
+        ]
+      ],
+      "max_displacement": 0.25,
+      "min_jacobian": 1.0000000000018896
+    },
+    {
+      "mesh": "NeckSurface",
+      "material": 7,
+      "changed_rest": 240,
+      "changed_idle": 240,
+      "idle_changed_bounds": [
+        [
+          -0.22499893605709076,
+          2.345813472313436,
+          -0.28500020975736473
+        ],
+        [
+          0.22499893605709076,
+          2.524307241541518,
+          0.08499982451530604
+        ]
+      ],
+      "max_displacement": 0.25,
+      "min_jacobian": 1.0000000000018898
+    }
+  ]
+}

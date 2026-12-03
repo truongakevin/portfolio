@@ -1,0 +1,18 @@
+{
+  "front": {
+    "hand_region_model_to_ref_mean_px_before": 18.910572052001953,
+    "hand_region_model_to_ref_mean_px_after": 6.9743170738220215
+  },
+  "three": {
+    "hand_region_model_to_ref_mean_px_before": 6.942385673522949,
+    "hand_region_model_to_ref_mean_px_after": 10.608752250671387
+  },
+  "back": {
+    "hand_region_model_to_ref_mean_px_before": 15.416340827941895,
+    "hand_region_model_to_ref_mean_px_after": 5.6838154792785645
+  },
+  "tpose": {
+    "hand_region_model_to_ref_mean_px_before": 9.960212707519531,
+    "hand_region_model_to_ref_mean_px_after": 9.960212707519531
+  }
+}

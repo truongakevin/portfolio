@@ -1,0 +1,17 @@
+{
+  "source_sha256": "0c0ffcee33900c7d89d72b275a7507406d337ed1a28ec8b72a1c46872138f413",
+  "candidate_sha256": "d5df9f820a2a89bc1346e3336b99986cb15aa3965edc304f066e57c2ed5ad466",
+  "json_structure_identical": true,
+  "only_hand_rotation_keys_changed": true,
+  "rotation_keys": 728,
+  "mesh_bind_weights_uvs_morphs_unchanged": true,
+  "clips": [
+    "idle",
+    "walk",
+    "wave",
+    "dance"
+  ],
+  "structural_and_motion_tools_passed": true,
+  "visual_motion_review": "wave25, walk18, dance30 viewed in motion-sheet.jpg; hands hang naturally, no new wrist gap observed",
+  "Tpose_static_pose_geometry_unchanged": true
+}

@@ -1,0 +1,46 @@
+{
+  "angle": 18,
+  "changes": [
+    {
+      "clip": "dance",
+      "joint": "hand.L",
+      "keys": 97
+    },
+    {
+      "clip": "dance",
+      "joint": "hand.R",
+      "keys": 97
+    },
+    {
+      "clip": "idle",
+      "joint": "hand.L",
+      "keys": 121
+    },
+    {
+      "clip": "idle",
+      "joint": "hand.R",
+      "keys": 121
+    },
+    {
+      "clip": "walk",
+      "joint": "hand.L",
+      "keys": 49
+    },
+    {
+      "clip": "walk",
+      "joint": "hand.R",
+      "keys": 49
+    },
+    {
+      "clip": "wave",
+      "joint": "hand.L",
+      "keys": 97
+    },
+    {
+      "clip": "wave",
+      "joint": "hand.R",
+      "keys": 97
+    }
+  ],
+  "sha256": "033e6062e3b626deda7f7e80dd06f71d79368d38f39fc0c570e95645a6a62ebf"
+}

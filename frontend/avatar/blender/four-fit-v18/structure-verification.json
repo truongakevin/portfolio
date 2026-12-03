@@ -1,0 +1,14 @@
+{
+  "file": "candidate.glb",
+  "bytes": 6236088,
+  "meshes": 11,
+  "skins": 1,
+  "skinned_mesh_nodes": 11,
+  "clips": [
+    "dance",
+    "idle",
+    "walk",
+    "wave"
+  ],
+  "scope": "structure only, visual review required"
+}
