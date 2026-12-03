@@ -48,7 +48,11 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The latest neck, shoulder placement and sleeve profile correction is maintained
+The latest shoulder and hood adjustment is maintained in `blender/shoulder-hood-v11/`.
+It rebuilds from the same neck intermediate as shape-v10, with farther inward
+shoulder roots and a more prominent folded hood rim.
+
+The neck, shoulder placement and sleeve profile correction is maintained
 in `blender/shape-v10/`, applied after outfit-v6. See `/avatar/compare/shape-v10/`
 for matched before/after overlays and measurements.
 

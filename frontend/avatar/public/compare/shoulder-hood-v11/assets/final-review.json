@@ -1,0 +1,24 @@
+{
+  "sha256": "7997ce98887f4e6a548283c64ba5ce436dd634cd8edb0d2a855c85a79ecbc2c2",
+  "summary": "Shoulder roots are farther inward. The hood fold is broader and projects farther forward over them, with the tall inner peak lowered. Arms remain down in idle; all four animation clips are retained. The reference still has more deliberate folded cloth shapes and different shading.",
+  "table": [
+    [
+      "Left upper sleeve edge x at y540",
+      255,
+      242,
+      255
+    ],
+    [
+      "Left upper sleeve edge x at y565",
+      235,
+      223,
+      237
+    ],
+    [
+      "Forearm envelope width at y680",
+      435,
+      444,
+      417
+    ]
+  ]
+}

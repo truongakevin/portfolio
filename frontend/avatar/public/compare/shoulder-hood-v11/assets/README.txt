@@ -1,0 +1,1 @@
+Before is shape-v10 bcff047. After is shoulder-hood-v11. Measurements are image-space outer silhouette edges, not joint measurements. Uniform height and same camera. Internal hood rim appearance is a visual assessment, not a depth measurement.

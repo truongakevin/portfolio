@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "7997ce98887f4e6a548283c64ba5ce436dd634cd8edb0d2a855c85a79ecbc2c2",
+  "head_position_normal_vertices_identical": 15158,
+  "pants_shoes_lower_position_normal_vertices_identical": 10256,
+  "weights_uv_color_texture_materials_identical": true,
+  "nonarm_animation_data_identical": true,
+  "nonarm_inverse_bind_matrices_identical": true,
+  "clips": [
+    "dance",
+    "idle",
+    "walk",
+    "wave"
+  ],
+  "joint_count": 20
+}
