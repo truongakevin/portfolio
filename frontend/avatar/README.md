@@ -119,3 +119,18 @@ render pose and does not alter the viewer's arms-down default or four clips.
 Outer contours use model alpha and seeded reference segmentation. Inner guides
 are approximate shaded boundaries; the back hood lower fold is manually picked.
 Historical comparison directories remain fixed audit snapshots.
+
+
+## T-pose reference revision v19
+
+`public/compare/live-v19/` is a reference-only revision derived from the approved
+arms-down concept and the previous generated T-pose. The regenerated pose has a
+more compact arm span. It is an inferred technical design reference, not new
+observed anatomical evidence. Current v18 model geometry, arm lengths, rig and
+animations remain unchanged. All other views reuse v18 references and renders.
+
+The comparison opens the T-pose directly at `/avatar/compare/?view=tpose`.
+Its new reference segmentation, contours, metrics and overlays are rebuilt by
+`python3 blender/tpose-reference-v19/build.py`. The original generation, exact
+prompt and provenance are preserved. Historical v17 and v18 audits are unchanged.
+Metric changes caused by the regenerated reference are not model improvements.
