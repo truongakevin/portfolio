@@ -1,0 +1,339 @@
+{
+  "method": "manual visible landmarks, equal crown/sole alignment, totalheight normalization",
+  "uncertainty_pixels": 4,
+  "crotch": "Not reliably visible in either image. Pocket overlap and black inner-leg shading obscure the anatomical crotch; no numerical crotch claim.",
+  "reference_landmarks": {
+    "crown": 48,
+    "eye_lid": 318,
+    "chin": 466,
+    "neckline": 490,
+    "hoodie_hem": 772,
+    "cuff_bottom": 753,
+    "fingertip": 846,
+    "shoe_top": 978,
+    "pants_ankle": 1018,
+    "sole_bottom": 1075
+  },
+  "model_landmarks": {
+    "crown": 48,
+    "eye_lid": 309,
+    "chin": 449,
+    "neckline": 479,
+    "hoodie_hem": 749,
+    "cuff_bottom": 778,
+    "fingertip": 884,
+    "shoe_top": 951,
+    "pants_ankle": 978,
+    "sole_bottom": 1075
+  },
+  "reference_width_endpoints": {
+    "hair_max": [
+      118,
+      650
+    ],
+    "ears_max": [
+      165,
+      609
+    ],
+    "lower_jacket": [
+      264,
+      528
+    ],
+    "upper_chest": [
+      281,
+      511
+    ],
+    "thighs": [
+      243,
+      544
+    ],
+    "calves": [
+      211,
+      566
+    ],
+    "hand_span": [
+      190,
+      598
+    ],
+    "shoe_left": [
+      258,
+      368
+    ]
+  },
+  "model_width_endpoints": {
+    "hair_max": [
+      119,
+      654
+    ],
+    "ears_max": [
+      167,
+      619
+    ],
+    "lower_jacket": [
+      258,
+      531
+    ],
+    "upper_chest": [
+      264,
+      524
+    ],
+    "thighs": [
+      234,
+      554
+    ],
+    "calves": [
+      218,
+      570
+    ],
+    "hand_span": [
+      158,
+      631
+    ],
+    "shoe_left": [
+      247,
+      376
+    ]
+  },
+  "measurements": [
+    {
+      "measure": "eye_lid",
+      "kind": "y_from_crown",
+      "reference_px": 270,
+      "model_px": 261,
+      "reference_fraction_height": 0.2629,
+      "model_fraction_height": 0.25414,
+      "difference_percentage_points_total_height": -0.88,
+      "relative_difference_percent": -3.33
+    },
+    {
+      "measure": "chin",
+      "kind": "y_from_crown",
+      "reference_px": 418,
+      "model_px": 401,
+      "reference_fraction_height": 0.40701,
+      "model_fraction_height": 0.39046,
+      "difference_percentage_points_total_height": -1.66,
+      "relative_difference_percent": -4.07
+    },
+    {
+      "measure": "neckline",
+      "kind": "y_from_crown",
+      "reference_px": 442,
+      "model_px": 431,
+      "reference_fraction_height": 0.43038,
+      "model_fraction_height": 0.41967,
+      "difference_percentage_points_total_height": -1.07,
+      "relative_difference_percent": -2.49
+    },
+    {
+      "measure": "hoodie_hem",
+      "kind": "y_from_crown",
+      "reference_px": 724,
+      "model_px": 701,
+      "reference_fraction_height": 0.70497,
+      "model_fraction_height": 0.68257,
+      "difference_percentage_points_total_height": -2.24,
+      "relative_difference_percent": -3.18
+    },
+    {
+      "measure": "cuff_bottom",
+      "kind": "y_from_crown",
+      "reference_px": 705,
+      "model_px": 730,
+      "reference_fraction_height": 0.68647,
+      "model_fraction_height": 0.71081,
+      "difference_percentage_points_total_height": 2.43,
+      "relative_difference_percent": 3.55
+    },
+    {
+      "measure": "fingertip",
+      "kind": "y_from_crown",
+      "reference_px": 798,
+      "model_px": 836,
+      "reference_fraction_height": 0.77702,
+      "model_fraction_height": 0.81402,
+      "difference_percentage_points_total_height": 3.7,
+      "relative_difference_percent": 4.76
+    },
+    {
+      "measure": "shoe_top",
+      "kind": "y_from_crown",
+      "reference_px": 930,
+      "model_px": 903,
+      "reference_fraction_height": 0.90555,
+      "model_fraction_height": 0.87926,
+      "difference_percentage_points_total_height": -2.63,
+      "relative_difference_percent": -2.9
+    },
+    {
+      "measure": "pants_ankle",
+      "kind": "y_from_crown",
+      "reference_px": 970,
+      "model_px": 930,
+      "reference_fraction_height": 0.9445,
+      "model_fraction_height": 0.90555,
+      "difference_percentage_points_total_height": -3.89,
+      "relative_difference_percent": -4.12
+    },
+    {
+      "measure": "sole_bottom",
+      "kind": "y_from_crown",
+      "reference_px": 1027,
+      "model_px": 1027,
+      "reference_fraction_height": 1.0,
+      "model_fraction_height": 1.0,
+      "difference_percentage_points_total_height": 0.0,
+      "relative_difference_percent": 0.0
+    },
+    {
+      "measure": "hair_max",
+      "kind": "width",
+      "reference_px": 532,
+      "model_px": 535,
+      "reference_fraction_height": 0.51801,
+      "model_fraction_height": 0.52093,
+      "difference_percentage_points_total_height": 0.29,
+      "relative_difference_percent": 0.56
+    },
+    {
+      "measure": "ears_max",
+      "kind": "width",
+      "reference_px": 444,
+      "model_px": 452,
+      "reference_fraction_height": 0.43233,
+      "model_fraction_height": 0.44012,
+      "difference_percentage_points_total_height": 0.78,
+      "relative_difference_percent": 1.8
+    },
+    {
+      "measure": "lower_jacket",
+      "kind": "width",
+      "reference_px": 264,
+      "model_px": 273,
+      "reference_fraction_height": 0.25706,
+      "model_fraction_height": 0.26582,
+      "difference_percentage_points_total_height": 0.88,
+      "relative_difference_percent": 3.41
+    },
+    {
+      "measure": "upper_chest",
+      "kind": "width",
+      "reference_px": 230,
+      "model_px": 260,
+      "reference_fraction_height": 0.22395,
+      "model_fraction_height": 0.25316,
+      "difference_percentage_points_total_height": 2.92,
+      "relative_difference_percent": 13.04
+    },
+    {
+      "measure": "thighs",
+      "kind": "width",
+      "reference_px": 301,
+      "model_px": 320,
+      "reference_fraction_height": 0.29309,
+      "model_fraction_height": 0.31159,
+      "difference_percentage_points_total_height": 1.85,
+      "relative_difference_percent": 6.31
+    },
+    {
+      "measure": "calves",
+      "kind": "width",
+      "reference_px": 355,
+      "model_px": 352,
+      "reference_fraction_height": 0.34567,
+      "model_fraction_height": 0.34275,
+      "difference_percentage_points_total_height": -0.29,
+      "relative_difference_percent": -0.85
+    },
+    {
+      "measure": "hand_span",
+      "kind": "width",
+      "reference_px": 408,
+      "model_px": 473,
+      "reference_fraction_height": 0.39727,
+      "model_fraction_height": 0.46056,
+      "difference_percentage_points_total_height": 6.33,
+      "relative_difference_percent": 15.93
+    },
+    {
+      "measure": "shoe_left",
+      "kind": "width",
+      "reference_px": 110,
+      "model_px": 129,
+      "reference_fraction_height": 0.10711,
+      "model_fraction_height": 0.12561,
+      "difference_percentage_points_total_height": 1.85,
+      "relative_difference_percent": 17.27
+    },
+    {
+      "measure": "head_height",
+      "kind": "length",
+      "reference_px": 418,
+      "model_px": 401,
+      "reference_fraction_height": 0.40701,
+      "model_fraction_height": 0.39046,
+      "difference_percentage_points_total_height": -1.66,
+      "relative_difference_percent": -4.07
+    },
+    {
+      "measure": "body_below_chin",
+      "kind": "length",
+      "reference_px": 609,
+      "model_px": 626,
+      "reference_fraction_height": 0.59299,
+      "model_fraction_height": 0.60954,
+      "difference_percentage_points_total_height": 1.66,
+      "relative_difference_percent": 2.79
+    },
+    {
+      "measure": "jacket_neckline_to_hem",
+      "kind": "length",
+      "reference_px": 282,
+      "model_px": 270,
+      "reference_fraction_height": 0.27459,
+      "model_fraction_height": 0.2629,
+      "difference_percentage_points_total_height": -1.17,
+      "relative_difference_percent": -4.26
+    },
+    {
+      "measure": "hem_to_ankle",
+      "kind": "length",
+      "reference_px": 246,
+      "model_px": 229,
+      "reference_fraction_height": 0.23953,
+      "model_fraction_height": 0.22298,
+      "difference_percentage_points_total_height": -1.66,
+      "relative_difference_percent": -6.91
+    },
+    {
+      "measure": "hand_length",
+      "kind": "length",
+      "reference_px": 93,
+      "model_px": 106,
+      "reference_fraction_height": 0.09056,
+      "model_fraction_height": 0.10321,
+      "difference_percentage_points_total_height": 1.27,
+      "relative_difference_percent": 13.98
+    },
+    {
+      "measure": "footwear_envelope_height",
+      "kind": "length",
+      "reference_px": 97,
+      "model_px": 124,
+      "reference_fraction_height": 0.09445,
+      "model_fraction_height": 0.12074,
+      "difference_percentage_points_total_height": 2.63,
+      "relative_difference_percent": 27.84
+    },
+    {
+      "measure": "footwear_below_trouser_edge",
+      "kind": "length",
+      "reference_px": 57,
+      "model_px": 97,
+      "reference_fraction_height": 0.0555,
+      "model_fraction_height": 0.09445,
+      "difference_percentage_points_total_height": 3.89,
+      "relative_difference_percent": 70.18
+    }
+  ]
+}

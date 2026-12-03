@@ -1,0 +1,423 @@
+{
+  "reference": "references/approved-front.png",
+  "model": "model-front.png",
+  "total_height_px": 1027,
+  "normalization": "equal crown-to-sole height; uniform scale only",
+  "method": "manual per-image anatomical row picks, not identical y rows",
+  "widths": [
+    {
+      "id": "hair_max",
+      "group": "Head",
+      "landmark": "Maximum lateral hair flare",
+      "reference": {
+        "x_left": 118,
+        "x_right": 650,
+        "y": 260,
+        "width_px": 532,
+        "percent_total_height": 51.8
+      },
+      "model": {
+        "x_left": 119,
+        "x_right": 654,
+        "y": 254,
+        "width_px": 535,
+        "percent_total_height": 52.1
+      },
+      "relative_change_percent": 1,
+      "difference_percentage_points_height": 0.3,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "ear_to_ear",
+      "group": "Head",
+      "landmark": "Maximum outer ear span",
+      "reference": {
+        "x_left": 165,
+        "x_right": 609,
+        "y": 365,
+        "width_px": 444,
+        "percent_total_height": 43.2
+      },
+      "model": {
+        "x_left": 167,
+        "x_right": 619,
+        "y": 363,
+        "width_px": 452,
+        "percent_total_height": 44.0
+      },
+      "relative_change_percent": 2,
+      "difference_percentage_points_height": 0.8,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "visible_face_at_eyes",
+      "group": "Head",
+      "landmark": "Visible skin opening between side locks at eye level, not full skull",
+      "reference": {
+        "x_left": 236,
+        "x_right": 554,
+        "y": 334,
+        "width_px": 318,
+        "percent_total_height": 31.0
+      },
+      "model": {
+        "x_left": 238,
+        "x_right": 551,
+        "y": 325,
+        "width_px": 313,
+        "percent_total_height": 30.5
+      },
+      "relative_change_percent": -2,
+      "difference_percentage_points_height": -0.5,
+      "endpoint_uncertainty_px": 6,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "shoulder_sleeve_envelope",
+      "group": "Clothing",
+      "landmark": "Outer sleeve silhouette just below hood, before upper arm narrows",
+      "reference": {
+        "x_left": 244,
+        "x_right": 548,
+        "y": 535,
+        "width_px": 304,
+        "percent_total_height": 29.6
+      },
+      "model": {
+        "x_left": 221,
+        "x_right": 572,
+        "y": 510,
+        "width_px": 351,
+        "percent_total_height": 34.2
+      },
+      "relative_change_percent": 15,
+      "difference_percentage_points_height": 4.6,
+      "endpoint_uncertainty_px": 6,
+      "pose_dependent": true,
+      "interpretation": "visible difference beyond conservative endpoint uncertainty"
+    },
+    {
+      "id": "upper_torso_between_sleeves",
+      "group": "Clothing",
+      "landmark": "Visible inner-sleeve/torso seams at underarm level; less certain shadow-defined edges",
+      "reference": {
+        "x_left": 298,
+        "x_right": 493,
+        "y": 575,
+        "width_px": 195,
+        "percent_total_height": 19.0
+      },
+      "model": {
+        "x_left": 264,
+        "x_right": 524,
+        "y": 555,
+        "width_px": 260,
+        "percent_total_height": 25.3
+      },
+      "relative_change_percent": 33,
+      "difference_percentage_points_height": 6.3,
+      "endpoint_uncertainty_px": 8,
+      "pose_dependent": true,
+      "interpretation": "visible difference beyond conservative endpoint uncertainty"
+    },
+    {
+      "id": "hoodie_lower_torso",
+      "group": "Clothing",
+      "landmark": "Lower torso immediately above ribbed hem, excluding arms",
+      "reference": {
+        "x_left": 264,
+        "x_right": 528,
+        "y": 730,
+        "width_px": 264,
+        "percent_total_height": 25.7
+      },
+      "model": {
+        "x_left": 258,
+        "x_right": 531,
+        "y": 705,
+        "width_px": 273,
+        "percent_total_height": 26.6
+      },
+      "relative_change_percent": 3,
+      "difference_percentage_points_height": 0.9,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "sleeve_max_envelope",
+      "group": "Clothing",
+      "landmark": "Maximum full sleeve-to-sleeve envelope just above cuffs",
+      "reference": {
+        "x_left": 177,
+        "x_right": 609,
+        "y": 704,
+        "width_px": 432,
+        "percent_total_height": 42.1
+      },
+      "model": {
+        "x_left": 163,
+        "x_right": 625,
+        "y": 724,
+        "width_px": 462,
+        "percent_total_height": 45.0
+      },
+      "relative_change_percent": 7,
+      "difference_percentage_points_height": 2.9,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": true,
+      "interpretation": "visible difference beyond conservative endpoint uncertainty"
+    },
+    {
+      "id": "cuff_to_cuff",
+      "group": "Pose",
+      "landmark": "Outer ribbed cuff span",
+      "reference": {
+        "x_left": 190,
+        "x_right": 594,
+        "y": 738,
+        "width_px": 404,
+        "percent_total_height": 39.3
+      },
+      "model": {
+        "x_left": 174,
+        "x_right": 614,
+        "y": 758,
+        "width_px": 440,
+        "percent_total_height": 42.8
+      },
+      "relative_change_percent": 9,
+      "difference_percentage_points_height": 3.5,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": true,
+      "interpretation": "visible difference beyond conservative endpoint uncertainty"
+    },
+    {
+      "id": "trousers_upper",
+      "group": "Clothing",
+      "landmark": "Upper-thigh envelope including top cargo flaps",
+      "reference": {
+        "x_left": 243,
+        "x_right": 545,
+        "y": 805,
+        "width_px": 302,
+        "percent_total_height": 29.4
+      },
+      "model": {
+        "x_left": 233,
+        "x_right": 552,
+        "y": 780,
+        "width_px": 319,
+        "percent_total_height": 31.1
+      },
+      "relative_change_percent": 6,
+      "difference_percentage_points_height": 1.7,
+      "endpoint_uncertainty_px": 5,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "trousers_max",
+      "group": "Clothing",
+      "landmark": "Maximum lower-leg balloon silhouette",
+      "reference": {
+        "x_left": 211,
+        "x_right": 567,
+        "y": 940,
+        "width_px": 356,
+        "percent_total_height": 34.7
+      },
+      "model": {
+        "x_left": 218,
+        "x_right": 570,
+        "y": 900,
+        "width_px": 352,
+        "percent_total_height": 34.3
+      },
+      "relative_change_percent": -1,
+      "difference_percentage_points_height": -0.4,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "left_leg_at_max",
+      "group": "Clothing",
+      "landmark": "Left leg at maximum trouser balloon level",
+      "reference": {
+        "x_left": 211,
+        "x_right": 385,
+        "y": 940,
+        "width_px": 174,
+        "percent_total_height": 16.9
+      },
+      "model": {
+        "x_left": 218,
+        "x_right": 391,
+        "y": 900,
+        "width_px": 173,
+        "percent_total_height": 16.8
+      },
+      "relative_change_percent": -1,
+      "difference_percentage_points_height": -0.1,
+      "endpoint_uncertainty_px": 5,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "right_leg_at_max",
+      "group": "Clothing",
+      "landmark": "Right leg at maximum trouser balloon level",
+      "reference": {
+        "x_left": 398,
+        "x_right": 567,
+        "y": 940,
+        "width_px": 169,
+        "percent_total_height": 16.5
+      },
+      "model": {
+        "x_left": 399,
+        "x_right": 570,
+        "y": 900,
+        "width_px": 171,
+        "percent_total_height": 16.7
+      },
+      "relative_change_percent": 1,
+      "difference_percentage_points_height": 0.2,
+      "endpoint_uncertainty_px": 5,
+      "pose_dependent": false,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "left_palm",
+      "group": "Hands",
+      "landmark": "Projected palm width just below wrist, excludes separated thumb tip",
+      "reference": {
+        "x_left": 192,
+        "x_right": 240,
+        "y": 775,
+        "width_px": 48,
+        "percent_total_height": 4.7
+      },
+      "model": {
+        "x_left": 170,
+        "x_right": 222,
+        "y": 805,
+        "width_px": 52,
+        "percent_total_height": 5.1
+      },
+      "relative_change_percent": 8,
+      "difference_percentage_points_height": 0.4,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": true,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "right_palm",
+      "group": "Hands",
+      "landmark": "Projected palm width just below wrist",
+      "reference": {
+        "x_left": 550,
+        "x_right": 597,
+        "y": 775,
+        "width_px": 47,
+        "percent_total_height": 4.6
+      },
+      "model": {
+        "x_left": 563,
+        "x_right": 615,
+        "y": 805,
+        "width_px": 52,
+        "percent_total_height": 5.1
+      },
+      "relative_change_percent": 11,
+      "difference_percentage_points_height": 0.5,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": true,
+      "interpretation": "small or within endpoint uncertainty; do not prescribe scaling"
+    },
+    {
+      "id": "hand_span",
+      "group": "Pose",
+      "landmark": "Outer palm/finger span across both hands, not arm length",
+      "reference": {
+        "x_left": 190,
+        "x_right": 598,
+        "y": 810,
+        "width_px": 408,
+        "percent_total_height": 39.7
+      },
+      "model": {
+        "x_left": 158,
+        "x_right": 631,
+        "y": 857,
+        "width_px": 473,
+        "percent_total_height": 46.1
+      },
+      "relative_change_percent": 16,
+      "difference_percentage_points_height": 6.3,
+      "endpoint_uncertainty_px": 4,
+      "pose_dependent": true,
+      "interpretation": "visible difference beyond conservative endpoint uncertainty"
+    },
+    {
+      "id": "left_shoe",
+      "group": "Shoes",
+      "landmark": "Maximum sole width",
+      "reference": {
+        "x_left": 258,
+        "x_right": 368,
+        "y": 1052,
+        "width_px": 110,
+        "percent_total_height": 10.7
+      },
+      "model": {
+        "x_left": 247,
+        "x_right": 376,
+        "y": 1045,
+        "width_px": 129,
+        "percent_total_height": 12.6
+      },
+      "relative_change_percent": 17,
+      "difference_percentage_points_height": 1.9,
+      "endpoint_uncertainty_px": 3,
+      "pose_dependent": false,
+      "interpretation": "visible difference beyond conservative endpoint uncertainty"
+    },
+    {
+      "id": "right_shoe",
+      "group": "Shoes",
+      "landmark": "Maximum sole width",
+      "reference": {
+        "x_left": 417,
+        "x_right": 531,
+        "y": 1052,
+        "width_px": 114,
+        "percent_total_height": 11.1
+      },
+      "model": {
+        "x_left": 412,
+        "x_right": 542,
+        "y": 1045,
+        "width_px": 130,
+        "percent_total_height": 12.7
+      },
+      "relative_change_percent": 14,
+      "difference_percentage_points_height": 1.6,
+      "endpoint_uncertainty_px": 3,
+      "pose_dependent": false,
+      "interpretation": "visible difference beyond conservative endpoint uncertainty"
+    }
+  ],
+  "cautions": [
+    "Upper torso boundaries are shaded seam picks, not isolated mesh segmentation. Treat their magnitude as approximate.",
+    "Hand/cuff/sleeve envelope combines geometry and resting pose.",
+    "Hair and ear widths are close; do not uniformly widen the head.",
+    "Small deltas inside endpoint uncertainty do not support scaling changes."
+  ]
+}

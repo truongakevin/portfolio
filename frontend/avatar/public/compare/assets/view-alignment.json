@@ -1,0 +1,168 @@
+{
+  "image_size": [
+    768,
+    1152
+  ],
+  "authority": "approved-front only; other views generated interpretations",
+  "method": "Anchor equal total height and midpoint of combined shoe sole silhouette. Apply uniform scale only, no width warping.",
+  "views": [
+    {
+      "id": "approved-front",
+      "reference": "references/approved-front.png",
+      "model": "model-front.png",
+      "generated_inferred": false,
+      "recommended_model_yaw_degrees": 0,
+      "reference_anchors": {
+        "crown_y": 48,
+        "sole_y": 1075,
+        "foot_midpoint_x": 395
+      },
+      "model_anchors": {
+        "crown_y": 48,
+        "sole_y": 1074,
+        "foot_midpoint_x": 393.5
+      },
+      "uniform_model_to_reference_transform": {
+        "scale": 1.0009746588693957,
+        "translate_x": 1.116471734892798,
+        "translate_y": -0.04678362573099548,
+        "formula": "x_ref=scale*x_model+translate_x; y_ref=scale*y_model+translate_y"
+      },
+      "anchor_uncertainty_pixels": 4
+    },
+    {
+      "id": "three-quarter-left",
+      "reference": "references/three-quarter-left.png",
+      "model": "model-three-left-30.png",
+      "generated_inferred": true,
+      "recommended_model_yaw_degrees": 30,
+      "reference_anchors": {
+        "crown_y": 61,
+        "sole_y": 1079,
+        "foot_midpoint_x": 374
+      },
+      "model_anchors": {
+        "crown_y": 48,
+        "sole_y": 1074,
+        "foot_midpoint_x": 385.0
+      },
+      "uniform_model_to_reference_transform": {
+        "scale": 0.9922027290448343,
+        "translate_x": -7.998050682261237,
+        "translate_y": 13.374269005847964,
+        "formula": "x_ref=scale*x_model+translate_x; y_ref=scale*y_model+translate_y"
+      },
+      "anchor_uncertainty_pixels": 4
+    },
+    {
+      "id": "left-profile",
+      "reference": "references/left-profile.png",
+      "model": "model-left-profile-75.png",
+      "generated_inferred": true,
+      "recommended_model_yaw_degrees": 75,
+      "reference_anchors": {
+        "crown_y": 61,
+        "sole_y": 1073,
+        "foot_midpoint_x": 353
+      },
+      "model_anchors": {
+        "crown_y": 48,
+        "sole_y": 1074,
+        "foot_midpoint_x": 376.0
+      },
+      "uniform_model_to_reference_transform": {
+        "scale": 0.98635477582846,
+        "translate_x": -17.869395711500943,
+        "translate_y": 13.654970760233937,
+        "formula": "x_ref=scale*x_model+translate_x; y_ref=scale*y_model+translate_y"
+      },
+      "anchor_uncertainty_pixels": 4
+    },
+    {
+      "id": "rear-three-quarter",
+      "reference": "references/rear-three-quarter.png",
+      "model": "model-rear-three.png",
+      "generated_inferred": true,
+      "recommended_model_yaw_degrees": 135,
+      "reference_anchors": {
+        "crown_y": 54,
+        "sole_y": 1065,
+        "foot_midpoint_x": 376
+      },
+      "model_anchors": {
+        "crown_y": 48,
+        "sole_y": 1074,
+        "foot_midpoint_x": 380.5
+      },
+      "uniform_model_to_reference_transform": {
+        "scale": 0.9853801169590644,
+        "translate_x": 1.062865497076018,
+        "translate_y": 6.701754385964932,
+        "formula": "x_ref=scale*x_model+translate_x; y_ref=scale*y_model+translate_y"
+      },
+      "anchor_uncertainty_pixels": 4
+    },
+    {
+      "id": "rear",
+      "reference": "references/rear.png",
+      "model": "model-rear.png",
+      "generated_inferred": true,
+      "recommended_model_yaw_degrees": 180,
+      "reference_anchors": {
+        "crown_y": 58,
+        "sole_y": 1079,
+        "foot_midpoint_x": 396
+      },
+      "model_anchors": {
+        "crown_y": 48,
+        "sole_y": 1074,
+        "foot_midpoint_x": 393.5
+      },
+      "uniform_model_to_reference_transform": {
+        "scale": 0.9951267056530214,
+        "translate_x": 4.417641325536067,
+        "translate_y": 10.233918128654977,
+        "formula": "x_ref=scale*x_model+translate_x; y_ref=scale*y_model+translate_y"
+      },
+      "anchor_uncertainty_pixels": 4
+    },
+    {
+      "id": "right-three-quarter",
+      "reference": "references/right-three-quarter.png",
+      "model": "model-three-right-30.png",
+      "generated_inferred": true,
+      "recommended_model_yaw_degrees": -30,
+      "reference_anchors": {
+        "crown_y": 49,
+        "sole_y": 1085,
+        "foot_midpoint_x": 418
+      },
+      "model_anchors": {
+        "crown_y": 48,
+        "sole_y": 1074,
+        "foot_midpoint_x": 402.0
+      },
+      "uniform_model_to_reference_transform": {
+        "scale": 1.0097465886939572,
+        "translate_x": 12.081871345029242,
+        "translate_y": 0.5321637426900452,
+        "formula": "x_ref=scale*x_model+translate_x; y_ref=scale*y_model+translate_y"
+      },
+      "anchor_uncertainty_pixels": 4
+    }
+  ],
+  "camera_notes": {
+    "three-quarter-left": "30 degrees closer than45; estimated20..35, head/body not perfectly camera-consistent",
+    "right-three-quarter": "-30 closer than-45; estimated-25..-40",
+    "left-profile": "75 closer than true90; full near eye and front zipper remain visible; estimated65..80",
+    "rear-three-quarter": "135 is usable; estimate135..145, no calibrated camera",
+    "rear": "180 plausible, but rear hairstyle/pockets are fabricated by image generator"
+  },
+  "drift": [
+    "Generated left/right front-three views are not exact mirrored views: central sweep, hood opening and pocket arrangement shift.",
+    "Generated rear hair invents a tall central hanging lock and different layered nape. It is not evidence of the approved hidden geometry.",
+    "Rear cargo pockets and cuffs are invented and do not maintain the exact approved front placement.",
+    "All inferred views show different shoe top visibility/sole perspective from zero-pitch orthographic model.",
+    "Never infer numerical geometry corrections exclusively from generated side/rear views."
+  ]
+}

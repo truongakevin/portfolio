@@ -1,0 +1,110 @@
+[
+  {
+    "id": "front",
+    "label": "Front",
+    "authority": true,
+    "reference": "reference-front.png",
+    "model": "model-front.png",
+    "referenceAnchor": [
+      395,
+      48,
+      1075
+    ],
+    "modelAnchor": [
+      393.5,
+      48,
+      1074
+    ],
+    "note": "Approved appearance reference. Straight-front orthographic model, idle frame 1."
+  },
+  {
+    "id": "left-three",
+    "label": "Left three-quarter",
+    "authority": false,
+    "reference": "reference-left-three.png",
+    "model": "model-left-three.png",
+    "referenceAnchor": [
+      374,
+      61,
+      1079
+    ],
+    "modelAnchor": [
+      385.0,
+      48,
+      1074
+    ],
+    "note": "Generated interpretation. Model camera: 30°. Estimated reference angle: 20° to 35°. Head and body perspective are not fully consistent."
+  },
+  {
+    "id": "side",
+    "label": "Side",
+    "authority": false,
+    "reference": "reference-side.png",
+    "model": "model-side.png",
+    "referenceAnchor": [
+      353,
+      61,
+      1073
+    ],
+    "modelAnchor": [
+      376.0,
+      48,
+      1074
+    ],
+    "note": "Generated interpretation. Model camera: 75°. The visible near eye and front zipper suggest 65° to 80°, rather than a true 90° profile."
+  },
+  {
+    "id": "rear-three",
+    "label": "Rear three-quarter",
+    "authority": false,
+    "reference": "reference-rear-three.png",
+    "model": "model-rear-three.png",
+    "referenceAnchor": [
+      376,
+      54,
+      1065
+    ],
+    "modelAnchor": [
+      380.5,
+      48,
+      1074
+    ],
+    "note": "Generated interpretation. Model camera: 135°. Estimated reference angle: 135° to 145°; the camera is not calibrated."
+  },
+  {
+    "id": "rear",
+    "label": "Rear",
+    "authority": false,
+    "reference": "reference-rear.png",
+    "model": "model-rear.png",
+    "referenceAnchor": [
+      396,
+      58,
+      1079
+    ],
+    "modelAnchor": [
+      393.5,
+      48,
+      1074
+    ],
+    "note": "Generated interpretation. Model camera: 180°. The rear hairstyle and pocket arrangement were invented by the image generator."
+  },
+  {
+    "id": "right-three",
+    "label": "Right three-quarter",
+    "authority": false,
+    "reference": "reference-right-three.png",
+    "model": "model-right-three.png",
+    "referenceAnchor": [
+      418,
+      49,
+      1085
+    ],
+    "modelAnchor": [
+      402.0,
+      48,
+      1074
+    ],
+    "note": "Generated interpretation. Model camera: −30°. Estimated reference angle: −25° to −40°."
+  }
+]
