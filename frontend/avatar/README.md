@@ -46,7 +46,10 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The replacement source is maintained in `blender/reconstruction/`. FLUX.3 Klein produced a
+The current reviewed geometry and animation rebuild are maintained in
+`blender/proportions-v3/`, reusing the corrected rest source in
+`blender/refinement-v2/`. The original reconstruction recipe remains in
+`blender/reconstruction/` for provenance. FLUX.3 Klein produced a
 technical T-pose from the approved arms-down reference using a free generation.
 The official Tencent Hunyuan3D-2.1 Space reconstructed the mesh. Blender cleanup,
 materials, skinning and four original animations follow. The final rig returns
@@ -69,3 +72,11 @@ Verify live HTML, JS, CSS, and GLB responses and the full mobile browser flow.
 The existing deployment uses rsync without deletion. To withdraw the new route,
 archive its server directory explicitly; reverting source alone will not remove
 already served files. To roll back an update, redeploy its prior known-good commit.
+
+## Reference comparison
+
+`public/compare/` serves `/avatar/compare/`, with six matched-view comparisons,
+height and width landmarks, and uniform crown-to-sole alignment. The front
+reference is authoritative. Five generated additional views are labeled inferred
+and do not establish hidden geometry. Comparison renders currently document
+model SHA `075ce3fa9141`; they are a fixed audit snapshot, not live model renders.

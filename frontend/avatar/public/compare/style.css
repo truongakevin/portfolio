@@ -3,3 +3,4 @@
 .width-group{font-size:14px;margin:24px 0 0}.width-reading{white-space:normal!important;min-width:100px;max-width:165px;font-size:12px;line-height:1.4}
 #width-study td:first-child{min-width:100px}#width-study th:last-child,#width-study td:last-child{text-align:left}
 .width-summary{font-size:14px;line-height:1.7;padding:14px 16px;border-left:3px solid #879d79;background:#f1f2e9;margin-top:20px}
+.latest-image{display:block;width:100%;height:auto;margin:18px 0;border-radius:10px}.latest-note{color:#5a695c;font-size:14px;line-height:1.6}#latest-correction h2{font-size:24px;letter-spacing:-.6px;margin:8px 0}

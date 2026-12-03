@@ -2,8 +2,10 @@
 
 `source.glb` is the reviewed rest-geometry input for the revised rig. It includes
 continuous neck and tee surfaces, a smoothed lower jaw and skin boundary, split
-hoodie pockets, corrected shoe caps, and shorter rounded hands. It preserves the
-approved reference proportions. The earlier reconstruction pipeline is retained
+hoodie pockets, corrected shoe caps, and shorter rounded hands. Its proportions
+remain under review against the approved reference; the matched-view audit
+identifies remaining silhouette and height differences. The earlier
+reconstruction pipeline is retained
 in `../reconstruction` for provenance, not as the current export recipe.
 
 The source was assembled from separately reviewed geometry, shoe, and hand

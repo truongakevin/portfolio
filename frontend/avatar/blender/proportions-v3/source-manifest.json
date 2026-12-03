@@ -1,0 +1,24 @@
+{
+  "source": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/proportions-v3/source-original.glb",
+  "sha256": "5046cfe294d0816b3582f75c5082182dbc30df242c2d4b43adb368aee045ec8f",
+  "mesh_names": [
+    "geometry_0",
+    "HoodiePocket.L",
+    "HoodiePocket.R",
+    "NeckSurface",
+    "Platform sole -1",
+    "Platform sole 1",
+    "PocketOpening.L",
+    "PocketOpening.R",
+    "Thin foxing stripe -1",
+    "Thin foxing stripe 1",
+    "UpperTeeSurface"
+  ],
+  "bone_count": 20,
+  "clips": [
+    "idle",
+    "wave",
+    "walk",
+    "dance"
+  ]
+}

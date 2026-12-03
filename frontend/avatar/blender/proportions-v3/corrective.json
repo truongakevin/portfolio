@@ -1,0 +1,11 @@
+{
+  "name": "WaveSleeveRelax",
+  "region": "right sleeve only, rest x0.80..1.49",
+  "max_posed_displacement": 0.07500000000000001,
+  "active_vertices": 611,
+  "weight_other_clips": 0,
+  "wave_endpoints": [
+    0,
+    0
+  ]
+}

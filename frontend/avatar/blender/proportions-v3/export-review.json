@@ -1,0 +1,28 @@
+{
+  "candidate_sha256": "bf6def4149a6da7d041f8be05dac941581edc9bb68e56fa1937b12618d8d89d2",
+  "actions": [
+    "dance_geometry_0.001",
+    "dance_Kevin_Rig",
+    "idle_geometry_0.001",
+    "idle_Kevin_Rig",
+    "walk_geometry_0.001",
+    "walk_Kevin_Rig",
+    "wave_geometry_0.001",
+    "wave_Kevin_Rig"
+  ],
+  "meshes": [
+    "HoodiePocket.L",
+    "HoodiePocket.R",
+    "NeckSurface",
+    "Platform sole -1",
+    "Platform sole 1",
+    "PocketOpening.L",
+    "PocketOpening.R",
+    "Thin foxing stripe -1",
+    "Thin foxing stripe 1",
+    "UpperTeeSurface",
+    "geometry_0.001",
+    "Icosphere"
+  ],
+  "renders": "exported-{idle,wave,walk,dance}-{front,three,side}.png"
+}

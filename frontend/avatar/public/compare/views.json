@@ -15,7 +15,7 @@
       48,
       1074
     ],
-    "note": "Approved appearance reference. Straight-front orthographic model, idle frame 1."
+    "note": "Approved appearance reference. Before-correction model, straight-front orthographic, idle frame 1."
   },
   {
     "id": "left-three",
@@ -33,7 +33,7 @@
       48,
       1074
     ],
-    "note": "Generated interpretation. Model camera: 30°. Estimated reference angle: 20° to 35°. Head and body perspective are not fully consistent."
+    "note": "Generated interpretation. Before-correction camera: 30°. Estimated reference angle: 20° to 35°. Head and body perspective are not fully consistent."
   },
   {
     "id": "side",
@@ -51,7 +51,7 @@
       48,
       1074
     ],
-    "note": "Generated interpretation. Model camera: 75°. The visible near eye and front zipper suggest 65° to 80°, rather than a true 90° profile."
+    "note": "Generated interpretation. Before-correction camera: 75°. The visible near eye and front zipper suggest 65° to 80°, rather than a true 90° profile."
   },
   {
     "id": "rear-three",
@@ -69,7 +69,7 @@
       48,
       1074
     ],
-    "note": "Generated interpretation. Model camera: 135°. Estimated reference angle: 135° to 145°; the camera is not calibrated."
+    "note": "Generated interpretation. Before-correction camera: 135°. Estimated reference angle: 135° to 145°; the camera is not calibrated."
   },
   {
     "id": "rear",
@@ -87,7 +87,7 @@
       48,
       1074
     ],
-    "note": "Generated interpretation. Model camera: 180°. The rear hairstyle and pocket arrangement were invented by the image generator."
+    "note": "Generated interpretation. Before-correction camera: 180°. The rear hairstyle and pocket arrangement were invented by the image generator."
   },
   {
     "id": "right-three",
@@ -105,6 +105,6 @@
       48,
       1074
     ],
-    "note": "Generated interpretation. Model camera: −30°. Estimated reference angle: −25° to −40°."
+    "note": "Generated interpretation. Before-correction camera: −30°. Estimated reference angle: −25° to −40°."
   }
 ]

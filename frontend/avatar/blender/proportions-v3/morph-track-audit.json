@@ -1,0 +1,26 @@
+{
+  "dance": {
+    "min": 0,
+    "max": 0,
+    "first": 0,
+    "last": 0
+  },
+  "idle": {
+    "min": 0,
+    "max": 0,
+    "first": 0,
+    "last": 0
+  },
+  "walk": {
+    "min": 0,
+    "max": 0,
+    "first": 0,
+    "last": 0
+  },
+  "wave": {
+    "min": 0,
+    "max": 1.0,
+    "first": 0,
+    "last": 0
+  }
+}
