@@ -37,3 +37,6 @@ public/fonts/Rowdies
 
 # unpublished local drafts
 /drafts/
+
+# Avatar studio build output (source lives in frontend/avatar)
+/frontend/public/avatar/

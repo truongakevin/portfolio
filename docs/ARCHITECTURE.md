@@ -29,6 +29,9 @@ No real environment file or TikTok archive data is committed.
 ## Public routes
 
 - Frontend: `https://kevinatruong.com/`
+- Mini Kevin avatar studio: `https://kevinatruong.com/avatar/`. Maintained source
+  is `frontend/avatar`; the frontend build emits its static output to `dist/avatar`.
+  See `frontend/avatar/README.md` for model and animation validation.
 - Contact backend: `https://kevinatruong.com/api/contact`
 - Spotify data: `https://kevinatruong.com/api/spotify/data`
 - TikTok backend: `https://kevinatruong.com/api/tiktok`
