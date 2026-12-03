@@ -48,7 +48,12 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The latest depth-only fit against the generated three-quarter arms-down reference is maintained in `blender/three-fit-v13/`. Before/After controls at the comparison root show the new reference and exact model renders. Hood and lower inner-sleeve residuals remain visible.
+The latest lower inner-sleeve correction is maintained in `blender/hood-sleeve-v14/`.
+The comparison root shows fresh front and three-quarter before/after overlays,
+with guides tracked on the actual mesh. Hood repair remains unresolved; failed
+hood variants were excluded from the published asset.
+
+The preceding depth-only fit against the generated three-quarter arms-down reference is maintained in `blender/three-fit-v13/`. Before/After controls at the comparison root show the new reference and exact model renders. Hood and lower inner-sleeve residuals remain visible.
 
 The contour-guided hood, lower-pants, and inner-sleeve correction is
 maintained in `blender/contour-fit-v12/`, using v11 as its source. The simplified
@@ -97,9 +102,9 @@ already served files. To roll back an update, redeploy its prior known-good comm
 ## Reference comparison
 
 `public/compare/` serves the simplified `/avatar/compare/` controls. The current
-`live-v13` snapshot uses exact v12 and v13 model renders, a new generated
+`live-v14` snapshot uses exact v13 and v14 model renders, a new generated
 three-quarter arms-down reference, uniform crown-to-sole alignment and the same
 frozen camera for Before/After. Outer contours are segmented silhouettes;
 dashed internal guides are approximate shaded boundaries with about10px uncertainty.
-Front remains available, and its projected silhouette is preserved by this pass.
+Both front and three-quarter remain available. The latest pass fits the lower inner sleeve in both views.
 Historical comparison directories remain as fixed audit snapshots.
