@@ -2,6 +2,7 @@ import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {createGLBAvatar} from '../src/model-loader.js';
 
 // Export smoke test for the actual asset. Visual likeness, foot sliding and
 // clothing intersections require rendered review in addition to these checks.
@@ -44,4 +45,20 @@ for(const clip of gltf.animations){
   results.push({clip:clip.name,duration:clip.duration,sampledMaxMovement:maxMovement,bounds:size.toArray()});
   mixer.stopAllAction();mixer.uncacheRoot(gltf.scene);
 }
-console.log(JSON.stringify({skinnedMeshes:meshes.length,results,scope:'sampled numerical deformation only'},null,2));
+// Exercise the viewer's actual clip transitions. The wave-only sleeve
+// correction must disappear after crossfading to any other motion.
+const avatar=createGLBAvatar(gltf);
+const morphMeshes=meshes.filter(m=>m.morphTargetInfluences?.length);
+assert(morphMeshes.length,'Expected the localized sleeve correction');
+const largestMorph=()=>Math.max(...morphMeshes.flatMap(m=>m.morphTargetInfluences.map(Math.abs)));
+let clock=0;
+avatar.update(clock);
+for(const next of ['idle','walk','dance']){
+  avatar.setPose('wave');avatar.update(clock+=1);
+  assert(largestMorph()>.5,'Wave sleeve correction did not activate');
+  avatar.setPose(next);avatar.update(clock+=1);
+  assert(largestMorph()<1e-5,`Sleeve correction leaked into ${next}`);
+}
+console.log(JSON.stringify({skinnedMeshes:meshes.length,results,
+  sleeveTransitions:'wave correction activates and resets for idle, walk, dance',
+  scope:'sampled numerical deformation and transition checks, visual review required'},null,2));

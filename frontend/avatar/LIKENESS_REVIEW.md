@@ -1,67 +1,64 @@
-# Avatar acceptance review
+# Avatar visual review
 
-Kevin's December 3 correction supersedes the original five-animation brief.
-The published first model is not accepted as a close likeness.
-Kevin subsequently approved the FLUX.3 Klein arms-down image as the active
-reference. It is now `public/concept.png`; the earlier target is preserved as
-`references/original-concept.png`. Do not mix rejected model renders into the
-conditioning references.
+## Reference and scope
 
-## Current requirements
+The approved appearance target is `public/concept.png`, the arms-down image.
+The original hands-in-pockets concept is historical. Kevin has not accepted the
+3D model as a close likeness. His latest feedback rejected both its appearance
+and movement. Passing controls, export gates, or deformation checks does not
+establish visual acceptance.
 
-- Use the approved concept at `public/concept.png` as the appearance target.
-- Default to relaxed arms alongside the body. Do not default to hands in pockets.
-- Exactly four animation choices: idle, walking, wave, dance.
-- Keep the large rounded head, tired eyelids, no nose or brows, small o mouth,
-  black textured fringe with soft outward flares, gray full-zip hoodie halfway
-  zipped over a white tee, baggy black cargo pants and black/white platform shoes.
-- Free fal image tools are authorized for technical references. No paid generation.
-- A temporary T-pose input is permitted for reconstruction and rigging. The
-  visible default remains relaxed arms down, matching the approved reference.
+The visible default is relaxed arms alongside the body. There are exactly four
+clips: idle, walk, wave, and dance. The character keeps the gray half-zipped
+full-zip hoodie, white tee, baggy black cargos, platform black/white shoes,
+textured fringe, tired eyes, no brows or nose, and small O mouth.
 
-## Visual review before the next release
+## Revised model and rig
 
-Use equal-height, similarly angled reference and candidate images. A working rig
-or passing build does not establish likeness. Compare:
+- Continuous neck and tee surfaces replace broken generated neckline geometry.
+- Lower-jaw smoothing and skin cleanup reduce mottling and the jagged under-ear boundary.
+- Split hoodie pockets restore the diagonal pocket openings.
+- Rounded white toe caps are confined to the front, with black canvas behind.
+- Hands are modestly shortened and rounded while preserving the thumb gap and wrist.
+- Arm pivots follow sleeve centers and the wave palm faces outward.
+- Wave raises, greets, and lowers; dance keeps the arms relaxed below shoulder height.
+- Walking uses separate stance/swing paths and garment bones to preserve trouser volume.
 
-1. Hair: layered silhouette and fringe, without oversized raised leaf clumps or
-   cap intersections. Preserve rear scalp coverage.
-2. Hoodie: broad cloth silhouette and recognizable hood, without balloon sleeves
-   or pointed collar-like folds. Keep continuous zipper and white shirt opening.
-3. Pants: baggy cloth with asymmetric folds and varied pockets, rather than
-   straight columns of identical rectangular panels.
-4. Shoes: black canvas upper and visible crossed white laces, white cap confined
-   to the front, thick platform sole.
-5. Face and proportions: preserve large head, check visible face area, eye/mouth
-   placement and cheek outline against the approved image.
+The earlier isolated calf inflation was not carried into this revision.
+Overall clothing dimensions stay close to the approved front silhouette.
 
-After the static comparison, inspect all four clips for shoulder deformation,
-cloth intersections, foot grounding, loop seams and readable gestures. Then check
-rotation, playback, narrow layouts and the deployed asset hash. Record remaining
-visible mismatches explicitly. Do not describe structural checks as visual proof.
+## Export verification
 
-## Current reconstruction review
+Review must use the exported GLB, not only the Blender scene. Two material bugs
+were caught during roundtrip checks: constant colors multiplied by inherited
+vertex colors, and a merge selecting a temporary mask instead of the actual
+Color attribute. Constant and baked-texture material corners must retain white
+multipliers where appropriate, and active/render color names must be preserved.
 
-The T-pose Hunyuan reconstruction replaces the original procedural geometry.
-Reviewed front, side and rear renders plus browser idle, wave, walk, dance,
-rotation and pause at a narrow viewport. The default arms are relaxed.
-Build, four-clip structure gate and sampled skinning checks pass.
+The current rig source is `blender/refinement-v2`. Its source GLB contains the
+reviewed surface corrections before the animation rebuild. The historical
+`blender/reconstruction` pipeline is preserved for provenance.
 
-This revision is for review, not a claim of near-identical likeness. Remaining
-differences include flatter soles, simplified hands, smaller clothing details,
-and small color boundaries near the hairline, ear, hem and footwear. Rear
-geometry is inferred. Walking is conservative because the generated crotch
-contains a narrow connecting surface.
+## Remaining visual limits
 
-## Platform and face refinement
+This is a revised preview, not a claim of near-identical likeness. Hair still has
+smoother, more rounded clumps than the reference's broad low-poly planes. Cargo
+pockets remain simplified and similarly stacked. Hands and laces are simplified.
+Rear geometry is inferred from a front reference. The small inner-leg connector
+still stretches during walking, and the gait uses flat feet without toe roll.
 
-Added rounded platform soles and black foxing, flattened the generated mouth
-into a graphic O, cleaned the neckline and hem, and bent the wave elbow beside
-the head. Walking amplitude is reduced to improve the inner-leg seam; dance
-uses alternating lower wrist targets. A pole change that pinched the elbows
-was rejected. Matched front/side renders and narrow browser playback confirmed
-these improvements. Audit maxima: idle 1.70x, walk 2.29x, wave 1.86x, dance 2.25x.
+Before release, inspect actual front, side, and back playback for material
+regressions, silhouette collapse, foot contact, shoulder deformation, and loop
+transitions. Then verify the phone layout, controls, four-clip export, and live
+asset hash. Keep these visual limits distinct from numerical test results.
 
-Remaining likeness work: clothing is slimmer than the concept, cargo details
-are simplified, and small neck recess shadows remain. The platform shape is
-now present; finger and shoe-upper detail remain approximate.
+## Verification of this revision
+
+Reviewed actual exported GLB reimport renders for all four clips from front,
+three-quarter, and side views. Browser checks at 390 by 844 verified visible
+controls, rotation, pause, and clip switching with correct materials. The
+localized wave-sleeve corrective improves the raised elbow; a fold remains
+visible from the side. A numerical test using the actual viewer loader confirms
+the corrective activates during wave and resets after switching to idle, walk,
+or dance. Build, asset gate, four-clip structure, skinning, and Astro checks pass
+(the project retains seven existing hints).

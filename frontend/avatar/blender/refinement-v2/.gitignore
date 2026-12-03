@@ -1,0 +1,4 @@
+candidate*
+*.log
+contact-audit.json
+source-manifest.json

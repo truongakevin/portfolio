@@ -1,0 +1,25 @@
+{
+  "source_sha256": "30b02331c5f11a92e96387633e63f183148f7a85bf7e8aea6341f8aee1493bb2",
+  "shoes": {
+    "active_color_preserved": "Color",
+    "render_color_preserved": "Color",
+    "non_shoe_colors_unchanged": true,
+    "affected_faces": 1374,
+    "affected_corners": 3558,
+    "cap_rear_center_y": -0.365,
+    "cap_rear_edge_y": -0.43,
+    "preserved_laces_after_y": -0.245,
+    "atlas": 2048
+  },
+  "hands": {
+    "changed_vertices": 916,
+    "max_displacement": 0.09238445651504962,
+    "distal_length_reduction": 0.18,
+    "wrist_anchor_abs_x": 1.64,
+    "rounding_max": 0.025,
+    "weights_unchanged": true,
+    "non_hand_coordinates_unchanged": true,
+    "vertex_order_unchanged": true
+  },
+  "glb_sha256": "5046cfe294d0816b3582f75c5082182dbc30df242c2d4b43adb368aee045ec8f"
+}

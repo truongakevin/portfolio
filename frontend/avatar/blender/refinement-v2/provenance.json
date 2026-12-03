@@ -1,0 +1,25 @@
+{
+  "source": "source.glb",
+  "sha256": "5046cfe294d0816b3582f75c5082182dbc30df242c2d4b43adb368aee045ec8f",
+  "mesh_names": [
+    "geometry_0",
+    "HoodiePocket.L",
+    "HoodiePocket.R",
+    "NeckSurface",
+    "Platform sole -1",
+    "Platform sole 1",
+    "PocketOpening.L",
+    "PocketOpening.R",
+    "Thin foxing stripe -1",
+    "Thin foxing stripe 1",
+    "UpperTeeSurface"
+  ],
+  "bone_count": 20,
+  "clips": [
+    "idle",
+    "wave",
+    "walk",
+    "dance"
+  ],
+  "output_sha256": "075ce3fa9141266dfe7f3f4b369d588ce29e5065054e9e2863fdf04f3422463f"
+}
