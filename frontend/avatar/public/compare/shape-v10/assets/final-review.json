@@ -1,0 +1,135 @@
+{
+  "sha256": "bcff047aa321f0f8937ff6792f211a9715bc96d618498a3daa4fac3075641484",
+  "summary": "Sleeve roots moved inward, sleeves now bulge before gathering into higher cuffs. Lower-trouser widths are unchanged from the previous outfit model. The final neck is visibly narrower without the earlier chin-edge chips. Hood drape, pouch details, hand shape, hair facets and material likeness remain approximate. The collar still reads as a broad open socket around the smaller neck.",
+  "neck": {
+    "y470": {
+      "reference": [
+        363,
+        422
+      ],
+      "before": [
+        338,
+        448
+      ],
+      "candidate": [
+        360,
+        427
+      ]
+    },
+    "lower_skin_y": {
+      "reference": 485,
+      "before": 495,
+      "candidate": 488
+    },
+    "endpoint_uncertainty_px": 4,
+    "height_uncertainty_px": 5
+  },
+  "sleeve_normalized": [
+    {
+      "fraction": 0,
+      "y": 540,
+      "outer": 242,
+      "inner": 302,
+      "width": 60
+    },
+    {
+      "fraction": 0.25,
+      "y": 582,
+      "outer": 214,
+      "inner": 288,
+      "width": 74
+    },
+    {
+      "fraction": 0.5,
+      "y": 625,
+      "outer": 195,
+      "inner": 274,
+      "width": 79
+    },
+    {
+      "fraction": 0.75,
+      "y": 668,
+      "outer": 175,
+      "inner": 262,
+      "width": 87
+    },
+    {
+      "fraction": 1,
+      "y": 710,
+      "outer": 194,
+      "inner": 260,
+      "width": 66
+    }
+  ],
+  "sleeve_inner_points": [
+    [
+      302,
+      540
+    ],
+    [
+      289,
+      580
+    ],
+    [
+      275,
+      620
+    ],
+    [
+      264,
+      660
+    ],
+    [
+      260,
+      680
+    ],
+    [
+      260,
+      710
+    ]
+  ],
+  "manual_uncertainty": "Inner seams \u00b110px plus outer edge\u00b15px; silhouette3-6px. Cuff/hand y \u00b15px. Not exact dimension prescriptions.",
+  "table": [
+    [
+      "Visible neck width y470",
+      "~59",
+      "~110",
+      "~67"
+    ],
+    [
+      "Left sleeve root outer x y540",
+      "~256",
+      "~226",
+      "242"
+    ],
+    [
+      "Normalized sleeve midpoint width",
+      "~91",
+      "~64",
+      "79"
+    ],
+    [
+      "Cuff bottom y",
+      "~744",
+      "~758",
+      "~740"
+    ],
+    [
+      "Fingertip y",
+      "~822",
+      "~851",
+      "~832"
+    ],
+    [
+      "Thigh outer envelope",
+      "348",
+      "338",
+      "338"
+    ],
+    [
+      "Calf outer envelope",
+      "384",
+      "354",
+      "354"
+    ]
+  ]
+}

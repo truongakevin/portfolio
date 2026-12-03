@@ -48,7 +48,11 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The current bounded hoodie and pants volume pass is maintained in
+The latest neck, shoulder placement and sleeve profile correction is maintained
+in `blender/shape-v10/`, applied after outfit-v6. See `/avatar/compare/shape-v10/`
+for matched before/after overlays and measurements.
+
+The bounded hoodie and pants volume pass is maintained in
 `blender/outfit-v6/`, applied to the face-cleanup release. It preserves the
 arms-down default and four animation clips. Hood reconstruction remains pending.
 

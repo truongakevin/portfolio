@@ -1,0 +1,25 @@
+{
+  "source_sha256": "c51bdd9293e2c2bc9844b06573ad73cced48ae172616898c245a51edd1ebb9bb",
+  "candidate_sha256": "ff81b160614830c58042a8d81c745678c8c6cf61b6a1e33523b1f9bc722cdd8e",
+  "modified": [
+    {
+      "mesh": "geometry_0",
+      "material": 2,
+      "vertices_changed": 175,
+      "max_displacement": 0.039999961853027344
+    },
+    {
+      "mesh": "NeckSurface",
+      "material": 7,
+      "vertices_changed": 420,
+      "max_displacement": 0.09455202519893646
+    },
+    {
+      "mesh": "UpperTeeSurface",
+      "material": 11,
+      "vertices_changed": 231,
+      "max_displacement": 0.039999961853027344
+    }
+  ],
+  "joints_animations_materials": "definitions unchanged"
+}
