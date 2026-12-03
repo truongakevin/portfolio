@@ -1,0 +1,49 @@
+{
+  "source_sha256": "e47ad8b9aa06a2006b25a8d695d3bb06f1ecfc6441c21f44ea42e138952244ee",
+  "candidate_sha256": "c51bdd9293e2c2bc9844b06573ad73cced48ae172616898c245a51edd1ebb9bb",
+  "modified": [
+    {
+      "mesh": "geometry_0",
+      "material": 0,
+      "vertices_changed": 8094,
+      "max_displacement": 0.10912658274173737
+    },
+    {
+      "mesh": "geometry_0",
+      "material": 2,
+      "vertices_changed": 15,
+      "max_displacement": 0.025359390303492546
+    },
+    {
+      "mesh": "HoodiePocket.L",
+      "material": 6,
+      "vertices_changed": 91,
+      "max_displacement": 0.06443171948194504
+    },
+    {
+      "mesh": "HoodiePocket.R",
+      "material": 6,
+      "vertices_changed": 91,
+      "max_displacement": 0.0646168440580368
+    },
+    {
+      "mesh": "PocketOpening.L",
+      "material": 9,
+      "vertices_changed": 168,
+      "max_displacement": 0.05826106667518616
+    },
+    {
+      "mesh": "PocketOpening.R",
+      "material": 9,
+      "vertices_changed": 168,
+      "max_displacement": 0.05869803577661514
+    },
+    {
+      "mesh": "UpperTeeSurface",
+      "material": 11,
+      "vertices_changed": 198,
+      "max_displacement": 0.0394258089363575
+    }
+  ],
+  "joints_animations_materials": "definitions unchanged"
+}

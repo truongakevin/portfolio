@@ -1,0 +1,12 @@
+{
+  "sha256": "c51bdd9293e2c2bc9844b06573ad73cced48ae172616898c245a51edd1ebb9bb",
+  "head_vertices_and_normals_unchanged": 11795,
+  "non_geometry_accessors_identical": true,
+  "scene_and_animation_definitions_identical": true,
+  "clips": [
+    "dance",
+    "idle",
+    "walk",
+    "wave"
+  ]
+}

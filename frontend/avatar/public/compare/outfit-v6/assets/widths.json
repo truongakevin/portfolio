@@ -1,0 +1,112 @@
+{
+  "height_px": 1027,
+  "uncertainty": "manual reference/seams \u00b16 to8px per endpoint, silhouette alpha \u00b12px. Ankle row mixes cuff/shoe occlusion, not anatomical ankle. No original three-quarter width ratios.",
+  "rows": [
+    {
+      "label": "Torso seams (uncertain)",
+      "y": 590,
+      "reference": [
+        296,
+        494
+      ],
+      "before": [
+        264,
+        525
+      ],
+      "candidate": [
+        258,
+        532
+      ],
+      "widths_px": [
+        198,
+        261,
+        274
+      ]
+    },
+    {
+      "label": "Hem (exclude sleeves)",
+      "y": 755,
+      "reference": [
+        264,
+        528
+      ],
+      "before": [
+        262,
+        530
+      ],
+      "candidate": [
+        262,
+        530
+      ],
+      "widths_px": [
+        264,
+        268,
+        268
+      ]
+    },
+    {
+      "label": "Thigh envelope",
+      "y": 860,
+      "reference": [
+        228,
+        556
+      ],
+      "before": [
+        232,
+        558
+      ],
+      "candidate": [
+        226,
+        564
+      ],
+      "widths_px": [
+        328,
+        326,
+        338
+      ]
+    },
+    {
+      "label": "Lower trouser balloon",
+      "y": 940,
+      "reference": [
+        211,
+        566
+      ],
+      "before": [
+        220,
+        570
+      ],
+      "candidate": [
+        218,
+        572
+      ],
+      "widths_px": [
+        355,
+        350,
+        354
+      ]
+    },
+    {
+      "label": "Ankle region envelope",
+      "y": 990,
+      "reference": [
+        243,
+        549
+      ],
+      "before": [
+        245,
+        546
+      ],
+      "candidate": [
+        245,
+        546
+      ],
+      "widths_px": [
+        306,
+        301,
+        301
+      ]
+    }
+  ],
+  "candidate_sha256": "c51bdd9293e2c2bc9844b06573ad73cced48ae172616898c245a51edd1ebb9bb"
+}

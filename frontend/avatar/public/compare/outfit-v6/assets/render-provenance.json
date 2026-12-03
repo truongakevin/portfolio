@@ -1,0 +1,26 @@
+{
+  "before": {
+    "source": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/surface-v4/candidate.glb",
+    "sha256": "e47ad8b9aa06a2006b25a8d695d3bb06f1ecfc6441c21f44ea42e138952244ee"
+  },
+  "candidate": {
+    "source": "/Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/outfit-v6/candidate.glb",
+    "sha256": "c51bdd9293e2c2bc9844b06573ad73cced48ae172616898c245a51edd1ebb9bb"
+  },
+  "camera": {
+    "projection": "orthographic",
+    "scale": 4.48415,
+    "pitch": 0,
+    "yaw": [
+      0,
+      -30,
+      90
+    ],
+    "original_comparison": "same facing side, approximate camera and different elbow pose; not bitmap mirrored",
+    "resolution": [
+      768,
+      1152
+    ],
+    "pose": "idle frame 1"
+  }
+}

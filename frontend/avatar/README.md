@@ -46,7 +46,11 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The current face color and normal cleanup is maintained in `blender/surface-v4/`
+The current bounded hoodie and pants volume pass is maintained in
+`blender/outfit-v6/`, applied to the face-cleanup release. It preserves the
+arms-down default and four animation clips. Hood reconstruction remains pending.
+
+The face color and normal cleanup is maintained in `blender/surface-v4/`
 and is applied after the geometry and animation rebuild maintained in
 `blender/proportions-v3/`, reusing the corrected rest source in
 `blender/refinement-v2/`. The original reconstruction recipe remains in

@@ -1,0 +1,85 @@
+{
+  "method": "Uniform crown-to-sole 1027px; shoes combined midpoint at x395; no independent XY scale, no head fitting. Full image no crop. Model alpha threshold127. Original manual endpoints approx\u00b15px; three-quarter pose and camera unmatched.",
+  "transforms": {
+    "derived-front.png": {
+      "crown": 48,
+      "sole": 1075,
+      "foot_midpoint": 395,
+      "uniform_scale": 1.0,
+      "translate": [
+        0.0,
+        0.0
+      ]
+    },
+    "original-three-quarter.png": {
+      "crown": 68,
+      "sole": 1425,
+      "foot_midpoint": 512,
+      "uniform_scale": 0.7568165070007369,
+      "translate": [
+        7.509948415622716,
+        -3.463522476050109
+      ]
+    },
+    "before-front.png": {
+      "crown": 48,
+      "sole": 1074,
+      "foot_midpoint": 393.5,
+      "uniform_scale": 1.0009746588693957,
+      "translate": [
+        1.116471734892798,
+        -0.04678362573099548
+      ]
+    },
+    "candidate-front.png": {
+      "crown": 48,
+      "sole": 1074,
+      "foot_midpoint": 393.5,
+      "uniform_scale": 1.0009746588693957,
+      "translate": [
+        1.116471734892798,
+        -0.04678362573099548
+      ]
+    },
+    "before-three.png": {
+      "crown": 48,
+      "sole": 1074,
+      "foot_midpoint": 402.0,
+      "uniform_scale": 1.0009746588693957,
+      "translate": [
+        -7.391812865497059,
+        -0.04678362573099548
+      ]
+    },
+    "candidate-three.png": {
+      "crown": 48,
+      "sole": 1074,
+      "foot_midpoint": 402.0,
+      "uniform_scale": 1.0009746588693957,
+      "translate": [
+        -7.391812865497059,
+        -0.04678362573099548
+      ]
+    },
+    "before-side.png": {
+      "crown": 48,
+      "sole": 1074,
+      "foot_midpoint": 378.0,
+      "uniform_scale": 1.0009746588693957,
+      "translate": [
+        16.63157894736844,
+        -0.04678362573099548
+      ]
+    },
+    "candidate-side.png": {
+      "crown": 48,
+      "sole": 1074,
+      "foot_midpoint": 378.0,
+      "uniform_scale": 1.0009746588693957,
+      "translate": [
+        16.63157894736844,
+        -0.04678362573099548
+      ]
+    }
+  }
+}
