@@ -52,3 +52,16 @@ differences include flatter soles, simplified hands, smaller clothing details,
 and small color boundaries near the hairline, ear, hem and footwear. Rear
 geometry is inferred. Walking is conservative because the generated crotch
 contains a narrow connecting surface.
+
+## Platform and face refinement
+
+Added rounded platform soles and black foxing, flattened the generated mouth
+into a graphic O, cleaned the neckline and hem, and bent the wave elbow beside
+the head. Walking amplitude is reduced to improve the inner-leg seam; dance
+uses alternating lower wrist targets. A pole change that pinched the elbows
+was rejected. Matched front/side renders and narrow browser playback confirmed
+these improvements. Audit maxima: idle 1.70x, walk 2.29x, wave 1.86x, dance 2.25x.
+
+Remaining likeness work: clothing is slimmer than the concept, cargo details
+are simplified, and small neck recess shadows remain. The platform shape is
+now present; finger and shoe-upper detail remain approximate.
