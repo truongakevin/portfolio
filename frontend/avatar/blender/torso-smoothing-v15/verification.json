@@ -1,0 +1,14 @@
+{
+  "sha256": "0c0ffcee33900c7d89d72b275a7507406d337ed1a28ec8b72a1c46872138f413",
+  "animation_keys_exactly_identical": true,
+  "original_bones_nodes_bind_matrices_unchanged": true,
+  "head_position_normal_vertices_identical": 15158,
+  "shoe_position_normal_vertices_identical": 2355,
+  "original_weights_uvs_colors_identical": true,
+  "clips": [
+    "dance",
+    "idle",
+    "walk",
+    "wave"
+  ]
+}

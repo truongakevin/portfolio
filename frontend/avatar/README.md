@@ -48,7 +48,11 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The latest lower inner-sleeve correction is maintained in `blender/hood-sleeve-v14/`.
+The latest torso-to-inner-sleeve surface smoothing is maintained in
+`blender/torso-smoothing-v15/`. It rounds the concave contact channel, with
+textured and uniform-clay before/after close-ups at the comparison root.
+
+The preceding lower inner-sleeve correction is maintained in `blender/hood-sleeve-v14/`.
 The comparison root shows fresh front and three-quarter before/after overlays,
 with guides tracked on the actual mesh. Hood repair remains unresolved; failed
 hood variants were excluded from the published asset.
@@ -102,7 +106,7 @@ already served files. To roll back an update, redeploy its prior known-good comm
 ## Reference comparison
 
 `public/compare/` serves the simplified `/avatar/compare/` controls. The current
-`live-v14` snapshot uses exact v13 and v14 model renders, a new generated
+`live-v15` snapshot uses exact v14 and v15 model renders, a new generated
 three-quarter arms-down reference, uniform crown-to-sole alignment and the same
 frozen camera for Before/After. Outer contours are segmented silhouettes;
 dashed internal guides are approximate shaded boundaries with about10px uncertainty.
