@@ -79,7 +79,9 @@ export function createGLBAvatar(gltf,{height=3.7,maxWidth=3.8,maxDepth=3}={}) {
 
 export async function loadGLBAvatar(url='models/kevin.glb') {
   // Fetch explicitly so an absent asset can be distinguished from invalid data.
-  const response=await fetch(url);
+  // The model keeps a stable URL across revisions. Revalidate it so returning
+  // visitors see the current asset instead of a heuristically cached version.
+  const response=await fetch(url,{cache:'no-cache'});
   if(!response.ok){const error=new Error(response.status===404?'No GLB file is installed yet.':`GLB request failed (HTTP ${response.status}).`);error.code=response.status===404?'MODEL_MISSING':'MODEL_FETCH_FAILED';throw error;}
   const data=await response.arrayBuffer();
   const loader=new GLTFLoader();
