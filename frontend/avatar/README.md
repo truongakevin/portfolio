@@ -48,7 +48,11 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The latest shoulder and hood adjustment is maintained in `blender/shoulder-hood-v11/`.
+The latest contour-guided hood, lower-pants, and inner-sleeve correction is
+maintained in `blender/contour-fit-v12/`, using v11 as its source. The simplified
+comparison root provides Before/After versions and fresh contour snapshots.
+
+The shoulder and hood adjustment is maintained in `blender/shoulder-hood-v11/`.
 It rebuilds from the same neck intermediate as shape-v10, with farther inward
 shoulder roots and a more prominent folded hood rim.
 

@@ -1,0 +1,47 @@
+{
+  "sha256": "f75986970349c419029679c613372abb88a4938eb5fe3739d3c6b6c8849dd0c5",
+  "changes": [
+    {
+      "mesh": "geometry_0",
+      "material": 0,
+      "changed": 7782,
+      "max_displacement": 0.09449770966149398,
+      "min_jacobian": 0.4125956715747223
+    },
+    {
+      "mesh": "geometry_0",
+      "material": 4,
+      "changed": 397,
+      "max_displacement": 0.0650335805010847,
+      "min_jacobian": 0.8805862483774868
+    },
+    {
+      "mesh": "HoodiePocket.L",
+      "material": 6,
+      "changed": 61,
+      "max_displacement": 0.014029937411906335,
+      "min_jacobian": 0.9234230523039919
+    },
+    {
+      "mesh": "HoodiePocket.R",
+      "material": 6,
+      "changed": 62,
+      "max_displacement": 0.012133412611462169,
+      "min_jacobian": 0.890593869253912
+    },
+    {
+      "mesh": "PocketOpening.L",
+      "material": 9,
+      "changed": 168,
+      "max_displacement": 0.005980651708118068,
+      "min_jacobian": 0.9132413905419621
+    },
+    {
+      "mesh": "PocketOpening.R",
+      "material": 9,
+      "changed": 168,
+      "max_displacement": 0.0021974184744381065,
+      "min_jacobian": 0.8802650983950338
+    }
+  ]
+}
