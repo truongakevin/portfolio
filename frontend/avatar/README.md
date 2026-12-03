@@ -46,7 +46,8 @@ four animation controls, pause, and speed. Assets use relative links for `/avata
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The current reviewed geometry and animation rebuild are maintained in
+The current face color and normal cleanup is maintained in `blender/surface-v4/`
+and is applied after the geometry and animation rebuild maintained in
 `blender/proportions-v3/`, reusing the corrected rest source in
 `blender/refinement-v2/`. The original reconstruction recipe remains in
 `blender/reconstruction/` for provenance. FLUX.3 Klein produced a

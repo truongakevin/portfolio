@@ -1,0 +1,12 @@
+{
+  "all_noncolor_nonnormal_accessor_bytes_identical": true,
+  "animation_definitions_identical": true,
+  "skin_node_mesh_definitions_identical": true,
+  "clips": [
+    "dance",
+    "idle",
+    "walk",
+    "wave"
+  ],
+  "candidate_sha256": "e47ad8b9aa06a2006b25a8d695d3bb06f1ecfc6441c21f44ea42e138952244ee"
+}

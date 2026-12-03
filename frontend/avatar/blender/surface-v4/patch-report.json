@@ -1,0 +1,7 @@
+{
+  "source_sha256": "bf6def4149a6da7d041f8be05dac941581edc9bb68e56fa1937b12618d8d89d2",
+  "candidate_sha256": "06128172c98af2765808a5ead23153d2dd34d699f1e7a0ba063aeb7cf6fbd1f2",
+  "skin_vertex_count": 1323,
+  "texture_pixels": 37043,
+  "geometry_normals_animations": "unchanged accessors, only selected COLOR_0 contents and image/material edits"
+}
