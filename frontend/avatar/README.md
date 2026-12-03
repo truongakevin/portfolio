@@ -105,10 +105,15 @@ already served files. To roll back an update, redeploy its prior known-good comm
 
 ## Reference comparison
 
-`public/compare/` serves the simplified `/avatar/compare/` controls. The current
-`live-v15` snapshot uses exact v14 and v15 model renders, a new generated
-three-quarter arms-down reference, uniform crown-to-sole alignment and the same
-frozen camera for Before/After. Outer contours are segmented silhouettes;
-dashed internal guides are approximate shaded boundaries with about10px uncertainty.
-Both front and three-quarter remain available. The latest pass fits the lower inner sleeve in both views.
-Historical comparison directories remain as fixed audit snapshots.
+`public/compare/` serves `/avatar/compare/` with front, three-quarter, back and
+front T-pose views. The `live-v17` snapshot uses exact v14 and v15 model renders,
+uniform crown-to-sole alignment and a frozen camera per view. The generated
+back and T-pose references are design interpretations derived from the approved
+front and three-quarter images, not calibrated evidence of hidden geometry.
+See `blender/multiview-v17/` for the static pose and contour recipes.
+
+T-pose uses a landscape canvas so full hands and feet fit. It is a temporary
+render pose and does not alter the viewer's arms-down default or four clips.
+Outer contours use model alpha and seeded reference segmentation. Inner guides
+are approximate shaded boundaries; the back hood lower fold is manually picked.
+Historical comparison directories remain fixed audit snapshots.
