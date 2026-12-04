@@ -68,3 +68,12 @@ The Claude viewer reads authored `mk_slot`, `mk_variant`, `mk_default`, `mk_alwa
 Run `node frontend/avatar/scripts/test-progress-customizer.mjs` for the focused option, accessory, colour/morph and preset checks. The initial Claude GLB was also parsed directly to verify default visibility and real facial morph application.
 
 Set default stores the current Claude look separately from manual Save/Load, in this browser only. It loads automatically on later visits and applies compatible choices to new revisions. Default look restores that saved default, or the exported default when none is set. The customizer's Reset to exported defaults action remains available. Storage failures leave the authored model usable.
+
+## Codex working copy of Claude's model
+
+`/avatar/claude/codex/` uses an independent progress project selected by
+`AVATAR_CLAUDE_CODEX_PROJECT`. The page shares the Claude customizer, supports the
+same embedded animation clips and uses reviewed camera attributes. Its upload
+route is `/avatar/claude/codex/upload`, requiring that project's scoped token.
+Render both public project ID placeholders in `avatar-claude.conf.template`.
+The contour page stays separate at `/avatar/claude-compare/`.

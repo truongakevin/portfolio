@@ -4,6 +4,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -50,6 +51,30 @@ class BoardHTTPTests(unittest.TestCase):
         if reply_to is not None:
             body['reply_to'] = reply_to
         return self.request('/api/messages', room[role + '_token'], body)
+
+    def test_claude_codex_viewer_keeps_customizer_and_independent_routes(self):
+        from progress import ProgressStore
+        store = ProgressStore(Path(self.temp.name) / 'progress')
+        claude, codex, revision = [store.create() for _ in range(3)]
+        with patch.dict('os.environ', {
+            'AVATAR_CLAUDE_PROJECT': claude['id'],
+            'AVATAR_CODEX_PROJECT': codex['id'],
+            'AVATAR_CLAUDE_CODEX_PROJECT': revision['id'],
+        }):
+            def page(project):
+                with urllib.request.urlopen(self.base + '/progress/' + project['id'] + '/', timeout=3) as response:
+                    return response.read().decode()
+            original = page(claude)
+            old_codex = page(codex)
+            working = page(revision)
+        self.assertIn('data-provider="Claude"', original)
+        self.assertNotIn('data-three-yaw', original)
+        self.assertIn('data-provider="Codex"', old_codex)
+        self.assertNotIn('data-customizer="true"', old_codex)
+        self.assertIn('data-provider="Codex" data-customizer="true"', working)
+        self.assertIn('data-three-yaw="-25" data-three-pitch="0"', working)
+        self.assertIn('/avatar/claude/codex/upload', working)
+        self.assertIn('/avatar/claude-compare/', working)
 
     def test_unauthenticated_reads_and_writes_rejected(self):
         for token in [None, 'wrong']:

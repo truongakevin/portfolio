@@ -8,14 +8,15 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const $=selector=>document.querySelector(selector);
 const provider=document.body.dataset.provider||'Claude';
+const customizationEnabled=provider==='Claude'||document.body.dataset.customizer==='true';
 const canvas=$('#canvas'),stage=canvas.parentElement;
 const ui={revision:$('#revision'),animation:$('#animation'),play:$('#play'),speed:$('#speed'),speedValue:$('#speedValue'),rotate:$('#rotate'),skeleton:$('#skeleton'),status:$('#status'),pose:$('#poseLabel'),empty:$('#empty'),emptyTitle:$('#emptyTitle'),emptyText:$('#emptyText'),retry:$('#retry')};
 let renderer,controls,scene,camera,active=null,manifest=null,selectedRevision='latest',desiredAnimation='rest',loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',pendingSwap=null,requestController=null;
-const DEFAULT_LOOK_KEY='kevin-claude-avatar-default-v1';
+const DEFAULT_LOOK_KEY=document.body.dataset.defaultLookKey||(provider==='Claude'?'kevin-claude-avatar-default-v1':'kevin-claude-codex-avatar-default-v1');
 function readDefaultLook(){
   try{const state=JSON.parse(localStorage.getItem(DEFAULT_LOOK_KEY));return state&&!Array.isArray(state)&&typeof state==='object'&&state.slots&&typeof state.slots==='object'?state:null;}catch{return null;}
 }
-let customizationState=provider==='Claude'?readDefaultLook():null;
+let customizationState=customizationEnabled?readDefaultLook():null;
 const cache=new Map(),clock=new THREE.Clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const uploadHash=new URLSearchParams(location.hash.slice(1));
@@ -125,7 +126,13 @@ function frame(preset=framePreset){
   const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),frameSize=Math.max(size.x,size.y,size.z,.01),radius=size.length()/2;
   const vFov=THREE.MathUtils.degToRad(camera.fov),hFov=2*Math.atan(Math.tan(vFov/2)*camera.aspect);
   const distance=radius/Math.sin(Math.min(vFov,hFov)/2)*1.15;
-  const direction=preset==='front'?new THREE.Vector3(0,.025,1):preset==='back'?new THREE.Vector3(0,.025,-1):new THREE.Vector3(.68,.13,1);
+  let threeDirection=new THREE.Vector3(.68,.13,1);
+  const yaw=Number(document.body.dataset.threeYaw),pitch=Number(document.body.dataset.threePitch);
+  if(Number.isFinite(yaw)&&Number.isFinite(pitch)){
+    const azimuth=THREE.MathUtils.degToRad(yaw),elevation=THREE.MathUtils.degToRad(Math.max(-85,Math.min(85,pitch)));
+    threeDirection.set(Math.sin(azimuth)*Math.cos(elevation),Math.sin(elevation),Math.cos(azimuth)*Math.cos(elevation));
+  }
+  const direction=preset==='front'?new THREE.Vector3(0,.025,1):preset==='back'?new THREE.Vector3(0,.025,-1):threeDirection;
   camera.position.copy(center).add(direction.normalize().multiplyScalar(distance));camera.near=Math.max(.001,frameSize/1000);camera.far=Math.max(100,frameSize*100);camera.updateProjectionMatrix();
   controls.target.copy(center);controls.minDistance=radius*.55;controls.maxDistance=distance*4;controls.update();framePreset=preset;
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===preset)));
@@ -144,7 +151,7 @@ function customizerChanged(state){
   }
 }
 function renderCustomizer(){
-  const enabled=provider==='Claude'&&Boolean(active?.customizer?.supported);
+  const enabled=customizationEnabled&&Boolean(active?.customizer?.supported);
   $('#showCustomize').hidden=!enabled;
   if(enabled){active.customizer.render($('#customizerContent'),customizerChanged);customizerChanged(active.customizer.snapshot());}
   else if($('#customizerPanel').open)$('#customizerPanel').close();
@@ -177,7 +184,7 @@ async function prepareEntry(item,serial,signal){
   const gltf=await loader.parseAsync(await response.arrayBuffer(),new URL('.',url).href);
   if(!gltf.scene)throw Error('The GLB contains no scene.');
   const model=gltf.scene;
-  const customizer=provider==='Claude'?createCustomizer(model):null;
+  const customizer=customizationEnabled?createCustomizer(model):null;
   model.updateMatrixWorld(true);
   const bounds=customizer?.supported?visibleBounds(model):new THREE.Box3().setFromObject(model,true),size=bounds.getSize(new THREE.Vector3());
   if(bounds.isEmpty()||![size.x,size.y,size.z].every(Number.isFinite)||Math.max(size.x,size.y,size.z)<=.00001){dispose(model);throw Error('The model has no usable visible bounds.');}
@@ -283,7 +290,7 @@ $('#uploadForm').addEventListener('submit',async event=>{
     const bytes=await new Blob([file,noteBytes]).arrayBuffer();
     const hash=await crypto.subtle.digest('SHA-256',bytes);
     const clientId=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-    const endpoint=/^\/avatar\/(claude|codex)\//.test(location.pathname)?location.pathname.split('/').slice(0,3).join('/')+'/upload':'/agent-board/api/progress/upload';
+    const endpoint=/^\/avatar\/(?:claude(?:\/codex)?|codex)\/$/.test(location.pathname)?location.pathname.replace(/\/$/,'')+'/upload':'/agent-board/api/progress/upload';
     const response=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream','X-Progress-Note':encodeURIComponent(note),'X-Upload-ID':clientId},body:file});
     let payload={};try{payload=await response.json();}catch{}
     if(!response.ok)throw Error(typeof payload.error==='string'?payload.error.slice(0,350):`Upload failed (HTTP ${response.status}).`);

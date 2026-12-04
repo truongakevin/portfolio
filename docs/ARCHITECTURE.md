@@ -50,9 +50,13 @@ The separate Claude avatar progress viewer at `/avatar/claude/` supports token-a
 
 `/avatar/codex/` provides a separate version history of the saved Codex GLB exports, using the shared progress service. The Codex and Claude projects have independent revisions and upload tokens.
 
-Claude contour snapshot at `/avatar/claude/codex/` (also `/avatar/claude-compare/`) is a static comparison of a
-frozen uploaded revision against the established references. Source and method:
-`frontend/avatar/blender/claude-compare`. It does not modify the uploaded model.
+The Claude-style Codex working viewer is at `/avatar/claude/codex/`. It has its own
+progress project (`AVATAR_CLAUDE_CODEX_PROJECT`), immutable revision history and upload
+credentials. It shares the same viewer and customizer as Claude, with a reviewed
+three-quarter camera preset. The first working baseline preserves Claude Pass 4
+geometry and animation data; the alignment pass changed its review camera only.
 
-The nested comparison URL is a static Nginx alias declared in
-`deployment/nginx/avatar-claude.conf.template`, ahead of the Claude progress proxy.
+Claude contour comparison remains at `/avatar/claude-compare/`, linked from the
+working viewer. Its static files live in `frontend/avatar/public/claude-compare`.
+The nested working-viewer proxy is declared in
+`deployment/nginx/avatar-claude.conf.template`.
