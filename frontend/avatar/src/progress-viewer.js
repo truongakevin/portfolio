@@ -11,7 +11,11 @@ const provider=document.body.dataset.provider||'Claude';
 const canvas=$('#canvas'),stage=canvas.parentElement;
 const ui={revision:$('#revision'),animation:$('#animation'),play:$('#play'),speed:$('#speed'),speedValue:$('#speedValue'),rotate:$('#rotate'),skeleton:$('#skeleton'),status:$('#status'),pose:$('#poseLabel'),empty:$('#empty'),emptyTitle:$('#emptyTitle'),emptyText:$('#emptyText'),retry:$('#retry')};
 let renderer,controls,scene,camera,active=null,manifest=null,selectedRevision='latest',desiredAnimation='rest',loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',pendingSwap=null,requestController=null;
-let customizationState=null;
+const DEFAULT_LOOK_KEY='kevin-claude-avatar-default-v1';
+function readDefaultLook(){
+  try{const state=JSON.parse(localStorage.getItem(DEFAULT_LOOK_KEY));return state&&!Array.isArray(state)&&typeof state==='object'&&state.slots&&typeof state.slots==='object'?state:null;}catch{return null;}
+}
+let customizationState=provider==='Claude'?readDefaultLook():null;
 const cache=new Map(),clock=new THREE.Clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const uploadHash=new URLSearchParams(location.hash.slice(1));
@@ -298,7 +302,11 @@ for(const button of document.querySelectorAll('[data-close]'))button.addEventLis
 $('#showCustomize').addEventListener('click',()=>{if(!$('#customizerPanel').open)$('#customizerPanel').show();});
 $('#resetLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
-  customizationState=active.customizer.reset();renderCustomizer();$('#lookStatus').textContent='Default look restored.';
+  const saved=readDefaultLook();customizationState=saved?active.customizer.apply(saved):active.customizer.reset();renderCustomizer();$('#lookStatus').textContent=saved?'Your default look restored.':'Exported default look restored.';
+});
+$('#setDefaultLook').addEventListener('click',()=>{
+  if(!active?.customizer?.supported)return;
+  try{localStorage.setItem(DEFAULT_LOOK_KEY,JSON.stringify(active.customizer.snapshot()));$('#lookStatus').textContent='Default set. This look will open automatically in this browser.';}catch{$('#lookStatus').textContent='This browser could not save the default.';}
 });
 $('#saveLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
