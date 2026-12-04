@@ -28,3 +28,24 @@ pose. An outer overlap score does not establish facial, material or fold likenes
 The frozen revision, SHA256, pose, camera and registration are recorded in
 `public/claude-compare/assets/render-provenance.json`. The uploaded model may
 continue changing independently of this comparison snapshot.
+
+## Whole-figure alignment revision
+
+The comparison retains the original fit behind **Before alignment**. `align.py`
+fits one uniform scale, x/y translation and a small roll against the whole
+silhouette. `camera-search.py` uses the unchanged evaluated mesh exported by
+`export-geometry.py` to compare yaw/pitch candidates. Search metrics are retained
+in `assets/camera-search.json`.
+
+The reviewed three-quarter view uses yaw -25 degrees, pitch 0 degrees. This was
+selected over the silhouette-only winner (-32, 1) because eyes and mouth overlap
+more closely in the shaded overlay. Remaining hood and sleeve differences are
+visible geometry discrepancies. Other views retain their original camera angle.
+No uploaded GLB vertices, rig or animation keys are edited by this alignment pass.
+
+`align-inner.py` transforms blue manual guides with the same affine matrix as the
+image. Three-quarter guides are independently retraced on the new camera render.
+`publish-alignment.py` assembles the before/after data and regenerated contours.
+Exact transforms are in `assets/alignment.json`; original comparison data is in
+`assets/before-data.json`. Pixel metrics have the same approximate-reference
+limitations as the initial comparison.
