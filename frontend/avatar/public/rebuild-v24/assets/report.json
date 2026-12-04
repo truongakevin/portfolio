@@ -1,0 +1,19 @@
+{
+  "status": "Rejected at form review",
+  "live_model_unchanged": true,
+  "baseline_sha256": "b172aac43a1045f799fdd2ee2ca702329b485dc80f28147985b67947f991679c",
+  "result": "Cleaner topology, incorrect garment forms. Not approved for rigging or promotion.",
+  "failures": [
+    "Sleeve fullness is too high at the shoulders instead of lower above the cuffs.",
+    "Hood is too small and lacks the folded opening and draped bag.",
+    "Existing pants contain damaged ankle surfaces and shoe intersections."
+  ],
+  "views": [
+    "front",
+    "three",
+    "side",
+    "back"
+  ],
+  "measurement_note": "These are unblended fixed-camera comparisons. No new contour-match or likeness improvement is claimed.",
+  "next_method": "Use an authored garment base or a deliberately modeled and sculpted garment with a broad-form review before rigging."
+}

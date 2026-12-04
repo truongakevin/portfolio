@@ -1,0 +1,22 @@
+V24 FIRST GARMENT FORM GATE: FAIL
+
+Inspected approved raw front and three-quarter arms-down references. Inspected actual first front/three-quarter/back renders and actual revised front/three-quarter/side/back renders under review/hoodie-first-*.png and review/hoodie-revised-*.png. The revised views show the new garment in plain neutral gray with the retained colored scaffold. This is a visual construction judgment, not a contour score or completed animation review.
+
+What improved: the new connected cage has cleaner broad surfaces than the damaged reconstruction. The sleeve coordinate-frame collapse was corrected. These improvements do not establish design likeness.
+
+Critical remaining forms:
+1. Sleeves are broad high shoulder/biceps puffs, tapering toward cuffs. The approved design descends from a relatively narrow dropped upper sleeve into fullness lower above the cuff. Current high bulges read as shoulder pads.
+2. Hood is a small compact rear neck cushion, largely absent from the front. The reference has a visible thick folded opening flowing into the tee V, with a draped bag resting behind the shoulder. Closing the first open shelf did not create this form.
+3. The combination reads as a padded V-neck sweater rather than the approved half-open zip hoodie. Torso width/length were not the dominant failure; adding zipper/pockets/folds would only decorate the wrong garment.
+
+DECISION
+No rigging, skinning, corrective morphs, zipper detail or deployment from this cage. The plan's one construction plus one structural revision has been used. Hold this draft as rejected research and select a different artist-built base or construction method. No further parameter variants requested.
+
+REUSABLE
+The inspected scaffold/component inventory, frozen camera setup, reference-authority checklist and connected-armhole topology concept remain useful. This is not approval of the particular shoulder/hood shapes. Pants remain only a temporary silhouette scaffold because the baseline clay exposes torn ankle surfaces and shoe intersections. Neck/jaw and shoe joins require later review.
+
+REFERENCE PATHS
+Front: /Users/kevintruong/Downloads/ChatGPT Image Dec 3, 2026, 01_20_29 PM.png
+Three-quarter: /Users/kevintruong/programming/experiments/mini-kevin-avatar-studio/reconstruction/three-fit-v13/reference-three-arms-down.png
+
+Rig stage remains blocked until the next garment passes the unblended visual form gate. No geometry, morph, rig, repository or deployment edits were made by this design review.

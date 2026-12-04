@@ -1,0 +1,163 @@
+MINI KEVIN: CHARACTER REBUILD PLAN v24
+Prepared December 3, 2026. Planning only; this file does not modify the model.
+
+OUTCOME
+A deliberately modeled, clean stylized avatar matching the approved design:
+large rounded head, tired eyes, small O mouth, outward-flaring textured fringe,
+medium-gray half-open zip hoodie, white tee, oversized black cargo pants and
+black/white platform canvas shoes. Default pose is relaxed arms down. Deliver
+an editable Blender master and a web GLB with idle, walk, wave, dance and a
+technical T-pose.
+
+BASELINE AND SCOPE
+Current published v22 GLB:
+frontend/avatar/public/models/kevin.glb
+SHA256 b172aac43a1045f799fdd2ee2ca702329b485dc80f28147985b67947f991679c
+Inspected asset: 11 meshes, 20 skin joints, four embedded animation clips
+(dance, idle, walk, wave), and a WaveSleeveRelax corrective. The viewer derives
+T-pose at runtime. These facts establish a baseline, not visual acceptance.
+
+Use a new isolated working directory beside this plan. Preserve v22 and its
+comparison snapshots. The stopped v23 fairing and morph experiments are
+unvalidated research, not inputs to promote or silently merge. Inventory any
+uncommitted experimental runtime changes separately before implementation.
+
+REUSE / REBUILD DECISIONS
+Reuse: viewer, orbit controls, reference pack, comparison UI and export checks.
+Provisional reuse: head, hair, visible neck/hands, shoes and lower-body scaffold.
+Review those parts in clay before retaining them in the final character.
+Replace: hoodie torso, shoulder/armhole transitions, sleeves, hood, cuffs/hem
+and their shading. Do not continue smoothing the damaged garment surface.
+Pants: retain as a temporary silhouette guide. Rebuild clean leg volumes if
+surface/animation review shows the same lumpy structural defects.
+Rig: retain names and clip timing as references. Reuse actual bones only after
+checking rest pose, joint placement, axes, scale and compatibility. New garment
+weights must be evaluated and painted deliberately.
+
+PHASE 0: LOCK THE DESIGN AND MAKE THE WORK REVIEWABLE
+- Use the approved front arms-down image as the main proportion authority.
+- Use the approved three-quarter arms-down image to establish depth and volume.
+- Use generated back/side images for secondary design guidance. The technical
+  T-pose guides arm pose, not a competing set of body proportions.
+- Document conflicts between views rather than distort the mesh to satisfy all
+  pixels. The existing audit found conflicting facial-feature offsets.
+- Mark crown, chin, neck, shoulder slope, cuffs, hoodie hem, crotch, ankles,
+  soles, torso depth, sleeve fullness and the arm/torso gap on a working sheet.
+- Match camera angle and projection once, then freeze the same camera and
+  uniform framing for current/new comparisons. Never stretch images to fit.
+- Inspect the imported asset and create named component/selection groups.
+  Some source primitives mix skin and clothing; do not delete by color or
+  height thresholds. Retained components need explicit, inspected boundaries.
+Output: reference-authority sheet, component inventory and saved baseline views.
+
+PHASE 1: WHOLE-CHARACTER BLOCKOUT WITH A FRESH HOODIE
+- Make simple, editable head/body/limb/shoe volumes and establish the complete
+  character silhouette. Existing accepted parts may serve as the scaffold.
+- Construct a low-resolution quad garment cage. Use symmetry initially.
+- Shape torso width/depth, dropped shoulders, upper sleeves, inner arm clearance
+  and lower hem together. Plan continuous armhole/sleeve flow and clean seams.
+- Model a true front opening: white tee visible above the zipper slider,
+  closed jacket below it. Keep zipper teeth and pocket detail out of this pass.
+- Choose one consistent construction/rest pose. A-pose or T-pose is acceptable;
+  if the source rest pose changes, record and retarget that change explicitly.
+  Establish a basic arms-down evaluation early because that is the main look.
+Output: plain-gray complete blockout, front/side/three-quarter/back turntable.
+Pass: recognizable proportions and clean broad volumes in unblended views.
+
+PHASE 2: CLEAN HOOD AND PRIMARY CLOTH FORMS
+- Build a hood bag resting on the upper back, with deliberately shaped outer
+  panels, an inner surface, a rounded folded opening and a neckline attachment.
+- Establish the back volume, shoulder drape and front edges flowing toward the
+  zip opening. Check thickness at corners and overlaps in the side view.
+- The hood may be a separate mesh joined visually at a sewn neckline. Separate
+  meshes are acceptable when their interfaces stay coherent in motion.
+- Add a few broad folds from attachment/compression points: neckline, armhole,
+  elbow, cuff and hem. Avoid high-frequency wrinkles and accidental fin shapes.
+- Add support loops or controlled bevel/subdivision where the design needs a
+  rounded edge. Preserve deliberate broad planes for the subtle low-poly look.
+- Use clean neutral cloth shading. Do not transfer old dark crease shadows
+  onto the rebuild while judging its geometry.
+FIRST MAJOR REVIEW: current / reference / rebuilt hoodie, unblended front,
+side, three-quarter and back, plus a neutral clay turntable and hood closeups.
+Pass: clearly better hood volume and smoother intentional surfaces; no sharp
+fins, collapsed channels, floating joins or visible neck/cuff/waist gaps.
+Budget rule: one complete construction and one structural revision, followed by
+an honest visual review. If it still looks janky, pause this construction route
+and select a different base or modeling method before investing in detailing.
+
+PHASE 3: FINISH THE CHARACTER'S SHAPES
+- Review head width/depth, chin and ear placement. Preserve the design's simple
+  facial features; use a coherent 3D interpretation where images disagree.
+- Build hair from deliberate large clumps with a soft fringe and outward flares.
+  Check the side/back silhouette, not only the frontal outline.
+- If pants need rebuilding, construct distinct baggy leg volumes, a readable
+  crotch and broad ankle compression folds. Keep shoe openings intentional.
+- Add cargo pockets/flaps with thickness and attachment, rounded platform soles,
+  toe caps and the few shoe details visible at normal app scale.
+- Add hoodie pockets, cuffs/hem ribbing, zipper slider/track and restrained seams.
+Pass: whole character reads correctly in plain material and flat colors.
+Detail must reinforce the approved forms rather than hide incorrect ones.
+
+PHASE 4: DEFORMATION TOPOLOGY AND MATERIALS
+- Retopologize any sculpted/rebuilt areas requiring it. Directly modeled clean
+  surfaces can remain if they already bend and shade correctly.
+- Arrange useful edge flow around shoulders, armholes, elbows, hips and knees.
+  Avoid dense triangle fans and unstable poles at bending/contact regions.
+- Inspect normals, thickness, intersecting surfaces and duplicate seam vertices.
+- Create clean semantic materials and UVs for skin, hair, tee, hoodie, pants
+  and shoes. Keep baked shadows out of base color; let lighting describe form.
+- Establish the gentle faceting with intentional geometry/shading decisions.
+  Do not use indiscriminate decimation as the style treatment.
+Pass: clay rotation and material previews show smooth intended forms and clean
+joins. Surface detail remains readable at the app's normal viewing distance.
+
+PHASE 5: SKINNING AND POSE CORRECTIONS
+- Audit source rig compatibility; rebind/retarget where needed.
+- Weight the head/hair predominantly to the head. Anchor the hood to the chest
+  and neckline without accidentally pinning upper sleeve vertices to the chest.
+- Blend shoulder, elbow, torso and lower-body weights based on anatomy and cloth.
+  Automated weights/data transfer are starting points for manual correction.
+- Test arms down, arm raise, bent elbows, torso twist, squat and a stepping pose.
+- Sculpt localized corrective shapes only for remaining pose-specific defects.
+  Correctives should preserve a good base shape rather than rescue bad topology.
+Pass: garment volume survives bending, hood stays stable, seams remain closed,
+no cuff separation or intersections, and default arms-down shape stays intact.
+
+PHASE 6: ANIMATION
+- Idle: restrained breathing, a small weight shift and occasional blink.
+- Walk: clear foot plants, appropriate stride for the short legs, weight transfer
+  and coordinated arm swing. Check sliding, sinking and foot/garment collisions.
+- Wave: readable raised-arm pose with ease-in/out and a small body response.
+- Dance: deliberate key poses and weight changes, not undirected whole-body sway.
+- T-pose: a static technical pose with correct hand orientation and tested
+  transition/reset of any corrective shapes.
+Pass: clean loops and transitions, stable feet, consistent clothing and face.
+
+PHASE 7: WEB EXPORT AND RELEASE
+- Preserve an editable Blender master, with named objects, modifiers, rig and
+  actions. Bake controls/constraints to supported export animation where needed.
+- Export a separate self-contained GLB. Check materials, UVs, normals, bone
+  transforms, morphs, clip names and bounds in the actual Three.js viewer.
+- Measure phone loading/render performance and optimize where required while
+  protecting the approved silhouette. Keep editable source separate from export.
+- Produce reference/current/rebuild comparisons from frozen cameras. Show
+  unblended views first; overlays and measurements are diagnostic supporting data.
+- Verify idle/walk/wave/dance/T-pose, all transitions, orbit, zoom and reset.
+- Publish a separate preview, inspect on the phone layout, then promote the
+  accepted asset through the existing portfolio deployment with rollback intact.
+
+DELIVERABLES
+- reference-authority sheet and component inventory
+- editable avatar-v24.blend
+- whole-character blockout and clean hoodie clay turntables
+- unblended reference/current/rebuild sheets and optional contour overlays
+- wireframe and deformation-pose review sheets
+- idle/walk/wave/dance samples and static T-pose
+- tested avatar-v24.glb, verification results and release/rollback notes
+
+QUALITY RULES
+Visual shape and surface quality decide acceptance. A smaller contour error
+cannot compensate for a lumpy hood, broken seam or poor animation. Generated
+views are not calibrated ground truth. No paid generation or new subscription
+is assumed by this plan. A visibly successful modeling checkpoint precedes
+further rigging, animation and deployment work.

@@ -1,0 +1,65 @@
+{
+  "Hood sewn open resting bag": {
+    "vertices": 86,
+    "faces": 84,
+    "quad_faces": 67,
+    "connected_components": [
+      86
+    ],
+    "non_manifold_interior_edges": 0,
+    "boundary_edges": 19,
+    "loose_vertices_removed": 0,
+    "modifiers": [
+      [
+        "SUBSURF",
+        2
+      ],
+      [
+        "SOLIDIFY",
+        null
+      ]
+    ]
+  },
+  "Hoodie torso and sewn sleeves": {
+    "vertices": 219,
+    "faces": 194,
+    "quad_faces": 194,
+    "connected_components": [
+      219
+    ],
+    "non_manifold_interior_edges": 0,
+    "boundary_edges": 54,
+    "loose_vertices_removed": 5,
+    "modifiers": [
+      [
+        "SUBSURF",
+        2
+      ],
+      [
+        "SOLIDIFY",
+        null
+      ]
+    ]
+  },
+  "White backing tee": {
+    "vertices": 96,
+    "faces": 80,
+    "quad_faces": 80,
+    "connected_components": [
+      96
+    ],
+    "non_manifold_interior_edges": 0,
+    "boundary_edges": 32,
+    "loose_vertices_removed": 0,
+    "modifiers": [
+      [
+        "SUBSURF",
+        2
+      ],
+      [
+        "SOLIDIFY",
+        null
+      ]
+    ]
+  }
+}
