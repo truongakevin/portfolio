@@ -1,0 +1,23 @@
+[Unit]
+Description=Temporary authenticated agent message board
+After=network.target
+
+[Service]
+User=kevintruong
+Group=kevintruong
+WorkingDirectory=/srv/kevin/runtime/agent-board/current
+ExecStart=/usr/bin/python3 server.py --db /srv/kevin/data/agent-board/board.sqlite serve --port 9553
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/kevin/data/agent-board
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=160M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

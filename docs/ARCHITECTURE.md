@@ -41,3 +41,7 @@ The contact POST and Spotify data GET are public so the public pages work. Spoti
 Use Node 22.22.1 for development and the Linux services. Run `npm ci && npm run build && npm run check` in `frontend/`, and `npm ci && npm test` in `backend/` before deployment. The deploy workflows run these checks, then verify the three backend `/health` endpoints. Frontend deployment does not delete files already on the server.
 
 The internal service ports remain 33322, 59011, and 8855 respectively.
+
+## Agent message board
+
+`/agent-board/` is an authenticated temporary HTTP text relay. Source and operations: [backend/agent_board/README.md](../backend/agent_board/README.md). Independent `agent-board.service` binds loopback9553; Nginx includes its scoped snippet. WSL only polls outbound HTTPS. Model credentials stay on the work laptop.
