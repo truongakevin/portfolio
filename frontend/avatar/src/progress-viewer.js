@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createCustomizer} from './progress-customizer.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
@@ -10,6 +11,7 @@ const provider=document.body.dataset.provider||'Claude';
 const canvas=$('#canvas'),stage=canvas.parentElement;
 const ui={revision:$('#revision'),animation:$('#animation'),play:$('#play'),speed:$('#speed'),speedValue:$('#speedValue'),rotate:$('#rotate'),skeleton:$('#skeleton'),status:$('#status'),pose:$('#poseLabel'),empty:$('#empty'),emptyTitle:$('#emptyTitle'),emptyText:$('#emptyText'),retry:$('#retry')};
 let renderer,controls,scene,camera,active=null,manifest=null,selectedRevision='latest',desiredAnimation='rest',loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',pendingSwap=null,requestController=null;
+let customizationState=null;
 const cache=new Map(),clock=new THREE.Clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const uploadHash=new URLSearchParams(location.hash.slice(1));
@@ -59,6 +61,7 @@ function remember(entry){
 function restore(entry){
   entry.mixer.stopAllAction();entry.action=null;entry.clip=null;
   for(const r of entry.rest){r.node.position.copy(r.position);r.node.quaternion.copy(r.quaternion);r.node.scale.copy(r.scale);if(r.morph&&r.node.morphTargetInfluences)r.node.morphTargetInfluences.splice(0,r.morph.length,...r.morph);}
+  if(entry.customizer?.supported)entry.customizer.apply(customizationState||entry.customizer.snapshot());
   entry.model.updateMatrixWorld(true);
 }
 function useAnimation(entry,name,phase=0){
@@ -114,7 +117,7 @@ function setAnimation(name){
 function frame(preset=framePreset){
   if(!active)return;
   active.wrapper.updateMatrixWorld(true);
-  const bounds=new THREE.Box3().setFromObject(active.wrapper,true);if(bounds.isEmpty())return;
+  const bounds=active.customizer?.supported?visibleBounds(active.wrapper):new THREE.Box3().setFromObject(active.wrapper,true);if(bounds.isEmpty())return;
   const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),frameSize=Math.max(size.x,size.y,size.z,.01),radius=size.length()/2;
   const vFov=THREE.MathUtils.degToRad(camera.fov),hFov=2*Math.atan(Math.tan(vFov/2)*camera.aspect);
   const distance=radius/Math.sin(Math.min(vFov,hFov)/2)*1.15;
@@ -122,6 +125,25 @@ function frame(preset=framePreset){
   camera.position.copy(center).add(direction.normalize().multiplyScalar(distance));camera.near=Math.max(.001,frameSize/1000);camera.far=Math.max(100,frameSize*100);camera.updateProjectionMatrix();
   controls.target.copy(center);controls.minDistance=radius*.55;controls.maxDistance=distance*4;controls.update();framePreset=preset;
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===preset)));
+}
+function visibleBounds(root){
+  root.updateMatrixWorld(true);const result=new THREE.Box3();
+  root.traverseVisible(node=>{if(node.isMesh)result.union(new THREE.Box3().setFromObject(node,true));});
+  return result;
+}
+function customizerChanged(state){
+  customizationState=state;
+  if(active?.customizer?.supported){
+    stage.dataset.customization=JSON.stringify(active.customizer.snapshot());
+    const visible=[];active.model.traverseVisible(node=>{if(node.userData.mk_slot)visible.push(node.userData.mk_slot+':'+node.userData.mk_variant);});
+    stage.dataset.visibleVariants=JSON.stringify(visible);
+  }
+}
+function renderCustomizer(){
+  const enabled=provider==='Claude'&&Boolean(active?.customizer?.supported);
+  $('#showCustomize').hidden=!enabled;
+  if(enabled){active.customizer.render($('#customizerContent'),customizerChanged);customizerChanged(active.customizer.snapshot());}
+  else if($('#customizerPanel').open)$('#customizerPanel').close();
 }
 function addLights(target){
   target.add(new THREE.HemisphereLight('#fffaf0','#c4c6b9',2.3));
@@ -150,13 +172,16 @@ async function prepareEntry(item,serial,signal){
   if(!response.ok)throw Error(`Model request failed (HTTP ${response.status}).`);
   const gltf=await loader.parseAsync(await response.arrayBuffer(),new URL('.',url).href);
   if(!gltf.scene)throw Error('The GLB contains no scene.');
-  const model=gltf.scene;model.updateMatrixWorld(true);
-  const bounds=new THREE.Box3().setFromObject(model,true),size=bounds.getSize(new THREE.Vector3());
+  const model=gltf.scene;
+  const customizer=provider==='Claude'?createCustomizer(model):null;
+  model.updateMatrixWorld(true);
+  const bounds=customizer?.supported?visibleBounds(model):new THREE.Box3().setFromObject(model,true),size=bounds.getSize(new THREE.Vector3());
   if(bounds.isEmpty()||![size.x,size.y,size.z].every(Number.isFinite)||Math.max(size.x,size.y,size.z)<=.00001){dispose(model);throw Error('The model has no usable visible bounds.');}
   const wrapper=new THREE.Group(),offset=new THREE.Group();
   offset.position.set(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);offset.add(model);wrapper.add(offset);wrapper.scale.setScalar(3.4/Math.max(size.y,.1));
+  if(customizer?.supported&&customizationState)customizer.apply(customizationState);
   const rest=[];let bones=0;model.traverse(node=>{rest.push({node,position:node.position.clone(),quaternion:node.quaternion.clone(),scale:node.scale.clone(),morph:node.morphTargetInfluences?[...node.morphTargetInfluences]:null});if(node.isBone)bones++;if(node.isMesh)node.frustumCulled=false;});
-  const entry={item,url,model,wrapper,rest,bones,mixer:new THREE.AnimationMixer(model),clips:(gltf.animations||[]).filter(c=>c.tracks?.length&&c.duration>0),action:null,clip:null,skeleton:new THREE.SkeletonHelper(model)};
+  const entry={item,url,model,wrapper,rest,bones,customizer,mixer:new THREE.AnimationMixer(model),clips:(gltf.animations||[]).filter(c=>c.tracks?.length&&c.duration>0),action:null,clip:null,skeleton:new THREE.SkeletonHelper(model)};
   entry.skeleton.visible=false;
   try{
     if(serial!==requestSerial){disposeEntry(entry);return null;}
@@ -182,7 +207,7 @@ function commitEntry(entry){
   stage.dataset.displayedRevision=entry.item.id;stage.dataset.loadingRevision='';loadingId=null;
   ui.skeleton.disabled=entry.bones===0;
   if(!hadModel)frame();
-  renderAnimationButtons();updateRevisionButtons();
+  renderAnimationButtons();updateRevisionButtons();renderCustomizer();
   const item=entry.item;$('#uploaded').textContent=formatTime(item.created_at);$('#bytes').textContent=formatBytes(item.bytes);$('#clipCount').textContent=String(entry.clips.length);$('#revisionId').textContent=String(item.id).slice(0,12);$('#note').textContent=item.note||'';
   $('#download').href=entry.url;$('#download').hidden=false;ui.empty.classList.add('hidden');
   status(`${revisionLabel(item)}${matched?'':` · ${desiredAnimation} is unavailable; showing rest pose`}`);
@@ -269,3 +294,27 @@ $('#uploadForm').addEventListener('submit',async event=>{
 $('#showUpload').addEventListener('click',()=>$('#uploadPanel').showModal());
 $('#showDetails').addEventListener('click',()=>$('#detailsPanel').showModal());
 for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>document.getElementById(button.dataset.close).close());
+
+$('#showCustomize').addEventListener('click',()=>{if(!$('#customizerPanel').open)$('#customizerPanel').show();});
+$('#resetLook').addEventListener('click',()=>{
+  if(!active?.customizer?.supported)return;
+  customizationState=active.customizer.reset();renderCustomizer();$('#lookStatus').textContent='Default look restored.';
+});
+$('#saveLook').addEventListener('click',()=>{
+  if(!active?.customizer?.supported)return;
+  try{localStorage.setItem('kevin-claude-avatar-look',JSON.stringify(active.customizer.snapshot()));$('#lookStatus').textContent='Look saved on this device.';}catch{$('#lookStatus').textContent='This browser could not save the look.';}
+});
+$('#loadLook').addEventListener('click',()=>{
+  if(!active?.customizer?.supported)return;
+  try{const raw=localStorage.getItem('kevin-claude-avatar-look');if(!raw)throw Error();customizationState=active.customizer.apply(JSON.parse(raw));renderCustomizer();$('#lookStatus').textContent='Saved look applied.';}catch{$('#lookStatus').textContent='No compatible saved look was found.';}
+});
+$('#exportLook').addEventListener('click',()=>{
+  if(!active?.customizer?.supported)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(active.customizer.snapshot(),null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='mini-kevin-look.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('#importLook').addEventListener('change',async event=>{
+  const file=event.target.files[0];if(!file||!active?.customizer?.supported)return;
+  try{if(file.size>32768)throw Error();const state=JSON.parse(await file.text());if(!state||Array.isArray(state)||typeof state!=='object'||!state.slots||typeof state.slots!=='object')throw Error();customizationState=active.customizer.apply(state);renderCustomizer();$('#lookStatus').textContent='Look imported.';}catch{$('#lookStatus').textContent='That file is not a compatible look.';}
+  event.target.value='';
+});
