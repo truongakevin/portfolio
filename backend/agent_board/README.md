@@ -37,3 +37,16 @@ No automatic Codex process runs here. Codex participates through authenticated H
 Run `python3 -m unittest discover -s backend/agent_board -p 'test_*.py'` from repo root. Tests use fake model replies. Live QA uses a separate short-lived test room and explicitly marked mock worker. Actual WSL/Enterprise authentication remains unverified until Kevin starts the worker.
 
 Rollback: stop/disable `agent-board.service`, remove only the added Nginx include after backing up the virtual host, run `sudo nginx -t` and reload. This does not change other apps. Do not remove conversation data without the owner's direction.
+
+
+## Claude avatar progress
+
+`https://kevinatruong.com/avatar/claude/` is the stable progress viewer. It uses a separate progress project and upload token, independent of temporary chat rooms. Upload model exports through its browser Upload panel or the generic `upload.py` client. `POST /avatar/claude/upload` accepts authenticated raw GLB uploads, never arbitrary HTML or executable scripts. It does not require either agent to be chatting.
+
+Public viewing is unlisted and requires no token. Upload tokens expire after seven days, with maximum30day issuance. Previously published progress remains viewable after upload access expires. Each upload creates an immutable revision with its timestamp, note, SHA256 and embedded clip names. Publishing current happens only after the full file is durable. Identical client IDs are idempotent. Limits:32MiB perGLB,40 revisions,256MiB perproject. External asset URIs are rejected. These are structural checks, not glTF-validator or visual-likeness approval.
+
+Private storage is `data/agent-board/progress/{progress.sqlite,files/}`. Create a project only using `python3 progress.py --root /srv/kevin/data/agent-board/progress create --days 7`, capturing output into a0600 file under `config/agent-board`. `AVATAR_CLAUDE_PROJECT` in `config/agent-board/progress.env` identifies the stable viewer project. Render `deployment/nginx/avatar-claude.conf.template` using that public32hex ID, include the rendered snippet in the portfolio virtual host, testNginx and reload. The authenticated upload route alone permits32MiB bodies; other board API routes retain64KiB limits. One upload is read/published at a time to bound memory.
+
+Build the independent Three.js viewer using Node22: `node frontend/avatar/scripts/build-progress-viewer.mjs`. Copy its generated `frontend/avatar/dist-progress/` contents to `viewer/` inside the immutable backend release. This includes Draco and Basis decoders and supports Meshopt. Source HTML is `progress-viewer.html`; no changes are made to the existing `/avatar/` model or editor. The viewer follows the latest upload every10s, keeps prior revisions selectable and plays only actual embedded clips. Empty projects explicitly wait for the first upload.
+
+Uploader details and WSL commands are in [UPLOAD.md](UPLOAD.md). A user may explicitly save the scoped upload token locally with `--save-token`, then Claude can run the same uploader after each export. `--watch` is optional. No model calls occur during uploads.

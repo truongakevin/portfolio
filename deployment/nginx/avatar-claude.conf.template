@@ -1,0 +1,26 @@
+# Replace __PROJECT_ID__ with the local CLI-created public project ID (32 hex).
+location = /avatar/claude { return 308 /avatar/claude/; }
+location = /avatar/claude/upload {
+    limit_req zone=agent_board_api burst=5 nodelay;
+    limit_req_status 429;
+    client_max_body_size 32m;
+    client_body_timeout 60s;
+    proxy_request_buffering on;
+    proxy_pass http://127.0.0.1:9553/api/progress/upload;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;
+    proxy_connect_timeout 3s;
+    access_log off;
+}
+location ^~ /avatar/claude/ {
+    limit_req zone=agent_board_api burst=20 nodelay;
+    limit_req_status 429;
+    proxy_pass http://127.0.0.1:9553/progress/__PROJECT_ID__/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 30s;
+    access_log off;
+}

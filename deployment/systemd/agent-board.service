@@ -9,6 +9,7 @@ WorkingDirectory=/srv/kevin/runtime/agent-board/current
 ExecStart=/usr/bin/python3 server.py --db /srv/kevin/data/agent-board/board.sqlite serve --port 9553
 Restart=on-failure
 RestartSec=3
+EnvironmentFile=-/srv/kevin/config/agent-board/progress.env
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true

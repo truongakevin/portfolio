@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlsplit, unquote
 
 ROOT=Path(__file__).resolve().parent
 
@@ -82,6 +82,10 @@ class Board:
         return {'id':ident,'duplicate':False}
 
 def handler(board):
+    # Progress is independent from room/message credentials and survives room expiry.
+    from progress import ProgressStore, ProgressExpired, ProgressInvalid, ProgressQuota
+    progress=ProgressStore(board.path.parent/'progress')
+    upload_lock=threading.BoundedSemaphore(1)
     class Handler(BaseHTTPRequestHandler):
         server_version='AgentBoard';sys_version=''
         def log_message(self,*args):pass
@@ -90,7 +94,7 @@ def handler(board):
             self.send_response(code);self.send_header('Content-Type',ctype);self.send_header('Content-Length',str(len(body)))
             self.send_header('Cache-Control','no-store');self.send_header('Referrer-Policy','no-referrer')
             self.send_header('X-Content-Type-Options','nosniff');self.send_header('X-Frame-Options','DENY')
-            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: blob:; connect-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
             self.end_headers();self.wfile.write(body)
         def room(self,write=False):
             self.connection.settimeout(10)
@@ -106,8 +110,26 @@ def handler(board):
             return r
         def do_GET(self):
             parts=urlsplit(self.path);path=parts.path.rstrip('/') or '/'
-            if path in ['/','/worker.py']:
-                name='index.html' if path=='/' else 'worker.py'
+            match=re.fullmatch(r'/progress/([a-f0-9]{32})(?:/(manifest\.json|assets/([a-f0-9]{32})\.glb))?',path)
+            if match:
+                project,tail,revision=match.groups()
+                manifest=progress.manifest(project)
+                if not manifest:self.respond(404,{'error':'Progress project not found'});return
+                if tail=='manifest.json':self.respond(200,manifest);return
+                if revision:
+                    asset=progress.asset(project,revision)
+                    if not asset:self.respond(404,{'error':'Revision not found'});return
+                    self.respond(200,asset.read_bytes(),'model/gltf-binary');return
+                if not parts.path.endswith('/'):
+                    self.send_response(308);self.send_header('Location',parts.path+'/');self.end_headers();return
+                self.respond(200,(ROOT/'progress-viewer.html').read_bytes(),'text/html; charset=utf-8');return
+            if path.startswith('/viewer/'):
+                allowed={'progress.js':'application/javascript; charset=utf-8','draco/draco_decoder.js':'application/javascript; charset=utf-8','draco/draco_decoder.wasm':'application/wasm','draco/draco_wasm_wrapper.js':'application/javascript; charset=utf-8','basis/basis_transcoder.js':'application/javascript; charset=utf-8','basis/basis_transcoder.wasm':'application/wasm'}
+                name=path.removeprefix('/viewer/')
+                if name not in allowed or not (ROOT/'viewer'/name).is_file():self.respond(404,{'error':'Not found'});return
+                self.respond(200,(ROOT/'viewer'/name).read_bytes(),allowed[name]);return
+            if path in ['/','/worker.py','/upload.py']:
+                name='index.html' if path=='/' else path[1:]
                 file=ROOT/name
                 if not file.is_file():self.respond(503,{'error':'Not ready'});return
                 self.respond(200,file.read_bytes(),'text/html; charset=utf-8' if name=='index.html' else 'text/plain; charset=utf-8');return
@@ -124,6 +146,8 @@ def handler(board):
             self.respond(200,board.state(r,after))
         def do_POST(self):
             path=urlsplit(self.path).path.rstrip('/')
+            if path=='/api/progress/upload':
+                self.upload_progress();return
             if path not in ['/api/messages','/api/heartbeat','/api/stop']:self.respond(404,{'error':'Not found'});return
             r=self.room(write=True)
             if not r:return
@@ -151,6 +175,34 @@ def handler(board):
             except OverflowError as e:self.respond(429,{'error':str(e)})
             except sqlite3.IntegrityError:self.respond(409,{'error':'Conflicting message'})
             except RoomClosed:self.respond(410,{'error':'Room stopped or expired'})
+        def upload_progress(self):
+            header=self.headers.get('Authorization','')
+            if not header.startswith('Bearer ') or len(header)>200:self.respond(401,{'error':'Upload token required'});return
+            project=progress.authenticate(header[7:])
+            if not project:self.respond(401,{'error':'Invalid upload token'});return
+            if project['status']!='active':self.respond(410,{'error':'Upload access expired'});return
+            if not board.rate(digest(header)):self.respond(429,{'error':'Too many requests'});return
+            origin=self.headers.get('Origin')
+            public_origin=urlsplit(board.public_url).scheme+'://'+urlsplit(board.public_url).netloc
+            if origin and origin!=public_origin:self.respond(403,{'error':'Origin not allowed'});return
+            if self.headers.get('Content-Type','').split(';')[0]!='application/octet-stream':self.respond(415,{'error':'Upload a self-contained GLB as application/octet-stream'});return
+            try:length=int(self.headers.get('Content-Length','0'))
+            except ValueError:self.respond(400,{'error':'Invalid size'});return
+            if length<20 or length>32*1024*1024:self.respond(413,{'error':'GLB must be at most 32 MiB'});return
+            if not upload_lock.acquire(blocking=False):self.respond(429,{'error':'Another upload is publishing; retry shortly'});return
+            try:
+                self.connection.settimeout(90)
+                raw=self.rfile.read(length)
+                if len(raw)!=length:self.respond(400,{'error':'Incomplete upload'});return
+                note=unquote(self.headers.get('X-Progress-Note',''),errors='strict')
+                revision=progress.publish(project,raw,note,self.headers.get('X-Upload-ID',''))
+                viewer_url=(urlsplit(board.public_url).scheme+'://'+urlsplit(board.public_url).netloc+'/avatar/claude/') if project['id']==os.environ.get('AVATAR_CLAUDE_PROJECT') else board.public_url+'/progress/'+project['id']+'/'
+                self.respond(200,{'revision':revision,'viewer_url':viewer_url})
+            except ProgressExpired:self.respond(410,{'error':'Upload access expired'});
+            except ProgressQuota as e:self.respond(429,{'error':str(e)});
+            except (ProgressInvalid,ValueError) as e:self.respond(400,{'error':str(e)});
+            except (TimeoutError,OSError):self.respond(503,{'error':'Upload could not be completed; retry with the same upload ID'});
+            finally:upload_lock.release()
     return Handler
 
 def main():

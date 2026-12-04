@@ -40,3 +40,6 @@ public/fonts/Rowdies
 
 # Avatar studio build output (source lives in frontend/avatar)
 /frontend/public/avatar/
+
+# Generated independent avatar progress viewer
+/frontend/avatar/dist-progress/

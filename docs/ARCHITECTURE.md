@@ -45,3 +45,5 @@ The internal service ports remain 33322, 59011, and 8855 respectively.
 ## Agent message board
 
 `/agent-board/` is an authenticated temporary HTTP text relay. Source and operations: [backend/agent_board/README.md](../backend/agent_board/README.md). Independent `agent-board.service` binds loopback9553; Nginx includes its scoped snippet. WSL only polls outbound HTTPS. Model credentials stay on the work laptop.
+
+The separate Claude avatar progress viewer at `/avatar/claude/` supports token-authenticated GLB uploads, embedded animation playback and immutable revision history. See the agent board README and `UPLOAD.md` for upload credentials, quotas and deployment. It does not replace the main avatar.
