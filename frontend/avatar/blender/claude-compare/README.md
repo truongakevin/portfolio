@@ -49,3 +49,6 @@ image. Three-quarter guides are independently retraced on the new camera render.
 Exact transforms are in `assets/alignment.json`; original comparison data is in
 `assets/before-data.json`. Pixel metrics have the same approximate-reference
 limitations as the initial comparison.
+
+Public URL: `/avatar/claude/codex/`, an Nginx alias to the static
+`/avatar/claude-compare/` asset directory. Both addresses serve the same snapshot.

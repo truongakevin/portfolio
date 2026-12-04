@@ -14,6 +14,13 @@ location = /avatar/claude/upload {
     proxy_connect_timeout 3s;
     access_log off;
 }
+# Codex-aligned contour comparison, static assets owned by the avatar frontend.
+location = /avatar/claude/codex { return 308 /avatar/claude/codex/; }
+location ^~ /avatar/claude/codex/ {
+    alias /srv/kevin/web/kevinatruong.com/avatar/claude-compare/;
+    index index.html;
+    autoindex off;
+}
 location ^~ /avatar/claude/ {
     limit_req zone=agent_board_api burst=20 nodelay;
     limit_req_status 429;
