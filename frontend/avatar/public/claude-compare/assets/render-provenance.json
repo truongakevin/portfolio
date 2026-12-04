@@ -1,0 +1,167 @@
+{
+  "model_sha256": "5a23b7702d93d86cc366044e2bd792650ce055c4ffb906ec33146f76fb4a9141",
+  "authored_defaults": [
+    "body_hands",
+    "body_head",
+    "body_neck",
+    "eyes_sleepy",
+    "hair_messy",
+    "mouth_default",
+    "outer_hoodie",
+    "pants_cargo",
+    "shirt_tee",
+    "shoes_platform"
+  ],
+  "hidden_body": [
+    "feet",
+    "shins",
+    "thighs",
+    "torso",
+    "upperarms"
+  ],
+  "source_bounds": [
+    [
+      -0.24845729768276215,
+      -0.20985595881938934,
+      -0.0006091700633987784
+    ],
+    [
+      0.2585475444793701,
+      0.22681249678134918,
+      0.9853580594062805
+    ]
+  ],
+  "uniform_world_scale": 4.0538872698130755,
+  "views": {
+    "front": {
+      "yaw": 0,
+      "pitch": 0,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328,
+      "registration": {
+        "uniform_scale": 1.0009756097560976,
+        "translate": [
+          16.631219512195116,
+          -15.061463414634147
+        ],
+        "raw_bounds": [
+          120,
+          63,
+          647,
+          1088
+        ],
+        "reference_top_bottom": [
+          48,
+          1074
+        ]
+      }
+    },
+    "three": {
+      "yaw": -30,
+      "pitch": 6,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328,
+      "registration": {
+        "uniform_scale": 0.9922779922779923,
+        "translate": [
+          11.480694980694977,
+          -14.513513513513516
+        ],
+        "raw_bounds": [
+          98,
+          63,
+          624,
+          1099
+        ],
+        "reference_top_bottom": [
+          48,
+          1076
+        ]
+      }
+    },
+    "back": {
+      "yaw": 180,
+      "pitch": 0,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328,
+      "registration": {
+        "uniform_scale": 1.0019512195121951,
+        "translate": [
+          5.240975609756106,
+          -15.122926829268295
+        ],
+        "raw_bounds": [
+          120,
+          63,
+          647,
+          1088
+        ],
+        "reference_top_bottom": [
+          48,
+          1075
+        ]
+      }
+    },
+    "tpose": {
+      "yaw": 0,
+      "pitch": 0,
+      "size": [
+        1152,
+        768
+      ],
+      "action": "TPose",
+      "frame": 0,
+      "ortho_scale": 6.726224899291992,
+      "registration": {
+        "uniform_scale": 1.0364963503649636,
+        "translate": [
+          -16.875912408759177,
+          -17.45985401459854
+        ],
+        "raw_bounds": [
+          291,
+          40,
+          853,
+          725
+        ],
+        "reference_top_bottom": [
+          24,
+          734
+        ]
+      }
+    }
+  },
+  "render": "Cycles16, transparent, Standard color management",
+  "registration_method": "Per-view crown/sole uniform scale and near-sole center translation. No independent width scaling. Camera angles fixed. Registration is recomputed for this model snapshot, not old Codex transforms.",
+  "revision": {
+    "id": "be5f9ae190b3455bab151caebc46e96f",
+    "url": "assets/be5f9ae190b3455bab151caebc46e96f.glb",
+    "created_at": "2026-12-04T22:15:06.301256+00:00",
+    "note": "Pass 4 (parallel agents + new inner-contour metric). Changed: ears bigger, moved forward and tilted out - fully visible from the front, round disc from the side; hair petals puffier/rounder (clay look), curved back petals, smoother crown, right-side flips swept back so the side view has no bead column above the ear; lock in front of the ear narrower; mouth taller to match the ref 'o'; pants legs touch down to the knee like the ref, lower cargo pockets moved down 8 mm. IoU front .917, 3/4 .869, side .912, back .924; inner-contour F (lines inside the silhouette, 1 cm tol) front .64, 3/4 .52, side .43, back .46. Still differs: back hair petal layout and side-view back flicks; hood lacks the ref's rolled rim/fold lines; pants fold/pocket lines (legs contour F .13-.40); hem arch; 3/4 face sits 2-3 cm right of the ref (ref head turned).",
+    "bytes": 8224200,
+    "sha256": "5a23b7702d93d86cc366044e2bd792650ce055c4ffb906ec33146f76fb4a9141",
+    "animations": [
+      "Dance",
+      "Idle",
+      "TPose",
+      "Walk",
+      "Wave"
+    ],
+    "mesh_count": 33
+  }
+}
