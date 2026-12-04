@@ -16,7 +16,7 @@ const uploadHash=new URLSearchParams(location.hash.slice(1));
 if(uploadHash.has('upload')){
   $('#uploadToken').value=uploadHash.get('upload')||'';
   history.replaceState(null,'',location.pathname+location.search);
-  $('#uploadPanel').open=true;
+  $('#uploadPanel').showModal();
 }
 const draco=new DRACOLoader().setDecoderPath('/agent-board/viewer/draco/');
 const ktx=new KTX2Loader().setTranscoderPath('/agent-board/viewer/basis/');
@@ -76,8 +76,13 @@ function button(text,value,attribute,action){
 function renderRevisionButtons(){
   if(!manifest)return;
   const focused=document.activeElement?.dataset.revision;
-  const children=[button('Follow latest','latest','data-revision',()=>chooseRevision('latest'))];
-  for(const item of manifest.revisions)children.push(button(revisionLabel(item),item.id,'data-revision',()=>chooseRevision(item.id)));
+  const children=[button('Latest','latest','data-revision',()=>chooseRevision('latest'))];
+  for(const [index,item] of manifest.revisions.entries()){
+    const label=revisionLabel(item),match=label.match(/^v[0-9]+(?:\.[0-9]+)?(?: follow-up)?/i);
+    const compact=match?match[0].replace(' follow-up','+'):label==='Initial procedural prototype'?'Proto':`#${manifest.revisions.length-index}`;
+    const element=button(compact,item.id,'data-revision',()=>chooseRevision(item.id));
+    element.title=label;element.setAttribute('aria-label',label);children.push(element);
+  }
   ui.revision.replaceChildren(...children);updateRevisionButtons();
   if(focused)ui.revision.querySelector(`[data-revision="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
 }
@@ -260,3 +265,7 @@ $('#uploadForm').addEventListener('submit',async event=>{
   }catch(error){report(errorMessage(error),true);}
   finally{button.disabled=false;button.textContent='Upload model';}
 });
+
+$('#showUpload').addEventListener('click',()=>$('#uploadPanel').showModal());
+$('#showDetails').addEventListener('click',()=>$('#detailsPanel').showModal());
+for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>document.getElementById(button.dataset.close).close());

@@ -125,7 +125,7 @@ def handler(board):
                 html=(ROOT/'progress-viewer.html').read_text()
                 if project==os.environ.get('AVATAR_CODEX_PROJECT'):
                     html=html.replace('Claude avatar progress','Codex avatar progress').replace('data-provider="Claude"','data-provider="Codex"').replace('For Claude Code uploads','For Codex uploads').replace('/avatar/claude/upload','/avatar/codex/upload')
-                    html=html.replace('</main>','<p><a href="/avatar/rebuild-v24/">Rejected v24 construction checkpoint and editable Blender source</a></p></main>')
+                    html=html.replace('<!-- progress-source-link -->','<a class="source-link" href="/avatar/rebuild-v24/">Blender checkpoint</a>')
                 self.respond(200,html.encode(),'text/html; charset=utf-8');return
             if path.startswith('/viewer/'):
                 allowed={'progress.js':'application/javascript; charset=utf-8','draco/draco_decoder.js':'application/javascript; charset=utf-8','draco/draco_decoder.wasm':'application/wasm','draco/draco_wasm_wrapper.js':'application/javascript; charset=utf-8','basis/basis_transcoder.js':'application/javascript; charset=utf-8','basis/basis_transcoder.wasm':'application/wasm'}

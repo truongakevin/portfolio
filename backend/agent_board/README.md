@@ -58,3 +58,5 @@ Uploader details and WSL commands are in [UPLOAD.md](UPLOAD.md). A user may expl
 ## Comparing revisions
 
 The shared progress viewer uses visible revision and animation buttons. A revision loads offscreen while the displayed model remains interactive, and replaces it only once ready. Recent models are retained in a bounded cache for quick back-and-forth comparison. Switching preserves the camera, playback setting and matching animation phase; use Rest pose or Pause to compare stationary silhouettes. Failed or superseded loads do not clear the displayed model. The initial model alone is automatically fitted; later Fit and camera buttons remain explicit actions.
+
+The progress pages use a viewport-sized layout without a hero header or document scrolling. Compact version buttons retain full labels as accessible names/tooltips, with the active change note in status. Upload and revision metadata use modal panels so they do not push the model or motion controls offscreen. The same layout serves Codex and Claude histories.
