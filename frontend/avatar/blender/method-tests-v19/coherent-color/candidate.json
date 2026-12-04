@@ -1,0 +1,70 @@
+{
+  "source_sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "sha256": "a788a491f8c434dfc0d8c0a21ab51c94df1326814beb9a086444ede4e57e8899",
+  "linear_COLOR_0_multiplier": 0.91,
+  "texture_unchanged": true,
+  "changes": [
+    {
+      "mesh": "geometry_0",
+      "material": 0,
+      "vertices": 29351,
+      "changed": 6337,
+      "full_gray_factor_vertices": 5614,
+      "protected_vertices": 23011,
+      "effective_gray_mean_before": [
+        0.18978816003124593,
+        0.18202263924608944,
+        0.18205550079379693
+      ],
+      "effective_gray_mean_after": [
+        0.17270722348461384,
+        0.16564059956410526,
+        0.16567050357338073
+      ],
+      "mean_weight": 0.20433924067749373
+    },
+    {
+      "mesh": "geometry_0",
+      "material": 4,
+      "vertices": 1794,
+      "changed": 368,
+      "full_gray_factor_vertices": 306,
+      "protected_vertices": 1414,
+      "effective_gray_mean_before": [
+        0.19365938606799818,
+        0.18218349441398982,
+        0.18136986330443738
+      ],
+      "effective_gray_mean_after": [
+        0.17623003786490635,
+        0.165786975982532,
+        0.16504657132173675
+      ],
+      "mean_weight": 0.18704518370961434
+    },
+    {
+      "mesh": "HoodiePocket.L",
+      "material": 6,
+      "new_uniform_COLOR_0": 0.91,
+      "vertices": 91
+    },
+    {
+      "mesh": "HoodiePocket.R",
+      "material": 6,
+      "new_uniform_COLOR_0": 0.91,
+      "vertices": 91
+    },
+    {
+      "mesh": "PocketOpening.L",
+      "material": 9,
+      "new_uniform_COLOR_0": 0.91,
+      "vertices": 168
+    },
+    {
+      "mesh": "PocketOpening.R",
+      "material": 9,
+      "new_uniform_COLOR_0": 0.91,
+      "vertices": 168
+    }
+  ]
+}

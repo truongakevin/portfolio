@@ -1,0 +1,38 @@
+{
+  "fine": {
+    "nodes": true,
+    "skins": true,
+    "animations": true,
+    "textures": true,
+    "images": true,
+    "primitive_layout_preserved": true,
+    "uv_weights_joints_indices_bytes_preserved": true
+  },
+  "coarse": {
+    "nodes": true,
+    "skins": true,
+    "animations": true,
+    "textures": true,
+    "images": true,
+    "primitive_layout_preserved": true,
+    "uv_weights_joints_indices_bytes_preserved": true
+  },
+  "strong": {
+    "nodes": true,
+    "skins": true,
+    "animations": true,
+    "textures": true,
+    "images": true,
+    "primitive_layout_preserved": true,
+    "uv_weights_joints_indices_bytes_preserved": true
+  },
+  "amplified": {
+    "nodes": true,
+    "skins": true,
+    "animations": true,
+    "textures": true,
+    "images": true,
+    "primitive_layout_preserved": true,
+    "uv_weights_joints_indices_bytes_preserved": true
+  }
+}

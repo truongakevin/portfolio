@@ -1,0 +1,72 @@
+{
+  "normals": {
+    "sha256": "96f3fcedc04e81dc0faff0f3ad0f9b093e8c15190ccc3cc97c3112f421caf593",
+    "changed_accessors": [
+      1
+    ],
+    "positions_skinning_clips_uvs_indices_materials_unchanged": true,
+    "images": {
+      "front": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.062267162181712965,
+        "max_rgb_difference": 24
+      },
+      "three": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.053382025824652776,
+        "max_rgb_difference": 30
+      },
+      "back": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.00012621467496141974,
+        "max_rgb_difference": 1
+      }
+    }
+  },
+  "albedo": {
+    "sha256": "03b0ba019454aa2f259e946b656c3ab7014bd00f95c90f71af14cb25f60eeb36",
+    "changed_accessors": [],
+    "positions_skinning_clips_uvs_indices_materials_unchanged": true,
+    "images": {
+      "front": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.30323546609760804,
+        "max_rgb_difference": 13
+      },
+      "three": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.24508855372299382,
+        "max_rgb_difference": 13
+      },
+      "back": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.00037525318287037036,
+        "max_rgb_difference": 2
+      }
+    }
+  },
+  "combined": {
+    "sha256": "c848c6a9e52088cb96312b85687ecd4007dc5ad53fac63d015fed98f67d0a081",
+    "changed_accessors": [
+      1
+    ],
+    "positions_skinning_clips_uvs_indices_materials_unchanged": true,
+    "images": {
+      "front": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.2876021773726852,
+        "max_rgb_difference": 25
+      },
+      "three": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.23771045826099538,
+        "max_rgb_difference": 26
+      },
+      "back": {
+        "changed_alpha_pixels": 0,
+        "rgb_mean_abs_difference": 0.00039974259741512347,
+        "max_rgb_difference": 2
+      }
+    }
+  }
+}

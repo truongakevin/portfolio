@@ -1,0 +1,7 @@
+{
+  "source_sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "candidate_sha256": "ea0fd1fbfe6c6306b1af549bf69d0a22f578b4010c3fc549de24c45c1245bb48",
+  "nodes_skins_animation_json_and_animation_binary_identical": true,
+  "surface_acceptance": "rejected",
+  "motion_acceptance": "not claimed, rejected visual surface draft"
+}

@@ -108,7 +108,7 @@ already served files. To roll back an update, redeploy its prior known-good comm
 ## Reference comparison
 
 `public/compare/` serves `/avatar/compare/` with front, three-quarter, back and
-front T-pose views. The `live-v18` snapshot uses exact v15 and v18 model renders,
+front T-pose views. The `live-v20` snapshot uses exact v15 and v18 model renders,
 uniform crown-to-sole alignment and a frozen camera per view. The generated
 back and T-pose references are design interpretations derived from the approved
 front and three-quarter images, not calibrated evidence of hidden geometry.
@@ -121,7 +121,7 @@ are approximate shaded boundaries; the back hood lower fold is manually picked.
 Historical comparison directories remain fixed audit snapshots.
 
 
-## T-pose reference revision v19
+## Historical T-pose reference revision v19
 
 `public/compare/live-v19/` is a reference-only revision derived from the approved
 arms-down concept and the previous generated T-pose. The regenerated pose has a
@@ -134,3 +134,6 @@ Its new reference segmentation, contours, metrics and overlays are rebuilt by
 `python3 blender/tpose-reference-v19/build.py`. The original generation, exact
 prompt and provenance are preserved. Historical v17 and v18 audits are unchanged.
 Metric changes caused by the regenerated reference are not model improvements.
+A separately validated derivative generated directly from the approved front and three-quarter is now preserved in `public/compare/live-v20/` and used by Compare. The v19 revision remains unchanged for comparison history.
+
+The v19 method tests are documented in `blender/method-tests-v19/` and published separately at `/avatar/experiments/`. The main model remains v18. A regenerated compact-arm T-pose reference replaces the earlier overlong-arm derivative; the reference update is explicitly distinguished from a model improvement.

@@ -1,0 +1,10 @@
+{
+  "nodes": true,
+  "skins": true,
+  "animations": true,
+  "textures": true,
+  "images": true,
+  "original_binary_prefix_unchanged": true,
+  "source_sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "candidate_sha256": "28c78fada68edd18a8ef5cd748c48305ff7f0d38382046e3f40d1701f83cbb50"
+}

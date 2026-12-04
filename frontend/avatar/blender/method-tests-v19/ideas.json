@@ -1,0 +1,26 @@
+{
+  "baseline": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "reference_priority": [
+    "front",
+    "three"
+  ],
+  "ideas": [
+    {
+      "id": "clean-hood",
+      "hypothesis": "Faulty reconstructed topology prevents safe rounding; replace it with deliberate cloth topology."
+    },
+    {
+      "id": "joint-sleeves",
+      "hypothesis": "Joint silhouette fitting with smoothness constraints can improve the sleeve outline without inducing dents."
+    },
+    {
+      "id": "surface-appearance",
+      "hypothesis": "Imported normals or baked garment shading exaggerate folds even when silhouette is close."
+    }
+  ],
+  "sources": [
+    "https://pytorch3d.org/tutorials/fit_textured_mesh",
+    "https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/surface_deform.html",
+    "https://docs.blender.org/manual/en/5.3/modeling/modifiers/modify/data_transfer.html"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source_sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "results": {
+    "mild": {
+      "sha256": "bcbe895d9b2168683da07c1cfa744580379a28eefb2b04397a0e71117583178f",
+      "only_existing_COLOR_0_and_appended_pocket_COLOR_0_bytes_changed": true,
+      "all_original_noncolor_buffers_identical": true,
+      "materials_textures_images_nodes_skins_animation_json_identical": true,
+      "original_accessors_identical": true,
+      "new_COLOR_0_attributes_materials": [
+        6,
+        9
+      ],
+      "rendered_alpha_differing_pixels": {
+        "front": 0,
+        "three": 0
+      }
+    },
+    "candidate": {
+      "sha256": "a788a491f8c434dfc0d8c0a21ab51c94df1326814beb9a086444ede4e57e8899",
+      "only_existing_COLOR_0_and_appended_pocket_COLOR_0_bytes_changed": true,
+      "all_original_noncolor_buffers_identical": true,
+      "materials_textures_images_nodes_skins_animation_json_identical": true,
+      "original_accessors_identical": true,
+      "new_COLOR_0_attributes_materials": [
+        6,
+        9
+      ],
+      "rendered_alpha_differing_pixels": {
+        "front": 0,
+        "three": 0,
+        "back": 0,
+        "tpose": 0
+      }
+    }
+  },
+  "appearance_scope": "linear RGB vertex-color multipliers only; no geometry, normal, UV, rig, morph, animation or texture edits"
+}

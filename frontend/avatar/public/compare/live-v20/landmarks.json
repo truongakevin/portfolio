@@ -1,0 +1,155 @@
+{
+  "approved_front": {
+    "head_height_over_body": 0.40408958130477124,
+    "hood_top_vertical_fraction": 0.3962999026290166,
+    "hoodie_hem_vertical_fraction": 0.6952288218111004,
+    "pants_drape_length_over_body": 0.24732229795520935,
+    "visible_hood_width_over_body": 0.28237585199610526,
+    "hoodie_hem_width_over_body": 0.2658227848101266,
+    "projected_hand_length_over_body": 0.07211178392011651,
+    "hair_width_over_body": 0.5102239532619279,
+    "max_pants_width_over_body": 0.3758519961051607
+  },
+  "new_tpose": {
+    "head_height_over_body": 0.4041666666666666,
+    "hood_top_vertical_fraction": 0.39375,
+    "hoodie_hem_vertical_fraction": 0.6822916666666666,
+    "pants_drape_length_over_body": 0.2531250000000001,
+    "visible_hood_width_over_body": 0.28229166666666666,
+    "hoodie_hem_width_over_body": 0.2791666666666666,
+    "projected_hand_length_over_body": 0.09588097713459875,
+    "hair_width_over_body": 0.5309859154929577,
+    "max_pants_width_over_body": 0.3901408450704225
+  },
+  "relative_changes_percent": {
+    "head_height_over_body": 0.019076305220866452,
+    "hood_top_vertical_fraction": -0.6434275184275307,
+    "hoodie_hem_vertical_fraction": -1.8608485060691127,
+    "pants_drape_length_over_body": 2.346210629921308,
+    "visible_hood_width_over_body": -0.029813218390839502,
+    "hoodie_hem_width_over_body": 5.01984126984123,
+    "projected_hand_length_over_body": 32.96159368462319,
+    "hair_width_over_body": 4.0691861090205395,
+    "max_pants_width_over_body": 3.8017222506020465
+  },
+  "uncertainty": "Manual head/hem landmarks approximately\u00b14 native pixels; hood/pants fold boundaries\u00b18; hands pose-sensitive, not comparable3D anatomical lengths. Shoulder joint is hidden under clothing, visible hood rim width is used as a proxy, not bone width.",
+  "landmarks": {
+    "approved_front_normalized": {
+      "crown": [
+        576.0,
+        24.0
+      ],
+      "chin": [
+        577.3826679649464,
+        310.9036027263876
+      ],
+      "hood_top": [
+        576.0,
+        305.3729308666018
+      ],
+      "hoodie_hem": [
+        577.3826679649464,
+        517.6124634858812
+      ],
+      "pants_ankle": [
+        576.0,
+        693.2112950340799
+      ],
+      "sole": [
+        576.0,
+        734.0
+      ],
+      "hood_left": [
+        475.0652385589094,
+        339.9396299902629
+      ],
+      "hood_right": [
+        675.5520934761441,
+        339.9396299902629
+      ],
+      "hem_left": [
+        482.6699123661149,
+        514.1557935735151
+      ],
+      "hem_right": [
+        671.4040895813048,
+        514.1557935735151
+      ],
+      "wrist_left": [
+        457.78188899707885,
+        506.5511197663096
+      ],
+      "fingertip_left": [
+        458.4732229795521,
+        559.0925024342746
+      ],
+      "wrist_right": [
+        694.9094449853943,
+        506.5511197663096
+      ],
+      "fingertip_right": [
+        692.1441090555014,
+        556.3271665043817
+      ]
+    },
+    "new_tpose_normalized": {
+      "crown": [
+        575.7534722222223,
+        24.0
+      ],
+      "chin": [
+        577.2326388888889,
+        310.9583333333333
+      ],
+      "hood_top": [
+        576.4930555555555,
+        303.5625
+      ],
+      "hoodie_hem": [
+        576.4930555555555,
+        508.4270833333333
+      ],
+      "pants_ankle": [
+        576.4930555555555,
+        688.1458333333334
+      ],
+      "sole": [
+        576.4930555555555,
+        731.7812500000001
+      ],
+      "hood_left": [
+        475.90972222222223,
+        318.3541666666667
+      ],
+      "hood_right": [
+        676.3368055555555,
+        318.3541666666667
+      ],
+      "hem_left": [
+        475.90972222222223,
+        504.7291666666667
+      ],
+      "hem_right": [
+        674.1180555555555,
+        504.7291666666667
+      ],
+      "wrist_left": [
+        348.7013888888889,
+        353.8541666666667
+      ],
+      "fingertip_left": [
+        279.9201388888889,
+        356.8125
+      ],
+      "wrist_right": [
+        803.5451388888889,
+        353.8541666666667
+      ],
+      "fingertip_right": [
+        870.8472222222223,
+        354.59375
+      ]
+    }
+  },
+  "verdict": "Core identity and vertical body proportions remain close. New T-pose is a better pose reference than the previous long-arm derivative. Hair/hem width and projected hand length differ, so use approved front/three-quarter as primary shape evidence. Generated derivative is inferred, never calibrated anatomy."
+}
