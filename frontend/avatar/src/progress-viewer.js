@@ -7,17 +7,17 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const $=selector=>document.querySelector(selector);
 const provider=document.body.dataset.provider||'Claude';
-const canvas=$('#canvas'), stage=canvas.parentElement;
+const canvas=$('#canvas'),stage=canvas.parentElement;
 const ui={revision:$('#revision'),animation:$('#animation'),play:$('#play'),speed:$('#speed'),speedValue:$('#speedValue'),rotate:$('#rotate'),skeleton:$('#skeleton'),status:$('#status'),pose:$('#poseLabel'),empty:$('#empty'),emptyTitle:$('#emptyTitle'),emptyText:$('#emptyText'),retry:$('#retry')};
-let renderer,controls,scene,camera,mixer,model,wrapper,skeleton,activeAction,rest=[],clips=[],revision=null,manifest=null,loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',frameSize=3.4;
-const clock=new THREE.Clock(), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer,controls,scene,camera,active=null,manifest=null,selectedRevision='latest',desiredAnimation='rest',loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',pendingSwap=null,requestController=null;
+const cache=new Map(),clock=new THREE.Clock();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const uploadHash=new URLSearchParams(location.hash.slice(1));
 if(uploadHash.has('upload')){
   $('#uploadToken').value=uploadHash.get('upload')||'';
   history.replaceState(null,'',location.pathname+location.search);
   $('#uploadPanel').open=true;
 }
-
 const draco=new DRACOLoader().setDecoderPath('/agent-board/viewer/draco/');
 const ktx=new KTX2Loader().setTranscoderPath('/agent-board/viewer/basis/');
 const loader=new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx);
@@ -25,19 +25,211 @@ const loader=new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDec
 function status(text,error=false){ui.status.textContent=text;ui.status.classList.toggle('error',error);}
 function empty(title,text,retry=false){ui.empty.classList.remove('hidden');ui.emptyTitle.textContent=title;ui.emptyText.textContent=text;ui.retry.hidden=!retry;}
 function errorMessage(error){return error?.message||'The model could not be loaded.';}
-function dispose(root){if(!root)return;const geometry=new Set(),materials=new Set(),textures=new Set();root.traverse(n=>{if(n.geometry)geometry.add(n.geometry);for(const m of(Array.isArray(n.material)?n.material:[n.material]))if(m){materials.add(m);for(const value of Object.values(m))if(value?.isTexture)textures.add(value);}});geometry.forEach(x=>x.dispose());materials.forEach(x=>x.dispose());textures.forEach(x=>x.dispose());}
-function clearModel(){if(mixer){mixer.stopAllAction();mixer.uncacheRoot(model);}if(wrapper){scene?.remove(wrapper);dispose(wrapper);}if(skeleton){scene?.remove(skeleton);skeleton.dispose();}mixer=model=wrapper=skeleton=activeAction=null;rest=[];clips=[];revision=null;ui.animation.replaceChildren(new Option('Rest pose','rest'));ui.animation.disabled=ui.play.disabled=ui.speed.disabled=ui.skeleton.disabled=true;ui.skeleton.checked=false;ui.pose.textContent='No model loaded';$('#download').hidden=true;}
-function restore(){mixer?.stopAllAction();activeAction=null;for(const r of rest){r.node.position.copy(r.position);r.node.quaternion.copy(r.quaternion);r.node.scale.copy(r.scale);if(r.morph&&r.node.morphTargetInfluences)r.node.morphTargetInfluences.splice(0,r.morph.length,...r.morph);}model?.updateMatrixWorld(true);}
-function setAnimation(value){restore();paused=false;ui.play.textContent='Pause';if(value==='rest'){ui.pose.textContent='Rest pose';ui.play.disabled=ui.speed.disabled=true;return;}const clip=clips[Number(value)];if(!clip)return;activeAction=mixer.clipAction(clip);activeAction.reset().play();mixer.update(0);ui.pose.textContent=clip.name||`Clip ${Number(value)+1}`;ui.play.disabled=ui.speed.disabled=false;}
-function frame(preset=framePreset){if(!wrapper)return;wrapper.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(wrapper,true);if(bounds.isEmpty())return;const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());frameSize=Math.max(size.x,size.y,size.z,.01);const radius=size.length()/2;const vFov=THREE.MathUtils.degToRad(camera.fov);const hFov=2*Math.atan(Math.tan(vFov/2)*camera.aspect);const distance=radius/Math.sin(Math.min(vFov,hFov)/2)*1.15;const direction=preset==='front'?new THREE.Vector3(0,.025,1):preset==='back'?new THREE.Vector3(0,.025,-1):new THREE.Vector3(.68,.13,1);camera.position.copy(center).add(direction.normalize().multiplyScalar(distance));camera.near=Math.max(.001,frameSize/1000);camera.far=Math.max(100,frameSize*100);camera.updateProjectionMatrix();controls.target.copy(center);controls.minDistance=radius*.55;controls.maxDistance=distance*4;controls.update();framePreset=preset;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===preset)));}
-function initialise(){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(error){empty('3D preview is unavailable','WebGL could not start in this browser. Try another browser or enable hardware acceleration.',true);status('WebGL could not start.',true);return false;}renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.setClearColor('#e7e6df');scene=new THREE.Scene();scene.add(new THREE.HemisphereLight('#fffaf0','#c4c6b9',2.3));const key=new THREE.DirectionalLight('#fff6eb',3.1);key.position.set(4,6,5);scene.add(key);const fill=new THREE.DirectionalLight('#e5eeff',1.1);fill.position.set(-4,3,-3);scene.add(fill);camera=new THREE.PerspectiveCamera(32,1,.01,100);camera.position.set(4,2,6);controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.enablePan=true;controls.autoRotateSpeed=.8;controls.target.set(0,1.7,0);ktx.detectSupport(renderer);const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(stage);resize();renderer.setAnimationLoop(()=>{if(contextLost)return;const delta=Math.min(clock.getDelta(),.1);if(mixer&&!paused)mixer.update(delta*Number(ui.speed.value));controls.autoRotate=ui.rotate.checked&&!reduced;controls.update();renderer.render(scene,camera);});return true;}
-function safeAsset(value){if(typeof value!=='string')throw Error('The revision has no model URL.');const url=new URL(value,location.href);if(url.origin!==location.origin||!url.pathname.startsWith(location.pathname+'assets/')||url.search||url.hash)throw Error('The revision model URL is invalid.');return url.href;}
-async function loadRevision(item,force=false){if(!renderer||contextLost||!item)return;if(!force&&(loadingId===item.id||revision?.id===item.id))return;const serial=++requestSerial;loadingId=item.id;clearModel();empty('Loading this revision','Reading the uploaded GLB and its materials.');status('Loading model…');const labelDate=formatTime(item.created_at);$('#uploaded').textContent=labelDate;$('#bytes').textContent=formatBytes(item.bytes);$('#clipCount').textContent=String(item.animations?.length??'—');$('#revisionId').textContent=String(item.id).slice(0,12);$('#note').textContent=item.note||'';try{const url=safeAsset(item.url||`assets/${item.id}.glb`);const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw Error(`Model request failed (HTTP ${response.status}).`);const gltf=await loader.parseAsync(await response.arrayBuffer(),new URL('.',url).href);if(serial!==requestSerial){dispose(gltf.scene);return;}if(!gltf.scene)throw Error('The GLB contains no scene.');model=gltf.scene;model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model,true),size=bounds.getSize(new THREE.Vector3());if(bounds.isEmpty()||![size.x,size.y,size.z].every(Number.isFinite)||Math.max(size.x,size.y,size.z)<=.00001)throw Error('The model has no usable visible bounds.');const scale=3.4/Math.max(size.y,.1);wrapper=new THREE.Group();const offset=new THREE.Group();offset.position.set(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);offset.add(model);wrapper.add(offset);wrapper.scale.setScalar(scale);scene.add(wrapper);rest=[];let bones=0;model.traverse(n=>{rest.push({node:n,position:n.position.clone(),quaternion:n.quaternion.clone(),scale:n.scale.clone(),morph:n.morphTargetInfluences?[...n.morphTargetInfluences]:null});if(n.isBone)bones++;if(n.isSkinnedMesh)n.frustumCulled=false;});mixer=new THREE.AnimationMixer(model);clips=(gltf.animations||[]).filter(c=>c.tracks?.length&&c.duration>0);ui.animation.replaceChildren(new Option('Rest pose','rest'),...clips.map((c,i)=>new Option(c.name||`Clip ${i+1}`,String(i))));ui.animation.disabled=clips.length===0;ui.skeleton.disabled=bones===0;ui.animation.value='rest';$('#clipCount').textContent=String(clips.length);skeleton=new THREE.SkeletonHelper(model);skeleton.visible=false;scene.add(skeleton);revision=item;setAnimation('rest');frame();ui.empty.classList.add('hidden');status(`${ui.revision.value==='latest'?'Latest upload':'Earlier revision'} · ${labelDate}`);$('#download').href=url;$('#download').hidden=false;}catch(error){if(serial!==requestSerial)return;if(model&&!wrapper)dispose(model);clearModel();empty('This revision could not load',errorMessage(error),true);status(errorMessage(error),true);}finally{if(serial===requestSerial)loadingId=null;}}
 function formatTime(value){const date=new Date(typeof value==='number'?value*1000:value);return Number.isFinite(date.getTime())?date.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Unknown';}
 function formatBytes(value){return Number.isFinite(Number(value))?`${(Number(value)/1048576).toFixed(1)} MB`:'—';}
-function selectedItem(){if(!manifest)return null;const id=ui.revision.value==='latest'?manifest.current_revision:ui.revision.value;return manifest.revisions.find(x=>x.id===id)||null;}
-async function refresh(){try{const response=await fetch('manifest.json',{cache:'no-store'});if(!response.ok)throw Error(response.status===404?'This progress link was not found.':`Progress request failed (HTTP ${response.status}).`);const data=await response.json();if(!Array.isArray(data.revisions))throw Error('The progress manifest is invalid.');manifest=data;const chosen=ui.revision.value;ui.revision.replaceChildren(new Option('Latest upload','latest'),...data.revisions.map((r,i)=>new Option(`${r.note?.split('\n')[0]?.slice(0,80)||formatTime(r.created_at)}${r.id===data.current_revision?' · current':''}`,r.id)));if(chosen!=='latest'&&data.revisions.some(r=>r.id===chosen))ui.revision.value=chosen;else ui.revision.value='latest';if(!data.revisions.length){if(!model&&!loadingId){empty('Waiting for first upload',`${provider} has not published a model to this progress page yet.`);status('No model uploaded yet.');}return;}const item=selectedItem();if(!item)throw Error('The current revision was not found.');await loadRevision(item);}catch(error){status(errorMessage(error),true);if(!model&&!loadingId)empty('Could not check progress',errorMessage(error),true);}}
-ui.revision.addEventListener('change',()=>loadRevision(selectedItem()));ui.animation.addEventListener('change',()=>setAnimation(ui.animation.value));ui.play.addEventListener('click',()=>{paused=!paused;ui.play.textContent=paused?'Play':'Pause';});ui.speed.addEventListener('input',()=>{ui.speedValue.textContent=`${Number(ui.speed.value)}×`;});ui.skeleton.addEventListener('change',()=>{if(skeleton)skeleton.visible=ui.skeleton.checked;});$('#fit').addEventListener('click',()=>frame());document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>frame(b.dataset.view)));ui.retry.addEventListener('click',()=>{if(contextLost){location.reload();return;}const item=selectedItem();if(item&&renderer)loadRevision(item,true);else if(!renderer)location.reload();else refresh();});canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();contextLost=true;empty('3D preview was interrupted','The browser released its graphics context. Reload the viewer to continue.',true);status('Graphics context lost. Reload to retry.',true);});canvas.addEventListener('webglcontextrestored',()=>location.reload());
+function revisionLabel(item){return item.note?.split('\n')[0]?.slice(0,100)||formatTime(item.created_at);}
+function safeAsset(value){
+  if(typeof value!=='string')throw Error('The revision has no model URL.');
+  const url=new URL(value,location.href);
+  if(url.origin!==location.origin||!url.pathname.startsWith(location.pathname+'assets/')||url.search||url.hash)throw Error('The revision model URL is invalid.');
+  return url.href;
+}
+function dispose(root){
+  if(!root)return;
+  const geometries=new Set(),materials=new Set(),textures=new Set();
+  root.traverse(n=>{
+    if(n.geometry)geometries.add(n.geometry);
+    for(const material of(Array.isArray(n.material)?n.material:[n.material]))if(material){
+      materials.add(material);
+      for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
+    }
+  });
+  geometries.forEach(x=>x.dispose());materials.forEach(x=>x.dispose());textures.forEach(x=>x.dispose());
+}
+function disposeEntry(entry){entry.mixer.stopAllAction();entry.mixer.uncacheRoot(entry.model);entry.wrapper.removeFromParent();entry.skeleton.removeFromParent();entry.skeleton.dispose();dispose(entry.wrapper);}
+function remember(entry){
+  cache.delete(entry.item.id);cache.set(entry.item.id,entry);
+  while(cache.size>3){
+    const id=[...cache.keys()].find(id=>id!==active?.item.id&&id!==entry.item.id);
+    if(!id)break;
+    const old=cache.get(id);cache.delete(id);disposeEntry(old);
+  }
+  stage.dataset.cacheCount=String(cache.size);
+}
+function restore(entry){
+  entry.mixer.stopAllAction();entry.action=null;entry.clip=null;
+  for(const r of entry.rest){r.node.position.copy(r.position);r.node.quaternion.copy(r.quaternion);r.node.scale.copy(r.scale);if(r.morph&&r.node.morphTargetInfluences)r.node.morphTargetInfluences.splice(0,r.morph.length,...r.morph);}
+  entry.model.updateMatrixWorld(true);
+}
+function useAnimation(entry,name,phase=0){
+  restore(entry);
+  if(name==='rest')return true;
+  const clip=entry.clips.find(c=>c.name===name);
+  if(!clip)return false;
+  entry.clip=clip;entry.action=entry.mixer.clipAction(clip);entry.action.reset().play();
+  entry.action.time=Math.max(0,Math.min(phase,.999999))*clip.duration;
+  entry.mixer.update(0);entry.model.updateMatrixWorld(true);return true;
+}
+function button(text,value,attribute,action){
+  const element=document.createElement('button');element.type='button';element.textContent=text;element.setAttribute(attribute,value);element.addEventListener('click',action);return element;
+}
+function renderRevisionButtons(){
+  if(!manifest)return;
+  const focused=document.activeElement?.dataset.revision;
+  const children=[button('Follow latest','latest','data-revision',()=>chooseRevision('latest'))];
+  for(const item of manifest.revisions)children.push(button(revisionLabel(item),item.id,'data-revision',()=>chooseRevision(item.id)));
+  ui.revision.replaceChildren(...children);updateRevisionButtons();
+  if(focused)ui.revision.querySelector(`[data-revision="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
+}
+function updateRevisionButtons(){
+  const requested=selectedItem()?.id;
+  for(const element of ui.revision.querySelectorAll('button')){
+    const id=element.dataset.revision;
+    const displayed=id==='latest'?selectedRevision==='latest'&&active?.item.id===manifest?.current_revision:id===active?.item.id;
+    element.setAttribute('aria-pressed',String(Boolean(displayed)));
+    const pending=Boolean(loadingId&&requested===loadingId&&(id===loadingId||(id==='latest'&&selectedRevision==='latest')));
+    element.classList.toggle('pending',pending);element.setAttribute('aria-busy',String(pending));
+  }
+}
+function renderAnimationButtons(){
+  const children=[button('Rest pose','rest','data-animation',()=>setAnimation('rest'))];
+  for(const [i,clip]of(active?.clips||[]).entries())children.push(button(clip.name||`Clip ${i+1}`,clip.name,'data-animation',()=>setAnimation(clip.name)));
+  ui.animation.replaceChildren(...children);
+  for(const element of ui.animation.querySelectorAll('button')){element.disabled=!active;element.setAttribute('aria-pressed',String(element.dataset.animation===(active?.clip?.name||'rest')));}
+  const animated=Boolean(active?.action);
+  ui.play.disabled=ui.speed.disabled=!animated;
+  ui.play.textContent=paused?'Play':'Pause';ui.pose.textContent=active?(active.clip?.name||'Rest pose'):'No model loaded';
+  stage.dataset.animation=active?.clip?.name||'rest';stage.dataset.paused=String(paused);
+}
+function setAnimation(name){
+  desiredAnimation=name;paused=false;
+  if(active)useAnimation(active,name);
+  renderAnimationButtons();
+}
+function frame(preset=framePreset){
+  if(!active)return;
+  active.wrapper.updateMatrixWorld(true);
+  const bounds=new THREE.Box3().setFromObject(active.wrapper,true);if(bounds.isEmpty())return;
+  const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),frameSize=Math.max(size.x,size.y,size.z,.01),radius=size.length()/2;
+  const vFov=THREE.MathUtils.degToRad(camera.fov),hFov=2*Math.atan(Math.tan(vFov/2)*camera.aspect);
+  const distance=radius/Math.sin(Math.min(vFov,hFov)/2)*1.15;
+  const direction=preset==='front'?new THREE.Vector3(0,.025,1):preset==='back'?new THREE.Vector3(0,.025,-1):new THREE.Vector3(.68,.13,1);
+  camera.position.copy(center).add(direction.normalize().multiplyScalar(distance));camera.near=Math.max(.001,frameSize/1000);camera.far=Math.max(100,frameSize*100);camera.updateProjectionMatrix();
+  controls.target.copy(center);controls.minDistance=radius*.55;controls.maxDistance=distance*4;controls.update();framePreset=preset;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===preset)));
+}
+function addLights(target){
+  target.add(new THREE.HemisphereLight('#fffaf0','#c4c6b9',2.3));
+  const key=new THREE.DirectionalLight('#fff6eb',3.1);key.position.set(4,6,5);target.add(key);
+  const fill=new THREE.DirectionalLight('#e5eeff',1.1);fill.position.set(-4,3,-3);target.add(fill);
+}
+function initialise(){
+  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch{empty('3D preview is unavailable','WebGL could not start in this browser. Try another browser or enable hardware acceleration.',true);status('WebGL could not start.',true);return false;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.setClearColor('#e7e6df');
+  scene=new THREE.Scene();addLights(scene);camera=new THREE.PerspectiveCamera(32,1,.01,100);camera.position.set(4,2,6);
+  controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.enablePan=true;controls.autoRotateSpeed=.8;controls.target.set(0,1.7,0);ktx.detectSupport(renderer);
+  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(stage);resize();
+  renderer.setAnimationLoop(()=>{
+    if(contextLost)return;
+    // Replacement happens here, before drawing. The old model remains attached
+    // throughout network, decoding, texture upload and shader compilation.
+    if(pendingSwap){const swap=pendingSwap;pendingSwap=null;if(swap.serial===requestSerial)commitEntry(swap.entry);swap.resolve();}
+    const delta=Math.min(clock.getDelta(),.1);if(active&&!paused)active.mixer.update(delta*Number(ui.speed.value));
+    controls.autoRotate=ui.rotate.checked&&!reduced;controls.update();renderer.render(scene,camera);
+    stage.dataset.camera=JSON.stringify(camera.position.toArray());stage.dataset.target=JSON.stringify(controls.target.toArray());
+    stage.dataset.animationPhase=String(active?.action&&active.clip?active.action.time/active.clip.duration:0);
+  });return true;
+}
+async function prepareEntry(item,serial,signal){
+  const url=safeAsset(item.url||`assets/${item.id}.glb`),response=await fetch(url,{cache:'force-cache',signal});
+  if(!response.ok)throw Error(`Model request failed (HTTP ${response.status}).`);
+  const gltf=await loader.parseAsync(await response.arrayBuffer(),new URL('.',url).href);
+  if(!gltf.scene)throw Error('The GLB contains no scene.');
+  const model=gltf.scene;model.updateMatrixWorld(true);
+  const bounds=new THREE.Box3().setFromObject(model,true),size=bounds.getSize(new THREE.Vector3());
+  if(bounds.isEmpty()||![size.x,size.y,size.z].every(Number.isFinite)||Math.max(size.x,size.y,size.z)<=.00001){dispose(model);throw Error('The model has no usable visible bounds.');}
+  const wrapper=new THREE.Group(),offset=new THREE.Group();
+  offset.position.set(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);offset.add(model);wrapper.add(offset);wrapper.scale.setScalar(3.4/Math.max(size.y,.1));
+  const rest=[];let bones=0;model.traverse(node=>{rest.push({node,position:node.position.clone(),quaternion:node.quaternion.clone(),scale:node.scale.clone(),morph:node.morphTargetInfluences?[...node.morphTargetInfluences]:null});if(node.isBone)bones++;if(node.isMesh)node.frustumCulled=false;});
+  const entry={item,url,model,wrapper,rest,bones,mixer:new THREE.AnimationMixer(model),clips:(gltf.animations||[]).filter(c=>c.tracks?.length&&c.duration>0),action:null,clip:null,skeleton:new THREE.SkeletonHelper(model)};
+  entry.skeleton.visible=false;
+  try{
+    if(serial!==requestSerial){disposeEntry(entry);return null;}
+    const staging=new THREE.Scene();addLights(staging);staging.add(wrapper);wrapper.updateMatrixWorld(true);
+    // GLTFLoader waits for image decoding; upload the material textures now.
+    const textures=new Set();model.traverse(n=>{for(const material of(Array.isArray(n.material)?n.material:[n.material]))if(material)for(const value of Object.values(material))if(value?.isTexture)textures.add(value);});
+    for(const texture of textures)renderer.initTexture(texture);
+    await renderer.compileAsync(staging,camera);
+    if(serial!==requestSerial){disposeEntry(entry);return null;}
+    // Warm geometry buffers offscreen as well, without clearing the visible canvas.
+    const target=new THREE.WebGLRenderTarget(2,2),previous=renderer.getRenderTarget();
+    try{renderer.setRenderTarget(target);renderer.render(staging,camera);}finally{renderer.setRenderTarget(previous);target.dispose();}
+    wrapper.removeFromParent();return entry;
+  }catch(error){disposeEntry(entry);throw error;}
+}
+function commitEntry(entry){
+  const hadModel=Boolean(active),previous=active,phase=active?.action&&active.clip?active.action.time/active.clip.duration:0;
+  const matched=useAnimation(entry,desiredAnimation,phase);
+  entry.skeleton.visible=ui.skeleton.checked&&entry.bones>0;
+  if(previous){scene.remove(previous.wrapper);scene.remove(previous.skeleton);}
+  scene.add(entry.wrapper);scene.add(entry.skeleton);active=entry;remember(entry);
+  if(previous&&previous!==entry&&![...cache.values()].includes(previous))disposeEntry(previous);
+  stage.dataset.displayedRevision=entry.item.id;stage.dataset.loadingRevision='';loadingId=null;
+  ui.skeleton.disabled=entry.bones===0;
+  if(!hadModel)frame();
+  renderAnimationButtons();updateRevisionButtons();
+  const item=entry.item;$('#uploaded').textContent=formatTime(item.created_at);$('#bytes').textContent=formatBytes(item.bytes);$('#clipCount').textContent=String(entry.clips.length);$('#revisionId').textContent=String(item.id).slice(0,12);$('#note').textContent=item.note||'';
+  $('#download').href=entry.url;$('#download').hidden=false;ui.empty.classList.add('hidden');
+  status(`${revisionLabel(item)}${matched?'':` · ${desiredAnimation} is unavailable; showing rest pose`}`);
+}
+function selectedItem(){if(!manifest)return null;const id=selectedRevision==='latest'?manifest.current_revision:selectedRevision;return manifest.revisions.find(x=>x.id===id)||null;}
+function cancelPending(){
+  requestController?.abort();requestController=null;
+  if(pendingSwap){pendingSwap.resolve();pendingSwap=null;}
+}
+async function loadRevision(item,force=false){
+  if(!renderer||contextLost||!item)return;
+  if(!force&&loadingId===item.id)return;
+  const serial=++requestSerial;cancelPending();
+  if(!force&&active?.item.id===item.id){loadingId=null;stage.dataset.loadingRevision='';updateRevisionButtons();status(revisionLabel(item));return;}
+  loadingId=item.id;stage.dataset.loadingRevision=item.id;updateRevisionButtons();
+  if(!active)empty('Loading this revision','Reading the uploaded GLB and its materials.');
+  status(`Preparing ${revisionLabel(item)}${active?' · current model stays visible':''}`);
+  try{
+    let entry=force?null:cache.get(item.id);
+    if(!entry){requestController=new AbortController();entry=await prepareEntry(item,serial,requestController.signal);}
+    if(!entry||serial!==requestSerial)return;
+    remember(entry);
+    await new Promise(resolve=>{pendingSwap={entry,serial,resolve};});
+  }catch(error){
+    if(serial!==requestSerial||error.name==='AbortError')return;
+    if(!active)empty('This revision could not load',errorMessage(error),true);
+    status(`${errorMessage(error)}${active?' · previous model kept on screen':''}`,true);
+  }finally{if(serial===requestSerial){loadingId=null;stage.dataset.loadingRevision='';updateRevisionButtons();}}
+}
+function chooseRevision(value){selectedRevision=value;loadRevision(selectedItem());}
+async function refresh(){
+  try{
+    const response=await fetch('manifest.json',{cache:'no-store'});
+    if(!response.ok)throw Error(response.status===404?'This progress link was not found.':`Progress request failed (HTTP ${response.status}).`);
+    const data=await response.json();if(!Array.isArray(data.revisions))throw Error('The progress manifest is invalid.');
+    const changed=JSON.stringify(manifest?.revisions)!==JSON.stringify(data.revisions)||manifest?.current_revision!==data.current_revision;
+    manifest=data;
+    if(selectedRevision!=='latest'&&!data.revisions.some(r=>r.id===selectedRevision))selectedRevision='latest';
+    if(changed)renderRevisionButtons();
+    if(!data.revisions.length){if(!active&&!loadingId){empty('Waiting for first upload',`${provider} has not published a model to this progress page yet.`);status('No model uploaded yet.');}return;}
+    const item=selectedItem();if(!item)throw Error('The current revision was not found.');
+    if(item.id!==active?.item.id&&item.id!==loadingId)await loadRevision(item);
+  }catch(error){status(errorMessage(error),true);if(!active&&!loadingId)empty('Could not check progress',errorMessage(error),true);}
+}
+ui.play.addEventListener('click',()=>{paused=!paused;ui.play.textContent=paused?'Play':'Pause';stage.dataset.paused=String(paused);});
+ui.speed.addEventListener('input',()=>{ui.speedValue.textContent=`${Number(ui.speed.value)}×`;});
+ui.skeleton.addEventListener('change',()=>{if(active)active.skeleton.visible=ui.skeleton.checked;});
+$('#fit').addEventListener('click',()=>frame());document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>frame(b.dataset.view)));
+ui.retry.addEventListener('click',()=>{if(contextLost||!renderer){location.reload();return;}const item=selectedItem();if(item)loadRevision(item,true);else refresh();});
+canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();contextLost=true;empty('3D preview was interrupted','The browser released its graphics context. Reload the viewer to continue.',true);status('Graphics context lost. Reload to retry.',true);});
+canvas.addEventListener('webglcontextrestored',()=>location.reload());
+renderAnimationButtons();
 if(initialise()){refresh();setInterval(()=>{if(!document.hidden)refresh();},10000);document.addEventListener('visibilitychange',()=>{clock.getDelta();if(!document.hidden)refresh();});}
 
 // Upload access is scoped to a progress project. Keep its token only in this tab.
@@ -61,7 +253,7 @@ $('#uploadForm').addEventListener('submit',async event=>{
     const response=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream','X-Progress-Note':encodeURIComponent(note),'X-Upload-ID':clientId},body:file});
     let payload={};try{payload=await response.json();}catch{}
     if(!response.ok)throw Error(typeof payload.error==='string'?payload.error.slice(0,350):`Upload failed (HTTP ${response.status}).`);
-    ui.revision.value='latest';
+    selectedRevision='latest';
     report('Model published. Loading the latest revision…');
     await refresh();
     report('Upload complete. This page is following the latest revision.');

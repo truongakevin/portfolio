@@ -54,3 +54,7 @@ Uploader details and WSL commands are in [UPLOAD.md](UPLOAD.md). A user may expl
 ## Codex avatar history
 
 `/avatar/codex/` is an independent progress project containing exact historical Codex GLB exports. It uses the same viewer and its own upload token. `AVATAR_CODEX_PROJECT` in the private progress environment file and the rendered `avatar-codex.conf.template` route the stable URL. Export notes carry original version labels and source commit provenance; the display timestamp records this import, not the historical model creation. Rejected v24 has no GLB and is linked separately as an editable Blender checkpoint. Main `/avatar/` and Claude uploads remain independent.
+
+## Comparing revisions
+
+The shared progress viewer uses visible revision and animation buttons. A revision loads offscreen while the displayed model remains interactive, and replaces it only once ready. Recent models are retained in a bounded cache for quick back-and-forth comparison. Switching preserves the camera, playback setting and matching animation phase; use Rest pose or Pause to compare stationary silhouettes. Failed or superseded loads do not clear the displayed model. The initial model alone is automatically fitted; later Fit and camera buttons remain explicit actions.
