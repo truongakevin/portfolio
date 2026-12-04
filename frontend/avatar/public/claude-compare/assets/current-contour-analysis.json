@@ -1,0 +1,304 @@
+{
+  "revision": {
+    "id": "779e72de906e4d59a3f4ee8ec2a29ddd",
+    "sha256": "eb1b0bdd0419788a66f268c89e1522628dd99ed259cba04bafac564157439ce4",
+    "note": "Codex garment silhouette revision, based on Claude Pass 4"
+  },
+  "method": "Same aligned canvases. Inner lines are manual visual guides, about 10 px uncertainty per boundary; widths and offsets are approximate. Outer spans measured from actual alpha at fixed rows.",
+  "front_inner_torso": [
+    {
+      "row": 620,
+      "reference": {
+        "left": 288.0,
+        "right": 502.0,
+        "width": 214.0
+      },
+      "model": {
+        "left": 281.6,
+        "right": 504.8,
+        "width": 223.2
+      },
+      "signed_width_error": 9.2
+    },
+    {
+      "row": 660,
+      "reference": {
+        "left": 277.0,
+        "right": 513.0,
+        "width": 236.0
+      },
+      "model": {
+        "left": 274.8,
+        "right": 514.0,
+        "width": 239.3
+      },
+      "signed_width_error": 3.3
+    },
+    {
+      "row": 695,
+      "reference": {
+        "left": 268.0,
+        "right": 522.0,
+        "width": 254.0
+      },
+      "model": {
+        "left": 265.7,
+        "right": 520.8,
+        "width": 255.2
+      },
+      "signed_width_error": 1.2
+    },
+    {
+      "row": 721,
+      "reference": {
+        "left": 265.0,
+        "right": 525.0,
+        "width": 260.0
+      },
+      "model": {
+        "left": 261.1,
+        "right": 525.0,
+        "width": 263.9
+      },
+      "signed_width_error": 3.9
+    }
+  ],
+  "three_inner_sleeve": [
+    {
+      "row": 624,
+      "reference_x": 321.0,
+      "model_x": 286.1,
+      "model_minus_reference_x": -34.9
+    },
+    {
+      "row": 660,
+      "reference_x": 312.5,
+      "model_x": 297.1,
+      "model_minus_reference_x": -15.4
+    },
+    {
+      "row": 698,
+      "reference_x": 304.0,
+      "model_x": 283.8,
+      "model_minus_reference_x": -20.2
+    },
+    {
+      "row": 721,
+      "reference_x": 301.3,
+      "model_x": 275.5,
+      "model_minus_reference_x": -25.8
+    }
+  ],
+  "hood_height": {
+    "front": [
+      {
+        "column": 285,
+        "reference_y": 520.2,
+        "model_y": 499.8,
+        "model_minus_reference_y": -20.4
+      },
+      {
+        "column": 310,
+        "reference_y": 528.1,
+        "model_y": 516.2,
+        "model_minus_reference_y": -12.0
+      },
+      {
+        "column": 340,
+        "reference_y": 546.1,
+        "model_y": 541.7,
+        "model_minus_reference_y": -4.4
+      },
+      {
+        "column": 370,
+        "reference_y": 580.3,
+        "model_y": 572.4,
+        "model_minus_reference_y": -7.9
+      }
+    ],
+    "three": [
+      {
+        "column": 275,
+        "reference_y": 518.5,
+        "model_y": 502.0,
+        "model_minus_reference_y": -16.5
+      },
+      {
+        "column": 310,
+        "reference_y": 525.8,
+        "model_y": 513.9,
+        "model_minus_reference_y": -11.9
+      },
+      {
+        "column": 350,
+        "reference_y": 547.8,
+        "model_y": 541.2,
+        "model_minus_reference_y": -6.6
+      },
+      {
+        "column": 390,
+        "reference_y": 580.3,
+        "model_y": 577.5,
+        "model_minus_reference_y": -2.8
+      }
+    ]
+  },
+  "pants_outer": {
+    "front": [
+      {
+        "row": 827,
+        "height_fraction": 0.76,
+        "spans": {
+          "reference": [
+            234,
+            564
+          ],
+          "model": [
+            228,
+            560
+          ]
+        },
+        "width_px": {
+          "reference": 330,
+          "model": 332
+        },
+        "signed_error_px": 2
+      },
+      {
+        "row": 889,
+        "height_fraction": 0.82,
+        "spans": {
+          "reference": [
+            220,
+            567
+          ],
+          "model": [
+            215,
+            573
+          ]
+        },
+        "width_px": {
+          "reference": 347,
+          "model": 358
+        },
+        "signed_error_px": 11
+      },
+      {
+        "row": 950,
+        "height_fraction": 0.88,
+        "spans": {
+          "reference": [
+            203,
+            583
+          ],
+          "model": [
+            204,
+            584
+          ]
+        },
+        "width_px": {
+          "reference": 380,
+          "model": 380
+        },
+        "signed_error_px": 0
+      },
+      {
+        "row": 991,
+        "height_fraction": 0.92,
+        "spans": {
+          "reference": [
+            222,
+            565
+          ],
+          "model": [
+            218,
+            571
+          ]
+        },
+        "width_px": {
+          "reference": 343,
+          "model": 353
+        },
+        "signed_error_px": 10
+      }
+    ],
+    "three": [
+      {
+        "row": 829,
+        "height_fraction": 0.76,
+        "spans": {
+          "reference": [
+            220,
+            548
+          ],
+          "model": [
+            214,
+            545
+          ]
+        },
+        "width_px": {
+          "reference": 328,
+          "model": 331
+        },
+        "signed_error_px": 3
+      },
+      {
+        "row": 890,
+        "height_fraction": 0.82,
+        "spans": {
+          "reference": [
+            206,
+            560
+          ],
+          "model": [
+            212,
+            558
+          ]
+        },
+        "width_px": {
+          "reference": 354,
+          "model": 346
+        },
+        "signed_error_px": -8
+      },
+      {
+        "row": 952,
+        "height_fraction": 0.88,
+        "spans": {
+          "reference": [
+            188,
+            558
+          ],
+          "model": [
+            202,
+            564
+          ]
+        },
+        "width_px": {
+          "reference": 370,
+          "model": 362
+        },
+        "signed_error_px": -8
+      },
+      {
+        "row": 993,
+        "height_fraction": 0.92,
+        "spans": {
+          "reference": [
+            210,
+            541
+          ],
+          "model": [
+            210,
+            549
+          ]
+        },
+        "width_px": {
+          "reference": 331,
+          "model": 339
+        },
+        "signed_error_px": 8
+      }
+    ]
+  }
+}

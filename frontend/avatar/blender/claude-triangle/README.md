@@ -48,3 +48,9 @@ pocket layout and fabric folds retain visible differences.
 
 Published revision: `779e72de906e4d59a3f4ee8ec2a29ddd`.
 Output SHA256: `eb1b0bdd0419788a66f268c89e1522628dd99ed259cba04bafac564157439ce4`.
+
+`contour-review.py` generates clean contour-only images and outer-silhouette
+difference fills for the current revision, with fixed alignment. Pink fill means
+reference-only area, blue fill means model-only area, gray means overlap. Inner
+lines remain approximate manual guides. The comparison page exposes Contours,
+Image overlay and Difference modes without changing the model.
