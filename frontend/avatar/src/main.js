@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {loadGLBAvatar} from './model-loader.js';
+import {loadGLBAvatar,MOTION_NAMES} from './model-loader.js';
 function reference(open){document.querySelector('#reference').hidden=!open;document.querySelector('#reference-toggle').setAttribute('aria-expanded',String(open));if(!open)document.querySelector('#reference-toggle').focus();}document.querySelector('#reference-toggle').onclick=()=>reference(document.querySelector('#reference').hidden);document.querySelector('#close-reference').onclick=()=>reference(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')reference(false);});
 const viewport=document.querySelector('#viewport');
@@ -21,10 +21,10 @@ let targetY=1.9;
 const views={front:[0,2.9,9.6],side:[9.6,2.9,0],back:[0,2.9,-9.6],three:[4.5,3.1,8.6]};
 function setView(name){controls.autoRotate=false;document.querySelector('#spin').setAttribute('aria-pressed','false');camera.position.set(views[name][0],views[name][1]-1.9+targetY,views[name][2]);controls.target.set(0,targetY,0);controls.update();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)));}setView('three');
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-const motionTitles={idle:'Just hanging out',wave:'Oh, hey there',walk:'On my way',dance:'A little groove'};
+const motionTitles={idle:'Just hanging out',wave:'Oh, hey there',walk:'On my way',dance:'A little groove',tpose:'T-pose'};
 let pose='idle',paused=matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,time=0,last=0;
 function syncPause(){document.querySelector('#pause').textContent=paused?'Play animation':'Pause animation';document.querySelector('#pause').setAttribute('aria-pressed',String(paused));}syncPause();
-function syncMotions(){const available=avatar.animations||[];document.querySelectorAll('[data-pose]').forEach(b=>{const ready=available.includes(b.dataset.pose);b.disabled=!ready;b.title=ready?'': 'This GLB does not contain a matching animation clip.';b.setAttribute('aria-pressed',String(ready&&b.dataset.pose===pose));});document.querySelector('#pause').disabled=!available.length;document.querySelector('#speed').disabled=!available.length;}
+function syncMotions(){const available=avatar.animations||[];document.querySelectorAll('[data-pose]').forEach(b=>{const ready=available.includes(b.dataset.pose);b.disabled=!ready;b.title=ready?'':b.dataset.pose==='tpose'?'This model cannot make the T-pose.':'This GLB does not contain a matching animation clip.';b.setAttribute('aria-pressed',String(ready&&b.dataset.pose===pose));});document.querySelector('#pause').disabled=!available.length;document.querySelector('#speed').disabled=!available.length;}
 document.querySelectorAll('[data-pose]').forEach(b=>b.addEventListener('click',()=>{if(avatar.setPose(b.dataset.pose)===false)return;pose=b.dataset.pose;document.querySelectorAll('[data-pose]').forEach(p=>p.setAttribute('aria-pressed',String(p===b)));document.querySelector('#motion-title').textContent=motionTitles[pose];paused=false;syncPause();}));
 document.querySelector('#pause').onclick=()=>{paused=!paused;syncPause();};
 document.querySelector('#speed').oninput=e=>{speed=Number(e.target.value);document.querySelector('#speed-value').textContent=`${speed}×`;};
@@ -47,7 +47,7 @@ loadGLBAvatar('models/kevin.glb').then(loaded=>{
     ? `3D model loaded. Available animations: ${avatar.animations.map(n=>n==='sleep'?'sleepy':n).join(', ')}.${missing.length?` Missing clips: ${missing.join(', ')}.`:''}`
     : `3D model loaded. ${avatar.clipNames.length?'Its clips have no recognized motion names.':'It contains no animation clips.'} Rotation and zoom are available; animation controls are disabled.`;
   modelStatus.title=avatar.clipNames.length?`Embedded clips: ${avatar.clipNames.join(', ')}`:'No embedded animation clips.';
-  modelStatus.hidden=!missing.length&&avatar.animations.length===4;syncMotions();syncPause();setView('three');
+  modelStatus.hidden=!missing.length&&avatar.animations.length===MOTION_NAMES.length;syncMotions();syncPause();setView('three');
   window.dispatchEvent(new CustomEvent('avatar-model-status',{detail:{source:'glb',animations:avatar.animations,clipNames:avatar.clipNames}}));
 }).catch(error=>{
   modelStatus.textContent=error.code==='MODEL_MISSING'

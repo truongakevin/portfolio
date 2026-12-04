@@ -41,7 +41,7 @@ pose and idle use relaxed arms alongside the body, not hands in pockets.
 from Kevin’s original three-quarter concept and adopted on December 3, 2026.
 The prior front derivative is retained in the comparison history.
 The viewer provides orbit/zoom, camera presets, auto rotation, a concept panel,
-four animation controls, pause, and speed. Assets use relative links for `/avatar/`.
+four animation controls, a static T-pose, pause, and speed. Assets use relative links for `/avatar/`.
 
 ## Blender source
 
@@ -137,3 +137,9 @@ Metric changes caused by the regenerated reference are not model improvements.
 A separately validated derivative generated directly from the approved front and three-quarter is now preserved in `public/compare/live-v20/` and used by Compare. The v19 revision remains unchanged for comparison history.
 
 The v19 method tests are documented in `blender/method-tests-v19/` and published separately at `/avatar/experiments/`. The main model remains v18. A regenerated compact-arm T-pose reference replaces the earlier overlong-arm derivative; the reference update is explicitly distinguished from a model improvement.
+
+## Viewer T-pose
+
+The viewer offers a static T-pose alongside Idle, Wave, Walk and Dance. It derives a constant rig clip at load time from the named upper-arm, forearm and hand bones, retaining the idle torso/legs and aligning actual distal hand geometry horizontally. This uses the comparison pose recipe and does not alter the GLB or default arms-down idle. Mixer crossfades preserve transitions; wave morph corrections reset on entry to T-pose. A model without the required named arm rig disables this control.
+
+Run `node avatar/scripts/verify-tpose.mjs avatar/public/models/kevin.glb` from `frontend` to verify evaluated horizontal arms/hands, static pose stability, morph reset, and return to the existing clips. This check also runs before deployment.

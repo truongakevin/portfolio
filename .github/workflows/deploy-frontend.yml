@@ -43,7 +43,9 @@ jobs:
         run: npm run build
 
       - name: Verify avatar assets and animation clips
-        run: npm run test:avatar -- --require-model
+        run: |
+          npm run test:avatar -- --require-model
+          node avatar/scripts/verify-tpose.mjs
 
       - name: Check Astro types
         run: npm run check

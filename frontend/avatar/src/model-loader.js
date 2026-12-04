@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {capturePose,captureRestBoneRotations,createTposeClip} from './tpose.js';
 
-export const MOTION_NAMES = ['idle','wave','walk','dance'];
+export const MOTION_NAMES = ['idle','wave','walk','dance','tpose'];
 const aliases = {
   idle:['idle','idling','standingidle','breathing','breath'],
   wave:['wave','waving','handwave','wavinghand'],
   walk:['walk','walking','walkcycle'],
   dance:['dance','dancing','happysway','happy sway'],
+  tpose:['tpose','technicaltpose'],
 };
 
 // Do not guess what an unnamed provider clip does. Only recognizable names map.
@@ -38,6 +40,7 @@ export function createGLBAvatar(gltf,{height=3.7,maxWidth=3.8,maxDepth=3}={}) {
   if(!gltf?.scene)throw new Error('The GLB does not contain a scene.');
   const mixer=new THREE.AnimationMixer(gltf.scene);
   const mapped=mapAnimationClips(gltf.animations||[]);
+  const restRotations=captureRestBoneRotations(gltf.scene);
   // Frame the relaxed default pose, not the wider construction T-pose.
   if(mapped.idle){mixer.clipAction(mapped.idle).play();mixer.update(0);}
   gltf.scene.updateMatrixWorld(true);
@@ -49,7 +52,10 @@ export function createGLBAvatar(gltf,{height=3.7,maxWidth=3.8,maxDepth=3}={}) {
   const fit=new THREE.Group();fit.scale.setScalar(scale);root.add(fit);
   const center=new THREE.Group();center.position.set(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);fit.add(center);center.add(gltf.scene);
   gltf.scene.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;if(node.isSkinnedMesh)node.frustumCulled=false;}});
+  const restoreIdle=capturePose(gltf.scene);
   mixer.stopAllAction();
+  restoreIdle();
+  if(!mapped.tpose){const clip=createTposeClip(gltf.scene,restRotations);if(clip)mapped.tpose=clip;}
   const animations=MOTION_NAMES.filter(name=>mapped[name]);
   const actions=new Map();let current=null,pose=null,lastTime=null;
   function setPose(name) {

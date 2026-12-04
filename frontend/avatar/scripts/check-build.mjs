@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../../public/avatar/',import.meta.url));
 const html=await readFile(`${root}index.html`,'utf8');
 for(const asset of ['index.html','app.js','style.css','concept.png'])assert((await stat(`${root}${asset}`)).size>0,`${asset} missing or empty`);
-assert.deepEqual([...html.matchAll(/data-pose="([^"]+)"/g)].map(m=>m[1]).sort(),['dance','idle','walk','wave'],'Expected exactly four animation controls');
+assert.deepEqual([...html.matchAll(/data-pose="([^"]+)"/g)].map(m=>m[1]).sort(),['dance','idle','tpose','walk','wave'],'Expected four animations and the T-pose control');
 for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){
  const path=match[1];
  if(path==='./'||path.startsWith('http')||path.startsWith('#'))continue;
@@ -26,4 +26,4 @@ if(process.argv.includes('--require-model')){
  for(const name of ['idle','wave','walk','dance'])assert(gltf.animations.some(a=>a.name.toLowerCase()===name&&a.channels?.length),`Missing embedded ${name} animation`);
  console.log(`GLB checked: ${gltf.meshes.length} meshes; all four named animations present.`);
 }
-console.log('Avatar build assets, route-relative links, and four animation controls checked.');
+console.log('Avatar build assets, route-relative links, four animations and the T-pose control checked.');
