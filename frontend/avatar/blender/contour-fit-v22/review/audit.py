@@ -65,6 +65,8 @@ for view in ['front','three','back','tpose']:
         im.save(out/f'model-{version}-{view}.png');mask=np.asarray(im)[:,:,3]>127
         q['contours'][version]=contour(mask).tolist()
         q['metrics'][version]={name:metrics(mref,mask,(int(top+lo*height),int(top+hi*height)+1)) for name,(lo,hi) in regions.items()}
+        hem_rows={'front':(975,1025),'three':(960,1015),'back':(975,1025),'tpose':(667,708)}
+        q['metrics'][version]['ankle_hem']=metrics(mref,mask,hem_rows[view])
         # Use the same neutral background under both layers, with alpha for model geometry.
         bg=Image.new('RGBA',size,'#e5dfda');bg.alpha_composite(im)
         overlay=Image.blend(ref,bg,.5).convert('RGB');draw=ImageDraw.Draw(overlay)
