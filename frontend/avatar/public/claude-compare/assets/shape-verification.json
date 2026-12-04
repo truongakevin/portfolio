@@ -1,0 +1,18 @@
+{
+  "/tmp/claude-triangle/torso.glb": {
+    "281": "outer_hoodie:POSITION",
+    "282": "outer_hoodie:NORMAL",
+    "286": "outer_hoodie:POSITION",
+    "287": "outer_hoodie:NORMAL",
+    "291": "outer_hoodie:POSITION",
+    "292": "outer_hoodie:NORMAL",
+    "321": "shirt_tee:POSITION",
+    "322": "shirt_tee:NORMAL"
+  },
+  "/tmp/claude-triangle/legs.glb": {
+    "296": "pants_cargo:POSITION",
+    "297": "pants_cargo:NORMAL"
+  },
+  "output_sha256": "eb1b0bdd0419788a66f268c89e1522628dd99ed259cba04bafac564157439ce4",
+  "invariants": "All nodes, skins, bind matrices, animation keys, UVs, weights, morphs, topology and non-garment buffers unchanged."
+}

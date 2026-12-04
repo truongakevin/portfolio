@@ -1,0 +1,42 @@
+{
+  "input_sha256": "5a23b7702d93d86cc366044e2bd792650ce055c4ffb906ec33146f76fb4a9141",
+  "output_sha256": "cf7e3fb61efa836e7cfe87c180c64bd24f0b06d8ef5b9791cab73e533c8fc91d",
+  "touched_accessors": [
+    281,
+    282,
+    286,
+    287,
+    291,
+    292,
+    321,
+    322
+  ],
+  "torso_components": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    9
+  ],
+  "strength": 1.0,
+  "changes": {
+    "281": {
+      "changed_vertices": 9570,
+      "max_displacement_m": 0.025183985009789467
+    },
+    "286": {
+      "changed_vertices": 1740,
+      "max_displacement_m": 0.008189215324819088
+    },
+    "291": {
+      "changed_vertices": 24,
+      "max_displacement_m": 0.005959431175142527
+    },
+    "321": {
+      "changed_vertices": 1657,
+      "max_displacement_m": 0.023020856082439423
+    }
+  },
+  "protected": "Hood, outer sleeves, head, hands, pants, shoes, every skin/animation/accessory array unchanged. Hidden tee underlayer follows narrow torso; tee neckline protected."
+}

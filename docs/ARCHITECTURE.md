@@ -60,3 +60,7 @@ Claude contour comparison remains at `/avatar/claude-compare/`, linked from the
 working viewer. Its static files live in `frontend/avatar/public/claude-compare`.
 The nested working-viewer proxy is declared in
 `deployment/nginx/avatar-claude.conf.template`.
+
+The Codex Claude-model viewer now includes an actual triangular garment mesh
+revision. Rebuild and verification source is `frontend/avatar/blender/claude-triangle`;
+its original Claude baseline remains in the independent progress history.
