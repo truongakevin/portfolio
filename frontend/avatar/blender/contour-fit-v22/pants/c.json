@@ -1,0 +1,29 @@
+{
+  "variant": "c",
+  "input_sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "sha256": "326f994eb5b085363d8a4e678705dd9d582258c754d9f3acb62c9c5921127960",
+  "changes": [
+    {
+      "mesh": "geometry_0",
+      "material": 0,
+      "changed": 2486,
+      "max_displacement": 0.05812241162028319,
+      "min_jacobian": 0.5870569974374864,
+      "max_jacobian": 1.6300564971560365,
+      "posed_jacobian_singular_min": 0.5381403658984069,
+      "posed_jacobian_singular_max": 1.98639513160799,
+      "changed_posed_bounds": [
+        [
+          -0.7514107825044645,
+          0.19316312163457658,
+          -0.5317343583898726
+        ],
+        [
+          0.738267161462784,
+          0.5591130594044995,
+          0.46962188462042886
+        ]
+      ]
+    }
+  ]
+}

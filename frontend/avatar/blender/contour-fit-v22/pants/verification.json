@@ -1,0 +1,18 @@
+{
+  "source_sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+  "candidate_sha256": "326f994eb5b085363d8a4e678705dd9d582258c754d9f3acb62c9c5921127960",
+  "nodes_skins_clips_mesh_structure_identical": true,
+  "uv_indices_joint_weights_animation_arrays_unchanged": true,
+  "nonmain_materials_unchanged": true,
+  "head_neck_arm_hand_weighted_vertices_unchanged": true,
+  "changed_accessors": [
+    0,
+    1
+  ],
+  "clips": [
+    "dance",
+    "idle",
+    "walk",
+    "wave"
+  ]
+}

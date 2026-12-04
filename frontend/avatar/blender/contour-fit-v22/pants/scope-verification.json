@@ -1,0 +1,20 @@
+{
+  "all_vertices_above_y056_and_below_y019_exactly_unchanged": true,
+  "all_vertices_within_0025_of_original_shoe_surface_exactly_unchanged": true,
+  "support": [
+    {
+      "material": 0,
+      "count": 2486,
+      "idle_support_min": [
+        -0.7514107825044645,
+        0.19316312163457658,
+        -0.5317343583898726
+      ],
+      "idle_support_max": [
+        0.738267161462784,
+        0.5591130594044995,
+        0.46962188462042886
+      ]
+    }
+  ]
+}

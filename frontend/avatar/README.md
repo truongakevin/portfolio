@@ -48,7 +48,9 @@ four animation controls, a static T-pose, pause, and speed. Assets use relative 
 The original procedural builders in `blender/` are retained for history. Their
 published result was rejected for likeness and is not the replacement pipeline.
 
-The latest four-view contour fit is maintained in `blender/four-fit-v18/`. It adjusts lower-leg drape, hand orientation and head placement, with frozen camera and Before/After overlays for all four views. The hood repair was rejected and is not included.
+The latest four-view contour fit is maintained in `blender/contour-fit-v22/`. It makes a bounded hood profile adjustment and improves lower-pants drape against fixed front, three-quarter, back and T-pose references. The default stays arms down. Before/After at `/avatar/compare/` uses v18 and v22, with tracked inner guides and width samples. Angular hood folds and some sleeve boundaries remain imperfect.
+
+The preceding fit is maintained in `blender/four-fit-v18/`. It adjusts lower-leg drape, hand orientation and head placement, with frozen camera and Before/After overlays for all four views. The hood repair was rejected and is not included.
 
 The preceding torso-to-inner-sleeve surface smoothing is maintained in
 `blender/torso-smoothing-v15/`. It rounds the concave contact channel, with
@@ -108,11 +110,11 @@ already served files. To roll back an update, redeploy its prior known-good comm
 ## Reference comparison
 
 `public/compare/` serves `/avatar/compare/` with front, three-quarter, back and
-front T-pose views. The `live-v20` snapshot uses exact v15 and v18 model renders,
+front T-pose views. The `live-v22` snapshot uses exact v18 and v22 model renders,
 uniform crown-to-sole alignment and a frozen camera per view. The generated
 back and T-pose references are design interpretations derived from the approved
 front and three-quarter images, not calibrated evidence of hidden geometry.
-See `blender/four-fit-v18/` for the corrected static hand pose, contour measurements and rebuild recipes. The initial reference generation remains in `blender/multiview-v17/`.
+See `blender/contour-fit-v22/` for this contour pass and measurements. `blender/four-fit-v18/` documents the corrected static hand pose and earlier fit. The initial reference generation remains in `blender/multiview-v17/`.
 
 T-pose uses a landscape canvas so full hands and feet fit. It is a temporary
 render pose and does not alter the viewer's arms-down default or four clips.
@@ -136,7 +138,7 @@ prompt and provenance are preserved. Historical v17 and v18 audits are unchanged
 Metric changes caused by the regenerated reference are not model improvements.
 A separately validated derivative generated directly from the approved front and three-quarter is now preserved in `public/compare/live-v20/` and used by Compare. The v19 revision remains unchanged for comparison history.
 
-The v19 method tests are documented in `blender/method-tests-v19/` and published separately at `/avatar/experiments/`. The main model remains v18. A regenerated compact-arm T-pose reference replaces the earlier overlong-arm derivative; the reference update is explicitly distinguished from a model improvement.
+The v19 method tests are documented in `blender/method-tests-v19/` and published separately at `/avatar/experiments/`. At that test publication the main model remained v18; the current contour pass is v22. A regenerated compact-arm T-pose reference replaces the earlier overlong-arm derivative; the reference update is explicitly distinguished from a model improvement.
 
 ## Viewer T-pose
 

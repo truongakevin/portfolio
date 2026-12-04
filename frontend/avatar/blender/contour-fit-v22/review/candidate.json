@@ -1,0 +1,16 @@
+{
+  "sha256": "b172aac43a1045f799fdd2ee2ca702329b485dc80f28147985b67947f991679c",
+  "changed_unique_vertices": 1099,
+  "max_displacement": 0.028000000000000025,
+  "gain": 1.0,
+  "min_face_cos": 0.6334774038586336,
+  "min_face_area_ratio": 0.6234842816504557,
+  "min_local_jacobian": 0.7300090638306144,
+  "morph_vertices_updated": 0,
+  "contact_guard": 0.06,
+  "tip_drop": 0.018,
+  "profile": "lower-tips",
+  "dx": 0.028,
+  "dz": 0.0,
+  "source_sha256": "326f994eb5b085363d8a4e678705dd9d582258c754d9f3acb62c9c5921127960"
+}

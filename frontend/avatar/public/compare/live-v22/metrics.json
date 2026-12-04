@@ -1,0 +1,346 @@
+{
+  "front": {
+    "before": {
+      "whole": {
+        "rows": [
+          48,
+          1075
+        ],
+        "silhouette_iou": 0.95675,
+        "mean_outer_edge_error_px": 7.35,
+        "p95_outer_edge_error_px": 24.35,
+        "mean_signed_width_error_px": 0.208
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          448,
+          582
+        ],
+        "silhouette_iou": 0.93904,
+        "mean_outer_edge_error_px": 8.172,
+        "p95_outer_edge_error_px": 31.0,
+        "mean_signed_width_error_px": -0.284
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          581,
+          726
+        ],
+        "silhouette_iou": 0.99228,
+        "mean_outer_edge_error_px": 1.576,
+        "p95_outer_edge_error_px": 3.0,
+        "mean_signed_width_error_px": -2.945
+      },
+      "pants_below_hands": {
+        "rows": [
+          807,
+          992
+        ],
+        "silhouette_iou": 0.97954,
+        "mean_outer_edge_error_px": 3.295,
+        "p95_outer_edge_error_px": 21.0,
+        "mean_signed_width_error_px": 5.141
+      }
+    },
+    "after": {
+      "whole": {
+        "rows": [
+          48,
+          1075
+        ],
+        "silhouette_iou": 0.95855,
+        "mean_outer_edge_error_px": 7.064,
+        "p95_outer_edge_error_px": 24.35,
+        "mean_signed_width_error_px": 0.828
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          448,
+          582
+        ],
+        "silhouette_iou": 0.94795,
+        "mean_outer_edge_error_px": 6.642,
+        "p95_outer_edge_error_px": 31.0,
+        "mean_signed_width_error_px": 3.642
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          581,
+          726
+        ],
+        "silhouette_iou": 0.99228,
+        "mean_outer_edge_error_px": 1.576,
+        "p95_outer_edge_error_px": 3.0,
+        "mean_signed_width_error_px": -2.945
+      },
+      "pants_below_hands": {
+        "rows": [
+          807,
+          992
+        ],
+        "silhouette_iou": 0.97923,
+        "mean_outer_edge_error_px": 3.373,
+        "p95_outer_edge_error_px": 21.0,
+        "mean_signed_width_error_px": 4.714
+      }
+    }
+  },
+  "three": {
+    "before": {
+      "whole": {
+        "rows": [
+          48,
+          1077
+        ],
+        "silhouette_iou": 0.90829,
+        "mean_outer_edge_error_px": 15.439,
+        "p95_outer_edge_error_px": 40.0,
+        "mean_signed_width_error_px": -13.351
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          448,
+          583
+        ],
+        "silhouette_iou": 0.90677,
+        "mean_outer_edge_error_px": 12.878,
+        "p95_outer_edge_error_px": 28.55,
+        "mean_signed_width_error_px": 1.089
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          582,
+          727
+        ],
+        "silhouette_iou": 0.92412,
+        "mean_outer_edge_error_px": 13.366,
+        "p95_outer_edge_error_px": 25.0,
+        "mean_signed_width_error_px": 2.759
+      },
+      "pants_below_hands": {
+        "rows": [
+          808,
+          994
+        ],
+        "silhouette_iou": 0.95237,
+        "mean_outer_edge_error_px": 8.414,
+        "p95_outer_edge_error_px": 35.0,
+        "mean_signed_width_error_px": -5.462
+      }
+    },
+    "after": {
+      "whole": {
+        "rows": [
+          48,
+          1077
+        ],
+        "silhouette_iou": 0.90939,
+        "mean_outer_edge_error_px": 15.278,
+        "p95_outer_edge_error_px": 39.0,
+        "mean_signed_width_error_px": -12.743
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          448,
+          583
+        ],
+        "silhouette_iou": 0.91214,
+        "mean_outer_edge_error_px": 12.226,
+        "p95_outer_edge_error_px": 22.55,
+        "mean_signed_width_error_px": 3.519
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          582,
+          727
+        ],
+        "silhouette_iou": 0.92412,
+        "mean_outer_edge_error_px": 13.366,
+        "p95_outer_edge_error_px": 25.0,
+        "mean_signed_width_error_px": 2.759
+      },
+      "pants_below_hands": {
+        "rows": [
+          808,
+          994
+        ],
+        "silhouette_iou": 0.95466,
+        "mean_outer_edge_error_px": 8.129,
+        "p95_outer_edge_error_px": 32.45,
+        "mean_signed_width_error_px": -4.14
+      }
+    }
+  },
+  "back": {
+    "before": {
+      "whole": {
+        "rows": [
+          48,
+          1076
+        ],
+        "silhouette_iou": 0.94944,
+        "mean_outer_edge_error_px": 8.74,
+        "p95_outer_edge_error_px": 30.0,
+        "mean_signed_width_error_px": 5.4
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          448,
+          583
+        ],
+        "silhouette_iou": 0.94491,
+        "mean_outer_edge_error_px": 7.733,
+        "p95_outer_edge_error_px": 36.0,
+        "mean_signed_width_error_px": 5.037
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          582,
+          726
+        ],
+        "silhouette_iou": 0.99015,
+        "mean_outer_edge_error_px": 2.003,
+        "p95_outer_edge_error_px": 4.65,
+        "mean_signed_width_error_px": 1.743
+      },
+      "pants_below_hands": {
+        "rows": [
+          807,
+          993
+        ],
+        "silhouette_iou": 0.97162,
+        "mean_outer_edge_error_px": 5.108,
+        "p95_outer_edge_error_px": 21.45,
+        "mean_signed_width_error_px": 5.0
+      }
+    },
+    "after": {
+      "whole": {
+        "rows": [
+          48,
+          1076
+        ],
+        "silhouette_iou": 0.95057,
+        "mean_outer_edge_error_px": 8.568,
+        "p95_outer_edge_error_px": 30.0,
+        "mean_signed_width_error_px": 6.013
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          448,
+          583
+        ],
+        "silhouette_iou": 0.94683,
+        "mean_outer_edge_error_px": 7.193,
+        "p95_outer_edge_error_px": 36.0,
+        "mean_signed_width_error_px": 8.904
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          582,
+          726
+        ],
+        "silhouette_iou": 0.99015,
+        "mean_outer_edge_error_px": 2.003,
+        "p95_outer_edge_error_px": 4.65,
+        "mean_signed_width_error_px": 1.743
+      },
+      "pants_below_hands": {
+        "rows": [
+          807,
+          993
+        ],
+        "silhouette_iou": 0.97204,
+        "mean_outer_edge_error_px": 5.07,
+        "p95_outer_edge_error_px": 21.45,
+        "mean_signed_width_error_px": 4.538
+      }
+    }
+  },
+  "tpose": {
+    "before": {
+      "whole": {
+        "rows": [
+          24,
+          735
+        ],
+        "silhouette_iou": 0.91239,
+        "mean_outer_edge_error_px": 11.004,
+        "p95_outer_edge_error_px": 37.0,
+        "mean_signed_width_error_px": 0.477
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          300,
+          394
+        ],
+        "silhouette_iou": 0.85,
+        "mean_outer_edge_error_px": 28.612,
+        "p95_outer_edge_error_px": 114.0,
+        "mean_signed_width_error_px": 30.862
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          393,
+          493
+        ],
+        "silhouette_iou": 0.87971,
+        "mean_outer_edge_error_px": 10.5,
+        "p95_outer_edge_error_px": 64.1,
+        "mean_signed_width_error_px": 10.42
+      },
+      "pants_below_hands": {
+        "rows": [
+          549,
+          678
+        ],
+        "silhouette_iou": 0.95866,
+        "mean_outer_edge_error_px": 5.081,
+        "p95_outer_edge_error_px": 10.0,
+        "mean_signed_width_error_px": -9.512
+      }
+    },
+    "after": {
+      "whole": {
+        "rows": [
+          24,
+          735
+        ],
+        "silhouette_iou": 0.91282,
+        "mean_outer_edge_error_px": 10.958,
+        "p95_outer_edge_error_px": 37.0,
+        "mean_signed_width_error_px": 0.557
+      },
+      "hood_upper_sleeves": {
+        "rows": [
+          300,
+          394
+        ],
+        "silhouette_iou": 0.8488,
+        "mean_outer_edge_error_px": 28.612,
+        "p95_outer_edge_error_px": 114.0,
+        "mean_signed_width_error_px": 30.862
+      },
+      "lower_sleeve_torso": {
+        "rows": [
+          393,
+          493
+        ],
+        "silhouette_iou": 0.87971,
+        "mean_outer_edge_error_px": 10.5,
+        "p95_outer_edge_error_px": 64.1,
+        "mean_signed_width_error_px": 10.42
+      },
+      "pants_below_hands": {
+        "rows": [
+          549,
+          678
+        ],
+        "silhouette_iou": 0.95929,
+        "mean_outer_edge_error_px": 5.043,
+        "p95_outer_edge_error_px": 10.0,
+        "mean_signed_width_error_px": -9.837
+      }
+    }
+  }
+}

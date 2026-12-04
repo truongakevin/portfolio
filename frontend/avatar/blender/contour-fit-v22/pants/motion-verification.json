@@ -1,0 +1,47 @@
+{
+  "skinnedMeshes": 16,
+  "results": [
+    {
+      "clip": "dance",
+      "duration": 3.2333333492279053,
+      "sampledMaxMovement": 0.324254377771133,
+      "bounds": [
+        2.0186766264719114,
+        3.9253774279517297,
+        1.4015328263410727
+      ]
+    },
+    {
+      "clip": "idle",
+      "duration": 4.0333333015441895,
+      "sampledMaxMovement": 0.018714467650201173,
+      "bounds": [
+        1.9119683217263583,
+        3.9297735896887263,
+        1.3941051236428041
+      ]
+    },
+    {
+      "clip": "walk",
+      "duration": 1.6333333253860474,
+      "sampledMaxMovement": 0.6148700469150097,
+      "bounds": [
+        1.9332882553456427,
+        3.905302692498173,
+        1.4950476040638028
+      ]
+    },
+    {
+      "clip": "wave",
+      "duration": 3.2333333492279053,
+      "sampledMaxMovement": 1.298775286689884,
+      "bounds": [
+        2.068173478262008,
+        3.932372890540698,
+        1.4142308418148142
+      ]
+    }
+  ],
+  "sleeveTransitions": "wave correction activates and resets for idle, walk, dance",
+  "scope": "sampled numerical deformation and transition checks, visual review required"
+}

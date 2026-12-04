@@ -1,0 +1,23 @@
+{
+  "mild": {
+    "sha256": "938b31b451208cb6bde807a1f61777ed7d50f4a683537e32ae8b9a5c02ae1ed2",
+    "only_cloth_position_normal_and_morph_values_changed": true,
+    "topology_UVs_colors_weights_rig_materials_images_animation_keys_unchanged": true,
+    "matching_all_four_render_hashes": true,
+    "decision": "rejected, original support misses upper puff; corrected support improves Tpose but harms front/back silhouette"
+  },
+  "strong": {
+    "sha256": "17d5c9b00eb499e0342a89f11dde6a2df7d2bca2c57939b81239f94f254491a0",
+    "only_cloth_position_normal_and_morph_values_changed": true,
+    "topology_UVs_colors_weights_rig_materials_images_animation_keys_unchanged": true,
+    "matching_all_four_render_hashes": true,
+    "decision": "rejected, original support misses upper puff; corrected support improves Tpose but harms front/back silhouette"
+  },
+  "corrected": {
+    "sha256": "af5439e1d1bb897426ec7a1d4147d27d6d9ded1ac0a5ce3560f0279205cec69d",
+    "only_cloth_position_normal_and_morph_values_changed": true,
+    "topology_UVs_colors_weights_rig_materials_images_animation_keys_unchanged": true,
+    "matching_all_four_render_hashes": true,
+    "decision": "rejected, original support misses upper puff; corrected support improves Tpose but harms front/back silhouette"
+  }
+}
