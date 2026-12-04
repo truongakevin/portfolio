@@ -11,7 +11,7 @@ const provider=document.body.dataset.provider||'Claude';
 const customizationEnabled=provider==='Claude'||document.body.dataset.customizer==='true';
 const canvas=$('#canvas'),stage=canvas.parentElement;
 const ui={revision:$('#revision'),animation:$('#animation'),play:$('#play'),speed:$('#speed'),speedValue:$('#speedValue'),rotate:$('#rotate'),skeleton:$('#skeleton'),status:$('#status'),pose:$('#poseLabel'),empty:$('#empty'),emptyTitle:$('#emptyTitle'),emptyText:$('#emptyText'),retry:$('#retry')};
-let renderer,controls,scene,camera,active=null,manifest=null,selectedRevision='latest',desiredAnimation='rest',loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',pendingSwap=null,requestController=null;
+let renderer,controls,scene,camera,active=null,manifest=null,selectedRevision='latest',desiredAnimation=document.body.dataset.defaultAnimation||'rest',loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',pendingSwap=null,requestController=null;
 const DEFAULT_LOOK_KEY=document.body.dataset.defaultLookKey||(provider==='Claude'?'kevin-claude-avatar-default-v1':'kevin-claude-codex-avatar-default-v1');
 function readDefaultLook(){
   try{const state=JSON.parse(localStorage.getItem(DEFAULT_LOOK_KEY));return state&&!Array.isArray(state)&&typeof state==='object'&&state.slots&&typeof state.slots==='object'?state:null;}catch{return null;}
