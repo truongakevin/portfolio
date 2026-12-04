@@ -1,0 +1,318 @@
+[
+  {
+    "sha256": "110baeaf9cf460f035a814ab5f458abfa77dbf2c2aa7c3844dadeb5e6b4aed55",
+    "bytes": 8412844,
+    "label": "Initial procedural prototype",
+    "note": "Historical published prototype, before image-based reconstruction. Likeness was not accepted.",
+    "animations": [
+      "dance",
+      "idle",
+      "sleepy",
+      "walk",
+      "wave"
+    ],
+    "version_number": 0,
+    "git_commit": "93de526",
+    "published_at": "2026-12-03T06:54:54-07:00",
+    "git_subject": "Add animated Mini Kevin avatar studio",
+    "source": "git:93de526:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "49977b1975d5882d0edab21c6e9d8fb40b242b76151cb0321f747d62b127767b",
+    "bytes": 2925652,
+    "label": "v1: image-based reconstruction",
+    "note": "Initial image-reconstructed model with relaxed pose and original rig. Historical progress, not visual approval.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 1,
+    "git_commit": "3c1ca65",
+    "published_at": "2026-12-03T07:52:29-07:00",
+    "git_subject": "Reconstruct Mini Kevin with relaxed pose and four animations",
+    "source": "git:3c1ca65:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      18
+    ]
+  },
+  {
+    "sha256": "6c735a166f2cfb555539d3c57aabf563627cc0260644e1e368a29e1113ba9c60",
+    "bytes": 2981464,
+    "label": "v1 follow-up: platforms, face and poses",
+    "note": "Published follow-up to the first reconstruction; adjusts platforms, face colors and motion poses.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 1.1,
+    "git_commit": "7f2a241",
+    "published_at": "2026-12-03T08:08:56-07:00",
+    "git_subject": "Refine avatar platforms face and motion poses",
+    "source": "git:7f2a241:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      18
+    ]
+  },
+  {
+    "sha256": "075ce3fa9141266dfe7f3f4b369d588ce29e5065054e9e2863fdf04f3422463f",
+    "bytes": 5367628,
+    "label": "v2: surfaces and motion rebuild",
+    "note": "Refines reconstructed surfaces and rebuilds the four character motions.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 2,
+    "git_commit": "32f5426",
+    "published_at": "2026-12-03T09:02:19-07:00",
+    "git_subject": "Refine avatar surfaces and rebuild four character motions",
+    "source": "git:32f5426:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "bf6def4149a6da7d041f8be05dac941581edc9bb68e56fa1937b12618d8d89d2",
+    "bytes": 5383060,
+    "label": "v3: proportion audit pass",
+    "note": "Changes model proportions using matched reference review.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 3,
+    "git_commit": "bf4e5c8",
+    "published_at": "2026-12-03T09:33:40-07:00",
+    "git_subject": "Correct avatar proportions from matched reference audit",
+    "source": "git:bf4e5c8:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "e47ad8b9aa06a2006b25a8d695d3bb06f1ecfc6441c21f44ea42e138952244ee",
+    "bytes": 6235340,
+    "label": "v4: face color and normal cleanup",
+    "note": "Cleans face colors and local shading normals.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 4,
+    "git_commit": "bf9d9ba",
+    "published_at": "2026-12-03T09:43:35-07:00",
+    "git_subject": "Clean avatar face colors and local shading normals",
+    "source": "git:bf9d9ba:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "c51bdd9293e2c2bc9844b06573ad73cced48ae172616898c245a51edd1ebb9bb",
+    "bytes": 6235360,
+    "label": "v6: clothing volume",
+    "note": "Refines garment volume and adds reference overlays.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 6,
+    "git_commit": "7aa42f7",
+    "published_at": "2026-12-03T10:30:34-07:00",
+    "git_subject": "Refine avatar clothing volume and add reference overlays",
+    "source": "git:7aa42f7:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "bcff047aa321f0f8937ff6792f211a9715bc96d618498a3daa4fac3075641484",
+    "bytes": 6235400,
+    "label": "v10: neck, shoulders and sleeves",
+    "note": "Corrects neck/shoulder placement and sleeve profile.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 10,
+    "git_commit": "1786967",
+    "published_at": "2026-12-03T12:38:16-07:00",
+    "git_subject": "Correct avatar neck shoulder placement and sleeve profile",
+    "source": "git:1786967:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "7997ce98887f4e6a548283c64ba5ce436dd634cd8edb0d2a855c85a79ecbc2c2",
+    "bytes": 6235400,
+    "label": "v11: narrower shoulders and hood rim",
+    "note": "Brings shoulders inward and emphasizes the hood rim.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 11,
+    "git_commit": "0d1e703",
+    "published_at": "2026-12-03T12:57:11-07:00",
+    "git_subject": "Bring avatar shoulders inward and emphasize hood rim",
+    "source": "git:0d1e703:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "073838ffa0cdd04c71b75b35b44b042633bd8211ac11ab96f422e4834a086183",
+    "bytes": 6235416,
+    "label": "v12: garment contour fit",
+    "note": "Fits garment contours and adds before/after comparisons.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 12,
+    "git_commit": "1ab5c0c",
+    "published_at": "2026-12-03T13:50:12-07:00",
+    "git_subject": "Fit avatar garment contours and add before-after comparison",
+    "source": "git:1ab5c0c:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "423db2c8b060c1bf224a5957466f27e60e0532420fbd46eb3c38e9602e172012",
+    "bytes": 6235460,
+    "label": "v13: three-quarter depth fit",
+    "note": "Uses the arms-down three-quarter reference for a depth contour fit.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 13,
+    "git_commit": "1084534",
+    "published_at": "2026-12-03T14:14:32-07:00",
+    "git_subject": "Add arms-down three-quarter reference and depth contour fit",
+    "source": "git:1084534:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "5bb240a0eb81b619850fd763653e1204889428db47d507e5d46d68fa386d6fe7",
+    "bytes": 6235456,
+    "label": "v14: lower inner sleeve fit",
+    "note": "Fits lower inner sleeves in front and three-quarter views.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 14,
+    "git_commit": "cfbccc8",
+    "published_at": "2026-12-03T15:28:17-07:00",
+    "git_subject": "Fit lower inner sleeves in front and three-quarter views",
+    "source": "git:cfbccc8:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "0c0ffcee33900c7d89d72b275a7507406d337ed1a28ec8b72a1c46872138f413",
+    "bytes": 6235452,
+    "label": "v15: torso-to-sleeve smoothing",
+    "note": "Rounds the torso-to-sleeve contact surface.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 15,
+    "git_commit": "43eef1a",
+    "published_at": "2026-12-03T15:45:01-07:00",
+    "git_subject": "Round the torso-to-sleeve contact surface",
+    "source": "git:43eef1a:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "10b6388bd93e4b53ab32c652a4f418478994176a2091f3af302cefa3b75830c6",
+    "bytes": 6236088,
+    "label": "v18: four-view contour pass",
+    "note": "Changes contours across front, three-quarter, back and technical T-pose comparisons.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 18,
+    "git_commit": "55fd6fb",
+    "published_at": "2026-12-03T16:45:24-07:00",
+    "git_subject": "Improve avatar contours across four comparison views",
+    "source": "git:55fd6fb:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  },
+  {
+    "sha256": "b172aac43a1045f799fdd2ee2ca702329b485dc80f28147985b67947f991679c",
+    "bytes": 6236104,
+    "label": "v22: hood and ankle contours (current main avatar)",
+    "note": "Latest promoted model. Hood, inner sleeve and pants likeness still needed improvement; later v24 cage was rejected and not promoted.",
+    "animations": [
+      "dance",
+      "idle",
+      "walk",
+      "wave"
+    ],
+    "version_number": 22,
+    "git_commit": "6669999",
+    "published_at": "2026-12-03T18:04:39-07:00",
+    "git_subject": "Refine avatar hood and ankle contours across four views",
+    "source": "git:6669999:frontend/avatar/public/models/kevin.glb",
+    "also_in_commits": [],
+    "skin_joint_counts": [
+      20
+    ]
+  }
+]

@@ -122,7 +122,11 @@ def handler(board):
                     self.respond(200,asset.read_bytes(),'model/gltf-binary');return
                 if not parts.path.endswith('/'):
                     self.send_response(308);self.send_header('Location',parts.path+'/');self.end_headers();return
-                self.respond(200,(ROOT/'progress-viewer.html').read_bytes(),'text/html; charset=utf-8');return
+                html=(ROOT/'progress-viewer.html').read_text()
+                if project==os.environ.get('AVATAR_CODEX_PROJECT'):
+                    html=html.replace('Claude avatar progress','Codex avatar progress').replace('data-provider="Claude"','data-provider="Codex"').replace('For Claude Code uploads','For Codex uploads').replace('/avatar/claude/upload','/avatar/codex/upload')
+                    html=html.replace('</main>','<p><a href="/avatar/rebuild-v24/">Rejected v24 construction checkpoint and editable Blender source</a></p></main>')
+                self.respond(200,html.encode(),'text/html; charset=utf-8');return
             if path.startswith('/viewer/'):
                 allowed={'progress.js':'application/javascript; charset=utf-8','draco/draco_decoder.js':'application/javascript; charset=utf-8','draco/draco_decoder.wasm':'application/wasm','draco/draco_wasm_wrapper.js':'application/javascript; charset=utf-8','basis/basis_transcoder.js':'application/javascript; charset=utf-8','basis/basis_transcoder.wasm':'application/wasm'}
                 name=path.removeprefix('/viewer/')
@@ -196,7 +200,8 @@ def handler(board):
                 if len(raw)!=length:self.respond(400,{'error':'Incomplete upload'});return
                 note=unquote(self.headers.get('X-Progress-Note',''),errors='strict')
                 revision=progress.publish(project,raw,note,self.headers.get('X-Upload-ID',''))
-                viewer_url=(urlsplit(board.public_url).scheme+'://'+urlsplit(board.public_url).netloc+'/avatar/claude/') if project['id']==os.environ.get('AVATAR_CLAUDE_PROJECT') else board.public_url+'/progress/'+project['id']+'/'
+                provider='claude' if project['id']==os.environ.get('AVATAR_CLAUDE_PROJECT') else 'codex' if project['id']==os.environ.get('AVATAR_CODEX_PROJECT') else None
+                viewer_url=(urlsplit(board.public_url).scheme+'://'+urlsplit(board.public_url).netloc+'/avatar/'+provider+'/') if provider else board.public_url+'/progress/'+project['id']+'/'
                 self.respond(200,{'revision':revision,'viewer_url':viewer_url})
             except ProgressExpired:self.respond(410,{'error':'Upload access expired'});
             except ProgressQuota as e:self.respond(429,{'error':str(e)});

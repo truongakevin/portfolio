@@ -50,3 +50,7 @@ Private storage is `data/agent-board/progress/{progress.sqlite,files/}`. Create 
 Build the independent Three.js viewer using Node22: `node frontend/avatar/scripts/build-progress-viewer.mjs`. Copy its generated `frontend/avatar/dist-progress/` contents to `viewer/` inside the immutable backend release. This includes Draco and Basis decoders and supports Meshopt. Source HTML is `progress-viewer.html`; no changes are made to the existing `/avatar/` model or editor. The viewer follows the latest upload every10s, keeps prior revisions selectable and plays only actual embedded clips. Empty projects explicitly wait for the first upload.
 
 Uploader details and WSL commands are in [UPLOAD.md](UPLOAD.md). A user may explicitly save the scoped upload token locally with `--save-token`, then Claude can run the same uploader after each export. `--watch` is optional. No model calls occur during uploads.
+
+## Codex avatar history
+
+`/avatar/codex/` is an independent progress project containing exact historical Codex GLB exports. It uses the same viewer and its own upload token. `AVATAR_CODEX_PROJECT` in the private progress environment file and the rendered `avatar-codex.conf.template` route the stable URL. Export notes carry original version labels and source commit provenance; the display timestamp records this import, not the historical model creation. Rejected v24 has no GLB and is linked separately as an editable Blender checkpoint. Main `/avatar/` and Claude uploads remain independent.

@@ -1,3 +1,5 @@
+import os
+from unittest.mock import patch
 import json,struct,tempfile,threading,unittest,urllib.request,urllib.error,urllib.parse
 from pathlib import Path
 from http.server import ThreadingHTTPServer
@@ -27,6 +29,13 @@ class ProgressHTTP(unittest.TestCase):
     self.assertEqual(len(manifest['revisions']),1)
     self.assertEqual(manifest['revisions'][0]['note'],'Front check ✓')
     self.assertNotIn(project['upload_token'],json.dumps(manifest))
+    with patch.dict(os.environ,{'AVATAR_CODEX_PROJECT':project['id']}):
+     with urllib.request.urlopen(root+path) as res:page=res.read().decode()
+     self.assertIn('Codex avatar progress',page)
+     self.assertIn('data-provider="Codex"',page)
+     self.assertIn('/avatar/codex/upload',page)
+     with upload(project['upload_token']) as res:codex_result=json.load(res)
+     self.assertEqual(codex_result['viewer_url'],'https://kevinatruong.com/avatar/codex/')
     with urllib.request.urlopen(root+path+manifest['revisions'][0]['url']) as res:self.assertEqual(res.read(),raw)
    finally:server.shutdown();server.server_close()
 if __name__=='__main__':unittest.main()
