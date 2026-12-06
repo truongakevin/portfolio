@@ -1,0 +1,52 @@
+{
+  "model_sha256": "399378813e4425b4cfeea96da57a35ee457fc732ff0e49864debb21087423951",
+  "recommendation": "Publish as a targeted neck/collar iteration.",
+  "method": "Independent visual review of front, three-quarter, back and T-pose plus sampled Walk/Wave/Dance renders. Camera and registration frozen. Inner hood curves manually traced on actual candidate shaded edges, about 10 px uncertainty; unchanged sleeve/torso guides copied exactly.",
+  "neck_gap_px": {
+    "definition": "Visible orange neck height from chin underside to top of white crew neckline near center, approximate visual measurement.",
+    "reference_front": [
+      22,
+      26
+    ],
+    "before_front": [
+      0,
+      3
+    ],
+    "after_front": [
+      22,
+      26
+    ],
+    "reference_three": [
+      20,
+      26
+    ],
+    "before_three": [
+      0,
+      3
+    ],
+    "after_three": [
+      21,
+      27
+    ],
+    "uncertainty_px": 3
+  },
+  "observations": [
+    "Actual orange neck is visible from front and three-quarter.",
+    "Crew neckline sits below the jaw with a curved U opening.",
+    "Gray side collar rolls are lower and lie more horizontally across the shoulders.",
+    "Improved triangular torso remains; no new holes, detached sleeve roots or white shirt poke-through observed in reviewed views.",
+    "Sampled Walk/Wave/Dance images show no gross collar/neck clipping."
+  ],
+  "remaining_limits": [
+    "Rear hood is still broader and smoother than the reference fold layout.",
+    "Collar roll remains simplified and lacks the reference sculpted fabric folds.",
+    "Existing jagged hoodie hem shading and center zipper tab remain.",
+    "Motion checks are sampled frames, not proof that every frame of every animation is clipping-free."
+  ],
+  "guides": {
+    "pink": "Unchanged.",
+    "blue_hood": "Retraced front, three-quarter and back on the new candidate.",
+    "blue_sleeve_torso": "Unchanged exact baseline points.",
+    "tpose": "No invented inner guide."
+  }
+}

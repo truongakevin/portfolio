@@ -64,3 +64,8 @@ The nested working-viewer proxy is declared in
 The Codex Claude-model viewer now includes an actual triangular garment mesh
 revision. Rebuild and verification source is `frontend/avatar/blender/claude-triangle`;
 its original Claude baseline remains in the independent progress history.
+
+The neckline/hood revision preserves that garment fit while revealing the neck and
+flattening the collar onto the shoulders. Source and protection checks are in
+`frontend/avatar/blender/claude-neck`; the comparison retains version 2 as its
+before image, with front and three-quarter close-up links.
