@@ -1,0 +1,23 @@
+{
+  "candidate_sha256": "a02c7770ee05ddd408d7f444ecebb2c4788ae9911ea9550b44dcfb324c962b81",
+  "verdict": "Accept as a limited hair-shape iteration, not a near-identical reference match",
+  "reviewed_views": [
+    "front",
+    "three"
+  ],
+  "improvements": [
+    "Main top sweep has a more diagonal leaf direction than version9 and is less dominated by a horizontal shelf.",
+    "The broad temple plate is slimmer at its lower part.",
+    "Restoring the original fuller lower bangs removed the isolated leaf-strip and crossing-edge artifacts from rejected trials.",
+    "Tucking the right top-leaf root removed the tall newly exposed crown spike."
+  ],
+  "blocking_artifacts_seen": [],
+  "limitations": [
+    "Main sweep is still flatter and less convex than the reference.",
+    "A straight cap band remains visible behind the low fringe roots.",
+    "The pre-existing dark gap under the left canopy remains noticeable in three-quarter view.",
+    "The temple tip remains sharper and more hooked than the reference rounded leaf.",
+    "Small crown/root bumps remain and the overall clump arrangement is not a complete recreation of the reference."
+  ],
+  "scope": "Visual review of fixed front and three-quarter close-ups only. No camera fit or image warping was used. Four-view, expression, motion and binary integrity checks are owned by the parent integration task."
+}

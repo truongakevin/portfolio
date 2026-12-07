@@ -1,5 +1,5 @@
 {
-  "model_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+  "model_sha256": "a02c7770ee05ddd408d7f444ecebb2c4788ae9911ea9550b44dcfb324c962b81",
   "authored_defaults": [
     "body_hands",
     "body_head",
@@ -78,5 +78,7 @@
       "ortho_scale": 6.726224899291992
     }
   },
-  "render": "Cycles16, transparent, Standard color management"
+  "render": "Cycles16, transparent, Standard color management",
+  "published_model_sha256": "c693828b52a64373ff344136c65297d68d0db04a294da1caad9c330abc8c2b36",
+  "post_render_change": "Only hat target deltas corrected. Rendered default geometry, normals and zero hat weights remain exact."
 }

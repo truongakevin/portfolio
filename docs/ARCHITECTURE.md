@@ -111,3 +111,11 @@ shading. The lower face, ears, outfit, palette and animation data are preserved.
 Both haired and bald comparisons now show version8 versus version9 with frozen
 cameras and reference registration. Published revision25121050ea6647c6a597512eb1965974.
 The upper scalp contour remains more angular than the generated reference.
+
+Version10 default-hair revision is maintained in `frontend/avatar/blender/claude-hair-v10`.
+It replaces the flat main sweep with a diagonal loft and refines supporting tips.
+Hat morph corrections retain the version9 fitted hat surfaces. Skull, clothing,
+colors and animations are unchanged. Main comparison now shows9 versus10;
+bald comparison retains8 versus9 because the scalp did not change.
+Permanent render registration is stored independently of changing provenance in
+`assets/frozen-render-registration.json`. Existing camera transforms are retained.

@@ -1,0 +1,117 @@
+{
+  "purpose": "Permanent registration fixture, independent of current render provenance",
+  "views": {
+    "front": {
+      "yaw": 0,
+      "pitch": 0,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328,
+      "registration": {
+        "uniform_scale": 1.0009756097560976,
+        "translate": [
+          16.631219512195116,
+          -15.061463414634147
+        ],
+        "raw_bounds": [
+          120,
+          63,
+          647,
+          1088
+        ],
+        "reference_top_bottom": [
+          48,
+          1074
+        ]
+      }
+    },
+    "three": {
+      "yaw": -30,
+      "pitch": 6,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328,
+      "registration": {
+        "uniform_scale": 0.9922779922779923,
+        "translate": [
+          11.480694980694977,
+          -14.513513513513516
+        ],
+        "raw_bounds": [
+          98,
+          63,
+          624,
+          1099
+        ],
+        "reference_top_bottom": [
+          48,
+          1076
+        ]
+      }
+    },
+    "back": {
+      "yaw": 180,
+      "pitch": 0,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328,
+      "registration": {
+        "uniform_scale": 1.0019512195121951,
+        "translate": [
+          5.240975609756106,
+          -15.122926829268295
+        ],
+        "raw_bounds": [
+          120,
+          63,
+          647,
+          1088
+        ],
+        "reference_top_bottom": [
+          48,
+          1075
+        ]
+      }
+    },
+    "tpose": {
+      "yaw": 0,
+      "pitch": 0,
+      "size": [
+        1152,
+        768
+      ],
+      "action": "TPose",
+      "frame": 0,
+      "ortho_scale": 6.726224899291992,
+      "registration": {
+        "uniform_scale": 1.0364963503649636,
+        "translate": [
+          -16.875912408759177,
+          -17.45985401459854
+        ],
+        "raw_bounds": [
+          291,
+          40,
+          853,
+          725
+        ],
+        "reference_top_bottom": [
+          24,
+          734
+        ]
+      }
+    }
+  }
+}

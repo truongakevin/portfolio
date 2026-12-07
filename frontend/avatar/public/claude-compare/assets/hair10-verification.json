@@ -1,0 +1,29 @@
+{
+  "final_sha256": "c693828b52a64373ff344136c65297d68d0db04a294da1caad9c330abc8c2b36",
+  "mesh_stage": {
+    "before_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+    "after_sha256": "a02c7770ee05ddd408d7f444ecebb2c4788ae9911ea9550b44dcfb324c962b81",
+    "changed_accessors": [
+      225,
+      226
+    ],
+    "protected": "Head, ears, skin shading, all clothing, neck, alternative hair styles, facial expression meshes and morphs, hands, shoes, rig, nodes, UVs, skinning weights, indices, animation samplers and keys are byte-exact."
+  },
+  "hat_stage": {
+    "changed_accessors": [
+      230,
+      231,
+      232,
+      233
+    ],
+    "sha256": "c693828b52a64373ff344136c65297d68d0db04a294da1caad9c330abc8c2b36",
+    "maximum_absolute_error": {
+      "HatBeanie POSITION": 3.725290298461914e-09,
+      "HatBeanie NORMAL": 5.960464477539063e-08,
+      "HatBucket POSITION": 3.725290298461914e-09,
+      "HatBucket NORMAL": 5.960464477539063e-08
+    },
+    "method": "New hat deltas = previous basis plus previous hat delta minus new basis. Full hat surfaces and normals reproduce version9 within float precision. Default hair remains version10."
+  },
+  "checks": "Four default-hair views, Happy/Surprised expressions, frame12 Walk/Wave/Dance, beanie/bucket front/three-quarter. Default render geometry and all non-hat morph behavior are unchanged by the final hat delta correction."
+}

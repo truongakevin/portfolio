@@ -5,7 +5,7 @@ import numpy as np
 import cv2
 from PIL import Image
 p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--fixtures',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
-align=json.load(open(a.fixtures/'alignment.json'));base=json.load(open(a.fixtures/'render-provenance.json'));report={}
+align=json.load(open(a.fixtures/'alignment.json'));base=json.load(open(a.fixtures/('frozen-render-registration.json'if(a.fixtures/'frozen-render-registration.json').exists()else'render-provenance.json')));report={}
 for v in ['front','three','back','tpose']:
  if not(a.raw/f'raw-{v}.png').exists():continue
  if v=='three':mat=np.vstack([align[v]['total_raw_to_aligned_matrix'],[0,0,1]])
