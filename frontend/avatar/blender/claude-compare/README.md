@@ -50,5 +50,5 @@ Exact transforms are in `assets/alignment.json`; original comparison data is in
 `assets/before-data.json`. Pixel metrics have the same approximate-reference
 limitations as the initial comparison.
 
-Public comparison URL: `/avatar/claude-compare/`.
+Public comparison URL: `/avatar/claude/codex/compare/`.
 The separate interactive working model is at `/avatar/claude/codex/`.

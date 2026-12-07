@@ -28,6 +28,13 @@ location = /avatar/claude/codex/upload {
     proxy_read_timeout 120s;
     access_log off;
 }
+# Static comparison below the independent working viewer.
+location = /avatar/claude/codex/compare { return 308 /avatar/claude/codex/compare/; }
+location ^~ /avatar/claude/codex/compare/ {
+    alias /srv/kevin/web/kevinatruong.com/avatar/claude-compare/;
+    index index.html;
+    autoindex off;
+}
 location ^~ /avatar/claude/codex/ {
     limit_req zone=agent_board_api burst=20 nodelay;
     limit_req_status 429;

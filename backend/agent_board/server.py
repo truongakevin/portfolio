@@ -125,7 +125,7 @@ def handler(board):
                 html=(ROOT/'progress-viewer.html').read_text()
                 if project==os.environ.get('AVATAR_CLAUDE_CODEX_PROJECT'):
                     html=html.replace('Claude avatar progress','Codex Claude-model revision').replace('data-provider="Claude"','data-provider="Codex" data-customizer="true" data-three-yaw="-25" data-three-pitch="0" data-default-animation="Idle"').replace('For Claude Code uploads','For Codex revision uploads').replace('/avatar/claude/upload','/avatar/claude/codex/upload')
-                    html=html.replace('<!-- progress-source-link -->','<a class="source-link" href="/avatar/claude-compare/">Contours</a>')
+                    html=html.replace('<!-- progress-source-link -->','<a class="source-link" href="/avatar/claude/codex/compare/">Contours</a>')
                 elif project==os.environ.get('AVATAR_CODEX_PROJECT'):
                     html=html.replace('Claude avatar progress','Codex avatar progress').replace('data-provider="Claude"','data-provider="Codex"').replace('For Claude Code uploads','For Codex uploads').replace('/avatar/claude/upload','/avatar/codex/upload')
                     html=html.replace('<!-- progress-source-link -->','<a class="source-link" href="/avatar/rebuild-v24/">Blender checkpoint</a>')

@@ -56,7 +56,7 @@ credentials. It shares the same viewer and customizer as Claude, with a reviewed
 three-quarter camera preset. The first working baseline preserves Claude Pass 4
 geometry and animation data; the alignment pass changed its review camera only.
 
-Claude contour comparison remains at `/avatar/claude-compare/`, linked from the
+Claude contour comparison remains at `/avatar/claude/codex/compare/`, linked from the
 working viewer. Its static files live in `frontend/avatar/public/claude-compare`.
 The nested working-viewer proxy is declared in
 `deployment/nginx/avatar-claude.conf.template`.
@@ -69,3 +69,7 @@ The neckline/hood revision preserves that garment fit while revealing the neck a
 flattening the collar onto the shoulders. Source and protection checks are in
 `frontend/avatar/blender/claude-neck`; the comparison retains version 2 as its
 before image, with front and three-quarter close-up links.
+
+`/avatar/claude/codex/compare/` is an Nginx static alias to the frontend
+`avatar/claude-compare` asset directory. The older `/avatar/claude-compare/` URL
+also remains usable.

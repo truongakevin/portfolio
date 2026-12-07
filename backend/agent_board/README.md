@@ -76,4 +76,4 @@ Set default stores the current Claude look separately from manual Save/Load, in 
 same embedded animation clips and uses reviewed camera attributes. Its upload
 route is `/avatar/claude/codex/upload`, requiring that project's scoped token.
 Render both public project ID placeholders in `avatar-claude.conf.template`.
-The contour page stays separate at `/avatar/claude-compare/`.
+The contour page stays separate at `/avatar/claude/codex/compare/`.

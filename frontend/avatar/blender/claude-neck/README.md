@@ -3,7 +3,7 @@
 Input is Codex working revision 2, `779e72de906e4d59a3f4ee8ec2a29ddd`, SHA256
 `eb1b0bdd0419788a66f268c89e1522628dd99ed259cba04bafac564157439ce4`.
 Output SHA256: `399378813e4425b4cfeea96da57a35ee457fc732ff0e49864debb21087423951`.
-Viewer: `/avatar/claude/codex/`. Comparison: `/avatar/claude-compare/`.
+Viewer: `/avatar/claude/codex/`. Comparison: `/avatar/claude/codex/compare/`.
 
 Kevin requested a short visible neck, a lower shirt neckline and a hood folded
 onto the shoulders instead of the previous upright, flared collar.

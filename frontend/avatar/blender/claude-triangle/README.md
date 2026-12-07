@@ -1,7 +1,7 @@
 # Codex triangular garment revision
 
 Working model viewer: `/avatar/claude/codex/`. Fixed-camera contour evidence:
-`/avatar/claude-compare/`.
+`/avatar/claude/codex/compare/`.
 
 Input is frozen Claude Pass 4, revision `be5f9ae190b3455bab151caebc46e96f`, SHA256
 `5a23b7702d93d86cc366044e2bd792650ce055c4ffb906ec33146f76fb4a9141`.

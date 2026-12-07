@@ -74,7 +74,7 @@ class BoardHTTPTests(unittest.TestCase):
         self.assertIn('data-provider="Codex" data-customizer="true"', working)
         self.assertIn('data-three-yaw="-25" data-three-pitch="0"', working)
         self.assertIn('/avatar/claude/codex/upload', working)
-        self.assertIn('/avatar/claude-compare/', working)
+        self.assertIn('/avatar/claude/codex/compare/', working)
 
     def test_unauthenticated_reads_and_writes_rejected(self):
         for token in [None, 'wrong']:
