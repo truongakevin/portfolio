@@ -1,0 +1,172 @@
+{
+  "sha256": "0c890cee1f0694f81e7bf7cdf846ece0562cb29ef1c75ec8e78e05364f464789",
+  "measurements": {
+    "front": {
+      "reference": {
+        "415": {
+          "left": 260,
+          "right": 529,
+          "width": 269
+        },
+        "430": {
+          "left": 276,
+          "right": 513,
+          "width": 237
+        },
+        "440": {
+          "left": 292,
+          "right": 497,
+          "width": 205
+        },
+        "450": {
+          "left": 316,
+          "right": 473,
+          "width": 157
+        },
+        "455": {
+          "left": 334,
+          "right": 456,
+          "width": 122
+        }
+      },
+      "before": {
+        "415": {
+          "left": 266,
+          "right": 524,
+          "width": 258
+        },
+        "430": {
+          "left": 281,
+          "right": 512,
+          "width": 231
+        },
+        "440": {
+          "left": 298,
+          "right": 497,
+          "width": 199
+        },
+        "450": {
+          "left": 323,
+          "right": 475,
+          "width": 152
+        },
+        "455": {
+          "left": 340,
+          "right": 460,
+          "width": 120
+        }
+      },
+      "after": {
+        "415": {
+          "left": 261,
+          "right": 529,
+          "width": 268
+        },
+        "430": {
+          "left": 280,
+          "right": 515,
+          "width": 235
+        },
+        "440": {
+          "left": 298,
+          "right": 497,
+          "width": 199
+        },
+        "450": {
+          "left": 323,
+          "right": 475,
+          "width": 152
+        },
+        "455": {
+          "left": 340,
+          "right": 460,
+          "width": 120
+        }
+      }
+    },
+    "three": {
+      "reference": {
+        "415": {
+          "left": 201,
+          "right": 546,
+          "width": 345
+        },
+        "430": {
+          "left": 260,
+          "right": 533,
+          "width": 273
+        },
+        "440": {
+          "left": 276,
+          "right": 520,
+          "width": 244
+        },
+        "450": {
+          "left": 296,
+          "right": 502,
+          "width": 206
+        },
+        "455": {
+          "left": 309,
+          "right": 490,
+          "width": 181
+        }
+      },
+      "before": {
+        "415": {
+          "left": 248,
+          "right": 538,
+          "width": 290
+        },
+        "430": {
+          "left": 261,
+          "right": 526,
+          "width": 265
+        },
+        "440": {
+          "left": 264,
+          "right": 511,
+          "width": 247
+        },
+        "450": {
+          "left": 288,
+          "right": 490,
+          "width": 202
+        },
+        "455": {
+          "left": 333,
+          "right": 475,
+          "width": 142
+        }
+      },
+      "after": {
+        "415": {
+          "left": 239,
+          "right": 540,
+          "width": 301
+        },
+        "430": {
+          "left": 259,
+          "right": 527,
+          "width": 268
+        },
+        "440": {
+          "left": 264,
+          "right": 511,
+          "width": 247
+        },
+        "450": {
+          "left": 288,
+          "right": 490,
+          "width": 202
+        },
+        "455": {
+          "left": 333,
+          "right": 475,
+          "width": 142
+        }
+      }
+    }
+  },
+  "method": "Visible skin threshold in fixed-aligned images, lower rows avoiding ears. Threshold boundaries about3px uncertainty. Front and3/4pose/camera unchanged. Widths local not full likeness."
+}

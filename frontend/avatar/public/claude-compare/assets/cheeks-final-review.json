@@ -1,0 +1,20 @@
+{
+  "sha256": "0c890cee1f0694f81e7bf7cdf846ece0562cb29ef1c75ec8e78e05364f464789",
+  "recommendation": "Accept as a bounded middle and lower cheek widening iteration.",
+  "reviewed": [
+    "front fixed-camera reference/before/after",
+    "three-quarter fixed-camera reference/before/after"
+  ],
+  "findings": [
+    "Front row415 width improves258 to268px against269px reference.",
+    "Front row430 width improves231 to235px against237px reference.",
+    "Three-quarter row430 improves265 to268px against273px reference.",
+    "Lower jaw row440/450 remains unchanged, consistent with a local cheek change.",
+    "Eyes and mouth remain visibly clear, with no obvious head-height drift or renewed horizontal cheek band. Final upper-cheek taper removes the small near-sideburn pin seen in the first trial."
+  ],
+  "limits": [
+    "Visible skin threshold boundaries have about3px uncertainty.",
+    "Three-quarter near-ear occlusion complicates rows above430.",
+    "This does not establish full head/hair likeness or exhaustive expression/animation contact."
+  ]
+}

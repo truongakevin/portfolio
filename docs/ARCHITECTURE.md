@@ -93,3 +93,8 @@ The progress viewer rebases color overrides on each model's exported palette.
 This prevents an earlier default palette from masking material-only revisions.
 Customize > Model colors restores exported colors while retaining the selected
 outfit and expression, including saved non-color default preferences.
+
+The local cheek-width revision is maintained in `frontend/avatar/blender/claude-cheeks`.
+Version8 preserves head height, ears, facial features, the version7 palette and
+animation data. Fixed front/three-quarter close-ups and cheek-width samples are
+available at `/avatar/claude/codex/compare/`.
