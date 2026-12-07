@@ -1,6 +1,6 @@
 // Mini Kevin options are read from the uploaded GLB's authored extras.
 const SLOT_LABELS={hair:'Hair',eyes:'Eyes',brows:'Brows',nose:'Nose',cheeks:'Cheeks',shirt:'Top',outer:'Jacket',pants:'Pants',shoes:'Shoes'};
-const OPTIONAL=new Set(['brows','nose','cheeks','outer']);
+const OPTIONAL=new Set(['hair','brows','nose','cheeks','outer']);
 const KNOWN=new Set([...Object.keys(SLOT_LABELS),'body','mouth','acc']);
 const HATS=new Set(['beanie','buckethat']);
 const SAFE=/^[a-z0-9_-]{1,64}$/i,HEX=/^#[0-9a-f]{6}$/i;
@@ -98,7 +98,7 @@ export function createCustomizer(model){
       for(const [slot,label] of Object.entries(SLOT_LABELS)){
         const variants=groups.get(slot);if(!variants)continue;
         const row=section(label),buttons=element('div',null,'mk-options');row.append(buttons);
-        if(OPTIONAL.has(slot))buttons.append(choice('None',state.slots[slot]===null,()=>{const next=snapshot();next.slots[slot]=null;apply(next);}));
+        if(OPTIONAL.has(slot))buttons.append(choice(slot==='hair'?'Bald':'None',state.slots[slot]===null,()=>{const next=snapshot();next.slots[slot]=null;apply(next);}));
         for(const variant of variants.values())buttons.append(choice(variant.label,state.slots[slot]===variant.variant,()=>{const next=snapshot();next.slots[slot]=variant.variant;apply(next);}));
       }
       if(groups.has('acc')){

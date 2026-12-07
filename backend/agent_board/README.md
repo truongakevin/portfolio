@@ -84,3 +84,5 @@ automatic latest-revision updates and cached switches. Explicit saved palettes
 remain intentional overrides. Customize > Model colors follows exported colors
 again, retaining outfit, accessories and expression. If a default look was saved,
 that action stores the same non-color preferences with no fixed color overrides.
+
+Customize > Hair includes Bald, which hides all authored hair variants. Bald is stored as a null hair choice and works with local saved/default looks and compatible revision changes.
