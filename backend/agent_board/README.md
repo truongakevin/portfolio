@@ -77,3 +77,10 @@ same embedded animation clips and uses reviewed camera attributes. Its upload
 route is `/avatar/claude/codex/upload`, requiring that project's scoped token.
 Render both public project ID placeholders in `avatar-claude.conf.template`.
 The contour page stays separate at `/avatar/claude/codex/compare/`.
+
+Revision switching carries only color overrides that differ from the previous
+model's exported palette. Untouched colors follow the selected model, including
+automatic latest-revision updates and cached switches. Explicit saved palettes
+remain intentional overrides. Customize > Model colors follows exported colors
+again, retaining outfit, accessories and expression. If a default look was saved,
+that action stores the same non-color preferences with no fixed color overrides.

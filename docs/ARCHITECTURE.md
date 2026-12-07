@@ -88,3 +88,8 @@ The material-only palette revision is maintained in
 and animation data, with fixed-view color sheets and material verification at
 `/avatar/claude/codex/compare/`. The live viewer and comparison renderers use
 different tone mapping; the palette was visually checked in both.
+
+The progress viewer rebases color overrides on each model's exported palette.
+This prevents an earlier default palette from masking material-only revisions.
+Customize > Model colors restores exported colors while retaining the selected
+outfit and expression, including saved non-color default preferences.

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {createCustomizer} from './progress-customizer.js';
+import {resolveRevisionLook,updateColorOverrides,savedLookWithModelColors} from './progress-look.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
@@ -17,6 +18,12 @@ function readDefaultLook(){
   try{const state=JSON.parse(localStorage.getItem(DEFAULT_LOOK_KEY));return state&&!Array.isArray(state)&&typeof state==='object'&&state.slots&&typeof state.slots==='object'?state:null;}catch{return null;}
 }
 let customizationState=customizationEnabled?readDefaultLook():null;
+let colorOverrides={...(customizationState?.colors||{})};
+function revisionLook(customizer){return resolveRevisionLook(customizationState,customizer.defaults,colorOverrides);}
+function applyExplicitLook(state){
+  colorOverrides={...(state?.colors||{})};
+  customizationState=active.customizer.apply(state||active.customizer.defaults);
+}
 const cache=new Map(),clock=new THREE.Clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const uploadHash=new URLSearchParams(location.hash.slice(1));
@@ -66,7 +73,7 @@ function remember(entry){
 function restore(entry){
   entry.mixer.stopAllAction();entry.action=null;entry.clip=null;
   for(const r of entry.rest){r.node.position.copy(r.position);r.node.quaternion.copy(r.quaternion);r.node.scale.copy(r.scale);if(r.morph&&r.node.morphTargetInfluences)r.node.morphTargetInfluences.splice(0,r.morph.length,...r.morph);}
-  if(entry.customizer?.supported)entry.customizer.apply(customizationState||entry.customizer.snapshot());
+  if(entry.customizer?.supported)entry.customizer.apply(revisionLook(entry.customizer));
   entry.model.updateMatrixWorld(true);
 }
 function useAnimation(entry,name,phase=0){
@@ -142,7 +149,8 @@ function visibleBounds(root){
   root.traverseVisible(node=>{if(node.isMesh)result.union(new THREE.Box3().setFromObject(node,true));});
   return result;
 }
-function customizerChanged(state){
+function customizerChanged(state,userChange=false){
+  if(userChange&&active?.customizer?.supported)colorOverrides=updateColorOverrides(colorOverrides,customizationState,state,active.customizer.defaults);
   customizationState=state;
   if(active?.customizer?.supported){
     stage.dataset.customization=JSON.stringify(active.customizer.snapshot());
@@ -153,7 +161,7 @@ function customizerChanged(state){
 function renderCustomizer(){
   const enabled=customizationEnabled&&Boolean(active?.customizer?.supported);
   $('#showCustomize').hidden=!enabled;
-  if(enabled){active.customizer.render($('#customizerContent'),customizerChanged);customizerChanged(active.customizer.snapshot());}
+  if(enabled){active.customizer.render($('#customizerContent'),state=>customizerChanged(state,true));customizerChanged(active.customizer.snapshot());}
   else if($('#customizerPanel').open)$('#customizerPanel').close();
 }
 function addLights(target){
@@ -190,7 +198,7 @@ async function prepareEntry(item,serial,signal){
   if(bounds.isEmpty()||![size.x,size.y,size.z].every(Number.isFinite)||Math.max(size.x,size.y,size.z)<=.00001){dispose(model);throw Error('The model has no usable visible bounds.');}
   const wrapper=new THREE.Group(),offset=new THREE.Group();
   offset.position.set(-(bounds.min.x+bounds.max.x)/2,-bounds.min.y,-(bounds.min.z+bounds.max.z)/2);offset.add(model);wrapper.add(offset);wrapper.scale.setScalar(3.4/Math.max(size.y,.1));
-  if(customizer?.supported&&customizationState)customizer.apply(customizationState);
+  if(customizer?.supported)customizer.apply(revisionLook(customizer));
   const rest=[];let bones=0;model.traverse(node=>{rest.push({node,position:node.position.clone(),quaternion:node.quaternion.clone(),scale:node.scale.clone(),morph:node.morphTargetInfluences?[...node.morphTargetInfluences]:null});if(node.isBone)bones++;if(node.isMesh)node.frustumCulled=false;});
   const entry={item,url,model,wrapper,rest,bones,customizer,mixer:new THREE.AnimationMixer(model),clips:(gltf.animations||[]).filter(c=>c.tracks?.length&&c.duration>0),action:null,clip:null,skeleton:new THREE.SkeletonHelper(model)};
   entry.skeleton.visible=false;
@@ -309,11 +317,20 @@ for(const button of document.querySelectorAll('[data-close]'))button.addEventLis
 $('#showCustomize').addEventListener('click',()=>{if(!$('#customizerPanel').open)$('#customizerPanel').show();});
 $('#resetLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
-  const saved=readDefaultLook();customizationState=saved?active.customizer.apply(saved):active.customizer.reset();renderCustomizer();$('#lookStatus').textContent=saved?'Your default look restored.':'Exported default look restored.';
+  const saved=readDefaultLook();applyExplicitLook(saved);renderCustomizer();$('#lookStatus').textContent=saved?'Your default look restored.':'Exported default look restored.';
+});
+$('#modelColors')?.addEventListener('click',()=>{
+  if(!active?.customizer?.supported)return;
+  colorOverrides={};
+  customizationState=active.customizer.apply(revisionLook(active.customizer));
+  const saved=savedLookWithModelColors(readDefaultLook());
+  let persisted=true;
+  if(saved)try{localStorage.setItem(DEFAULT_LOOK_KEY,JSON.stringify(saved));}catch{persisted=false;}
+  renderCustomizer();$('#lookStatus').textContent=persisted?'Model colors restored. Outfit and expression kept.':'Model colors restored for this visit. This browser could not save the preference.';
 });
 $('#setDefaultLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
-  try{localStorage.setItem(DEFAULT_LOOK_KEY,JSON.stringify(active.customizer.snapshot()));$('#lookStatus').textContent='Default set. This look will open automatically in this browser.';}catch{$('#lookStatus').textContent='This browser could not save the default.';}
+  try{localStorage.setItem(DEFAULT_LOOK_KEY,JSON.stringify(active.customizer.snapshot()));colorOverrides={...active.customizer.snapshot().colors};$('#lookStatus').textContent='Default set. This look will open automatically in this browser.';}catch{$('#lookStatus').textContent='This browser could not save the default.';}
 });
 $('#saveLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
@@ -321,7 +338,7 @@ $('#saveLook').addEventListener('click',()=>{
 });
 $('#loadLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
-  try{const raw=localStorage.getItem('kevin-claude-avatar-look');if(!raw)throw Error();customizationState=active.customizer.apply(JSON.parse(raw));renderCustomizer();$('#lookStatus').textContent='Saved look applied.';}catch{$('#lookStatus').textContent='No compatible saved look was found.';}
+  try{const raw=localStorage.getItem('kevin-claude-avatar-look');if(!raw)throw Error();applyExplicitLook(JSON.parse(raw));renderCustomizer();$('#lookStatus').textContent='Saved look applied.';}catch{$('#lookStatus').textContent='No compatible saved look was found.';}
 });
 $('#exportLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
@@ -330,6 +347,6 @@ $('#exportLook').addEventListener('click',()=>{
 });
 $('#importLook').addEventListener('change',async event=>{
   const file=event.target.files[0];if(!file||!active?.customizer?.supported)return;
-  try{if(file.size>32768)throw Error();const state=JSON.parse(await file.text());if(!state||Array.isArray(state)||typeof state!=='object'||!state.slots||typeof state.slots!=='object')throw Error();customizationState=active.customizer.apply(state);renderCustomizer();$('#lookStatus').textContent='Look imported.';}catch{$('#lookStatus').textContent='That file is not a compatible look.';}
+  try{if(file.size>32768)throw Error();const state=JSON.parse(await file.text());if(!state||Array.isArray(state)||typeof state!=='object'||!state.slots||typeof state.slots!=='object')throw Error();applyExplicitLook(state);renderCustomizer();$('#lookStatus').textContent='Look imported.';}catch{$('#lookStatus').textContent='That file is not a compatible look.';}
   event.target.value='';
 });
