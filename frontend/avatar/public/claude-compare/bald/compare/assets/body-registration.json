@@ -1,0 +1,118 @@
+{
+  "front": {
+    "reference_input_resize": [
+      768,
+      1152
+    ],
+    "body_feature_matches": 166,
+    "body_inliers": 136,
+    "uniform_scale": 1.0004475642257276,
+    "translation": [
+      -0.13441779401694687,
+      -0.21423416519024419
+    ],
+    "matrix": [
+      [
+        1.0004475642257276,
+        0.0,
+        -0.13441779401694687
+      ],
+      [
+        0.0,
+        1.0004475642257276,
+        -0.21423416519024419
+      ]
+    ],
+    "body_median_residual_px": 0.486864523839139,
+    "head_fit": false,
+    "rotation_fit": false,
+    "nonuniform_scale": false
+  },
+  "three": {
+    "reference_input_resize": [
+      768,
+      1152
+    ],
+    "body_feature_matches": 179,
+    "body_inliers": 141,
+    "uniform_scale": 1.0361476780612853,
+    "translation": [
+      -10.294754509375664,
+      -20.728593953838747
+    ],
+    "matrix": [
+      [
+        1.0361476780612853,
+        0.0,
+        -10.294754509375664
+      ],
+      [
+        0.0,
+        1.0361476780612853,
+        -20.728593953838747
+      ]
+    ],
+    "body_median_residual_px": 1.58122059911119,
+    "head_fit": false,
+    "rotation_fit": false,
+    "nonuniform_scale": false
+  },
+  "back": {
+    "reference_input_resize": [
+      768,
+      1152
+    ],
+    "body_feature_matches": 77,
+    "body_inliers": 35,
+    "uniform_scale": 1.0339954619918588,
+    "translation": [
+      -8.686132389300429,
+      -22.229014147831546
+    ],
+    "matrix": [
+      [
+        1.0339954619918588,
+        0.0,
+        -8.686132389300429
+      ],
+      [
+        0.0,
+        1.0339954619918588,
+        -22.229014147831546
+      ]
+    ],
+    "body_median_residual_px": 1.313507176653939,
+    "head_fit": false,
+    "rotation_fit": false,
+    "nonuniform_scale": false
+  },
+  "tpose": {
+    "reference_input_resize": [
+      1152,
+      768
+    ],
+    "body_feature_matches": 98,
+    "body_inliers": 61,
+    "uniform_scale": 0.9887284592702902,
+    "translation": [
+      6.546991214234925,
+      34.55269130058592
+    ],
+    "matrix": [
+      [
+        0.9887284592702902,
+        0.0,
+        6.546991214234925
+      ],
+      [
+        0.0,
+        0.9887284592702902,
+        34.55269130058592
+      ]
+    ],
+    "body_median_residual_px": 1.2268573013638517,
+    "head_fit": false,
+    "rotation_fit": false,
+    "nonuniform_scale": false
+  }
+}

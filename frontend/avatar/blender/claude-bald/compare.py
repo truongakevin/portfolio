@@ -1,0 +1,28 @@
+"""Register generated bald references using body features, never the head."""
+from pathlib import Path
+import json,cv2,numpy as np,shutil,argparse
+from PIL import Image,ImageDraw,ImageFont
+p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--model',type=Path,required=True);a=p.parse_args();root=a.root;out=root/'bald/compare';assets=out/'assets';assets.mkdir(exist_ok=True,parents=True);baseline=json.load(open(root/'data.json'));data={'views':{},'method':'Version8 actual geometry, all hair meshes hidden for rendering only. World normalization and cameras are unchanged. Each generated bald reference is uniformly body-registered to its original reference using only features below the head, with no head contour fitting or nonuniform scaling. Generated scalp shapes are inferred targets, not ground truth.','revision':'be899568c79746258573a5e438aa15e0','model_sha256':'0c890cee1f0694f81e7bf7cdf846ece0562cb29ef1c75ec8e78e05364f464789'};fits={};font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf',22)
+for v,q in baseline['views'].items():
+ w,h=q['size'];old=np.array(Image.open(root/q['reference']).convert('RGB'));src=np.array(Image.open(root/f'bald/reference-bald-v1-{v}.png').convert('RGB'));src=cv2.resize(src,(w,h),interpolation=cv2.INTER_AREA)
+ # SIFT matches from clothing/hands/shoes only, excluding the complete head.
+ featuremask=np.zeros((h,w),np.uint8);featuremask[int(h*.47):int(h*.96),int(w*.13):int(w*.9)]=255
+ sift=cv2.SIFT_create(nfeatures=4000);k0,d0=sift.detectAndCompute(cv2.cvtColor(src,cv2.COLOR_RGB2GRAY),featuremask);k1,d1=sift.detectAndCompute(cv2.cvtColor(old,cv2.COLOR_RGB2GRAY),featuremask);matches=cv2.BFMatcher().knnMatch(d0,d1,k=2);good=[m for m,n in matches if m.distance<.72*n.distance];assert len(good)>=8,(v,'Insufficient body correspondences',len(good))
+ x=np.float64([k0[m.queryIdx].pt for m in good]);y=np.float64([k1[m.trainIdx].pt for m in good]);M,inliers=cv2.estimateAffinePartial2D(x,y,method=cv2.RANSAC,ransacReprojThreshold=4,maxIters=5000);keep=inliers.ravel().astype(bool);assert keep.sum()>=6,(v,keep.sum())
+ # Refit exactly one uniform scale and translation. Rotation is not fitted.
+ xx=x[keep];yy=y[keep];design=np.zeros((len(xx)*2,3));target=yy.ravel();design[0::2,0]=xx[:,0];design[1::2,0]=xx[:,1];design[0::2,1]=1;design[1::2,2]=1;s,tx,ty=np.linalg.lstsq(design,target,rcond=None)[0];assert .88<s<1.12,(v,s);matrix=np.array([[s,0,tx],[0,s,ty]]);ref=cv2.warpAffine(src,matrix,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT,borderValue=(229,223,218));Image.fromarray(ref).save(assets/f'reference-{v}.png');shutil.copy2(a.model/f'model-{v}.png',assets/f'model-{v}.png');mod=np.array(Image.open(a.model/f'model-{v}.png').convert('RGBA'))
+ oldmask=np.zeros((h,w),np.uint8);cv2.fillPoly(oldmask,[np.array(q['contours']['reference'],np.int32)],1);env=cv2.dilate(oldmask,np.ones((41,41),np.uint8));core=cv2.erode(oldmask,np.ones((31,31),np.uint8));mask=np.full((h,w),cv2.GC_PR_BGD,np.uint8);mask[oldmask>0]=cv2.GC_PR_FGD;mask[env==0]=cv2.GC_BGD;mask[(core>0)&(np.indices((h,w))[0]>h*.43)]=cv2.GC_FGD
+ r,g,b=ref.astype(float).transpose(2,0,1);skin=(r-g>15)&(g-b>10)&(r>120)&(np.indices((h,w))[0]<h*.48)&(env>0);mask[skin]=cv2.GC_FGD
+ cv2.grabCut(cv2.cvtColor(ref,cv2.COLOR_RGB2BGR),mask,None,np.zeros((1,65)),np.zeros((1,65)),5,cv2.GC_INIT_WITH_MASK);rm=np.isin(mask,[cv2.GC_FGD,cv2.GC_PR_FGD]).astype('uint8');mm=(mod[:,:,3]>=128).astype('uint8')
+ def contour(m):
+  cs,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE);return cv2.approxPolyDP(max(cs,key=cv2.contourArea),.75,True).reshape(-1,2).tolist()
+ rc,mc=contour(rm),contour(mm);fg=np.zeros_like(rm);cv2.fillPoly(fg,[np.array(rc,np.int32)],1);rm=fg
+ fits[v]={'reference_input_resize':[w,h],'body_feature_matches':len(good),'body_inliers':int(keep.sum()),'uniform_scale':float(s),'translation':[float(tx),float(ty)],'matrix':matrix.tolist(),'body_median_residual_px':float(np.median(np.linalg.norm(xx*s+[tx,ty]-yy,axis=1))),'head_fit':False,'rotation_fit':False,'nonuniform_scale':False}
+ metrics={'silhouette_iou':round(float((rm&mm).sum()/np.maximum((rm|mm).sum(),1)),4)};data['views'][v]={'reference':f'assets/reference-{v}.png','model':f'assets/model-{v}.png','contours':{'reference':rc,'model':mc},'size':[w,h],'metrics':metrics,'note':'Version8 model, hair hidden. Generated reference scalp is inferred.'}
+ pair=Image.new('RGB',(w*2,h+45),'#e5dfda');dr=ImageDraw.Draw(pair)
+ bg=Image.new('RGBA',(w,h),'#e5dfda');bg.alpha_composite(Image.fromarray(mod));pair.paste(Image.fromarray(ref),(0,45));pair.paste(bg.convert('RGB'),(w,45));dr.text((15,10),'Generated bald reference',font=font,fill='#222');dr.text((w+15,10),'Actual model, hair hidden',font=font,fill='#222');pair.save(assets/f'comparison-{v}.jpg',quality=94)
+ overlay=Image.blend(Image.fromarray(ref),bg.convert('RGB'),.5);dr=ImageDraw.Draw(overlay)
+ for pts,col in [(rc,'#e3287b'),(mc,'#0096db')]:dr.line([tuple(p)for p in pts+[pts[0]]],fill=col,width=3)
+ overlay.save(assets/f'overlay-{v}.jpg',quality=94)
+ roi=(int(w*.13),int(h*.02),int(w*.88),int(h*.47)) if v!='tpose' else (int(w*.31),0,int(w*.70),int(h*.44));rw,rh=roi[2]-roi[0],roi[3]-roi[1];head=Image.new('RGB',(rw*2,rh+45),'#e5dfda');head.paste(Image.fromarray(ref).crop(roi),(0,45));head.paste(bg.convert('RGB').crop(roi),(rw,45));dr=ImageDraw.Draw(head);dr.text((10,10),'Bald reference',font=font,fill='#222');dr.text((rw+10,10),'Actual bald model',font=font,fill='#222');head.save(assets/f'head-{v}.jpg',quality=95)
+(out/'data.json').write_text(json.dumps(data,separators=(',',':')));(assets/'body-registration.json').write_text(json.dumps(fits,indent=2));print(json.dumps(fits,indent=2))

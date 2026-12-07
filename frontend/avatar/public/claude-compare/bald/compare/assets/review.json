@@ -1,0 +1,19 @@
+{
+  "reviewed": [
+    "front",
+    "three",
+    "back",
+    "tpose"
+  ],
+  "findings": [
+    "Upper skull is taller and narrower than the generated bald targets, especially front and T-pose.",
+    "Front cheek and chin contour are substantially closer than the forehead.",
+    "Rear model scalp has a sharper lower transition and stronger shading band than the inferred reference."
+  ],
+  "limits": [
+    "Generated scalps are inferred, not anatomical ground truth.",
+    "Reference segmentation and registration have pixel uncertainty.",
+    "Different geometry and lighting affect shaded comparisons."
+  ],
+  "model_changed": false
+}

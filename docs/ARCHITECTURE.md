@@ -98,3 +98,9 @@ The local cheek-width revision is maintained in `frontend/avatar/blender/claude-
 Version8 preserves head height, ears, facial features, the version7 palette and
 animation data. Fixed front/three-quarter close-ups and cheek-width samples are
 available at `/avatar/claude/codex/compare/`.
+
+Bald diagnostic references and a four-view hair-hidden model comparison live at
+`/avatar/claude/codex/compare/bald/` and its `compare/` subpage. Source scripts
+are in `frontend/avatar/blender/claude-bald`. The comparison retains the original
+model scale and registers generated references using body features only.
+No live avatar geometry, hair selection or active comparison reference is replaced.

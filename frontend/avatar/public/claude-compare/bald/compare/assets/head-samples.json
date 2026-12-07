@@ -1,0 +1,49 @@
+{
+  "method": "Projected image rows after body-only registration, approximate silhouette extraction. Crown and forehead samples diagnose shape, not anatomical measurements. Generated scalps are inferred.",
+  "views": {
+    "front": {
+      "reference": {
+        "crown_row": 147,
+        "200_width": 262,
+        "250_width": 321,
+        "280_width": 334
+      },
+      "model": {
+        "crown_row": 93,
+        "200_width": 264,
+        "250_width": 282,
+        "280_width": 286
+      }
+    },
+    "three": {
+      "reference": {
+        "crown_row": 131,
+        "200_width": 294,
+        "250_width": 349,
+        "280_width": 367
+      },
+      "model": {
+        "crown_row": 96,
+        "200_width": 302,
+        "250_width": 325,
+        "280_width": 330
+      }
+    },
+    "back": {
+      "reference": {
+        "crown_row": 127
+      },
+      "model": {
+        "crown_row": 94
+      }
+    },
+    "tpose": {
+      "reference": {
+        "crown_row": 95
+      },
+      "model": {
+        "crown_row": 49
+      }
+    }
+  }
+}
