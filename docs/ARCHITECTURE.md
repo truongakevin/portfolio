@@ -143,3 +143,8 @@ Additional hair method sources live in hair-lab/{connected,layered,codex-clean}:
 actual voxelunion, broad polygonleaves and source boundarycleanup, respectively.
 They are selectable in the shared workingcopy viewer and fixedoverlaypage.
 No alternative changes the default V9, body or animation arrays.
+
+Layered-volume retains the preferred layered outlines but gives each lock a
+closed convex cross-section. Layered-seams removes detached sourceclipping
+fragments without deleting coveragebands. Both feed the optional Volume locks
+variant; exact face/body/rigdata and earlier styles remain protected.

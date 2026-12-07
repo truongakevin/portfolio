@@ -1,0 +1,8 @@
+import json,struct,copy
+from pathlib import Path
+import numpy as np
+path=Path('/tmp/hair-lab-layered-volume/candidate.glb');raw=path.read_bytes();n=struct.unpack_from('<I',raw,12)[0];d=json.loads(raw[20:20+n]);b=bytearray(raw[28+n:]);node=next(n for n in d['nodes']if n.get('name')=='hair_messy');m=d['meshes'][node['mesh']];p=m['primitives'][0];a=d['accessors'][p['indices']];v=d['bufferViews'][a['bufferView']];f=np.frombuffer(b,dtype='<u4',count=a['count'],offset=v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,3).copy();r=json.load(open('/tmp/hair-lab-layered-volume/report.json'));pr=[]
+for g in r['groups']:
+ mi=len(d['materials']);col=[.9,.02,.02,1]if g['name'].endswith('-0')else[.02,.9,.02,1]if g['name'].endswith('-1')else[.02,.02,.9,1]if 'support'in g['name']else[.1,.1,.1,1];d['materials'].append({'name':g['name'],'pbrMetallicRoughness':{'baseColorFactor':col,'metallicFactor':0,'roughnessFactor':1}})
+ ff=f[(f>=g['start']).all(1)&(f<g['start']+g['vertices']).all(1)].reshape(-1);b.extend(b'\0'*(-len(b)%4));off=len(b);b.extend(ff.astype('<u4').tobytes());vi=len(d['bufferViews']);d['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':ff.nbytes,'target':34963});ai=len(d['accessors']);d['accessors'].append({'bufferView':vi,'componentType':5125,'count':len(ff),'type':'SCALAR'});pp=copy.deepcopy(p);pp['indices']=ai;pp['material']=mi;pr.append(pp)
+m['primitives']=pr;d['buffers'][0]['byteLength']=len(b);js=json.dumps(d,separators=(',',':')).encode();js+=b' '*(-len(js)%4);ch=struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b;Path('/tmp/hair-lab-layered-seams/color.glb').write_bytes(struct.pack('<4sII',b'glTF',2,len(ch)+12)+ch)

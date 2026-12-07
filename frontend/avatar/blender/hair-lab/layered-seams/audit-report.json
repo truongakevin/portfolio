@@ -1,0 +1,73 @@
+{
+  "cause": "Original layered builder clips the v22 canopy using triangle centroids. This produces four disconnected retained cap fragments, including two floating below the temple lock on the face. A detached old side-correction strip remains separately.",
+  "cleanup": "Connectivity weld for classification only. Keep largest retained-cap component and both major source side bands; remove only detached debris. No body/head changes and no bulk sideband removal.",
+  "counts": [
+    {
+      "primitive": 0,
+      "welded_component_sizes": [
+        6722,
+        42,
+        25,
+        19,
+        3
+      ],
+      "removed_triangles": 113,
+      "kept_triangles": 12926
+    },
+    {
+      "primitive": 1,
+      "welded_component_sizes": [
+        543,
+        512,
+        16
+      ],
+      "removed_triangles": 19,
+      "kept_triangles": 1816
+    }
+  ],
+  "rendered_views": [
+    "front yaw0",
+    "three yaw-25",
+    "opposite yaw+25"
+  ],
+  "observed_result": "Floating cheek patch and stray inner-temple fragments removed, without previous rectangular above-ear gaps. Broad layered leaf shapes and major side coverage unchanged.",
+  "remaining": "Inherited jagged ear-outline and nape edges remain. Final volumetric chunks must still be checked against skin because increased depth can create new intersections.",
+  "clearance_check": {
+    "scope": "After debris removal, retained-source hair vertex closest distance to actual head triangles, front z>25mm. This is a vertex-surface check, not exhaustive triangle intersection or live z-fighting proof.",
+    "results": [
+      {
+        "group": "retained-rear-and-sides-0",
+        "near_skin_vertex_count_1mm_front_z_gt_25mm": 0,
+        "near_skin_samples": []
+      },
+      {
+        "group": "retained-rear-and-sides-1",
+        "near_skin_vertex_count_1mm_front_z_gt_25mm": 1,
+        "near_skin_samples": [
+          {
+            "position": [
+              -0.1565280258655548,
+              0.6949507594108582,
+              0.03689704090356827
+            ],
+            "distance": 0.000464455020846799,
+            "normal_alignment": 0.31966567877680063
+          }
+        ]
+      }
+    ],
+    "interpretation": "No broad close coplanar vertex cluster found. Main visible problem is actual detached hair geometry rather than demonstrated depth-buffer fighting."
+  },
+  "candidate_test_sha256": "6784532b6549f577f0a02f3553c819e30ba60f29e19afc307ba1cdf07810961f",
+  "final_volume_color_diagnostic": {
+    "candidate_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+    "evidence": "/tmp/hair-lab-layered-seams/color-render/raw-three.png",
+    "group_colors": {
+      "retained_cap": "red",
+      "side_correction_bands": "green",
+      "continuous_support": "blue",
+      "new_chunk_locks": "gray"
+    },
+    "finding": "Thin far-cheek strip is part of the connected major side-correction band. Tiny lower visible source edge belongs to connected rear cap. They are not detached debris. Keep coverage and document small inherited sideburn edge; no safe local trim established without further angle tests."
+  }
+}

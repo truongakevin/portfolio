@@ -1,0 +1,65 @@
+{
+  "candidate_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+  "protected": "Original binary prefix, nodes/transforms except removed hair weights, materials, face/body/clothes meshes, skins and five clips exact.",
+  "head_joint_weight": 5,
+  "new_lock_checks": [
+    {
+      "name": "left-crown-cover",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    },
+    {
+      "name": "left-temple",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    },
+    {
+      "name": "right-temple",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    },
+    {
+      "name": "left-fringe",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    },
+    {
+      "name": "center-fringe",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    },
+    {
+      "name": "right-fringe",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    },
+    {
+      "name": "right-crown",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    },
+    {
+      "name": "main-sweep",
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "orientation_conflict_edges": 0
+    }
+  ],
+  "positions_min": [
+    -0.24895739555358887,
+    0.5738537907600403,
+    -0.28003770112991333
+  ],
+  "positions_max": [
+    0.2470189929008484,
+    0.9779999852180481,
+    0.23544742166996002
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "decision": "approve_scoped_volume_and_detached_face_artifact_revision",
+  "candidate_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+  "reviewed_views": [
+    "front",
+    "three_minus25",
+    "three_plus25",
+    "back",
+    "side90"
+  ],
+  "findings": [
+    "The layered front outlines, large diagonal sweep and ordering remain recognizable from the style Kevin selected.",
+    "The new locks now have rounded convex depth and visible sidewalls rather than thin broad sheet faces, particularly in opposite oblique and side90.",
+    "Black teardrop pole marks seen in trial1 are absent after front fan winding correction.",
+    "The detached inner-temple cheek patches visible on the old layered model are absent in the reviewed final-style renders.",
+    "No new obvious scalp gaps at the temples, broad face penetration or large detached hair islands were observed in front and both oblique directions.",
+    "All eight new lock meshes independently pass zero boundary, nonmanifold and orientation-conflict edge counts.",
+    "Original body, face, clothing, node transforms, skin and all five animation arrays remain exact."
+  ],
+  "limitations": [
+    "The inherited top crown/support seam is still visible, particularly from the side and opposite oblique angle.",
+    "Temple/ear cut boundaries and nape surfaces retain rough inherited edges and dark interior shadows.",
+    "A very thin far-cheek silhouette strip remains from the connected main old side-correction band. It is an inherited edge, not a loose face fragment; broad removal previously opened temple gaps. Do not claim every hair-face seam is eliminated.",
+    "This is approval against the requested chunk thickness and targeted artifact cleanup, not a complete reference likeness claim."
+  ],
+  "evidence": {
+    "before_after": "/tmp/hair-lab-volume-review/before-after.jpg",
+    "geometry": "/tmp/hair-lab-volume-review/geometry-audit.json"
+  },
+  "final_frozen": true
+}

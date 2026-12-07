@@ -118,3 +118,11 @@ SHA45b6d62268314c88f65584d14ed6904cfbb3bf3b5c21efa8236327eb6b43807d,
 27,311,856bytes. Viewer release hair-methods-2-1 adds Connected sculpt, Layered
 locks and Cleaned v22 direct buttons. Existing variants and V9default remain.
 All3are in fixed front/three overlays; Layered stays an explicit experiment.
+
+Volume locks ships as version17 revision30b88f0db2444204896403fdb31f6963,
+SHA9ec10ea2a6cb3172d6603c2c647c84cab62088990467e2f4b779f12ba3b66e8c,
+28,537,352bytes. Viewerreleasehair-volume-1 adds its directbutton, keeping the
+original Layered locks and V9default. Newclosedroundedlocks and selectiveface
+fragment cleanup are documented in hair-lab/{layered-volume,layered-seams}.
+The hair-overlaypage opens Volume locks and links front/three beforeafter and
+five-angle evidence. FullpublicGLB readbackhash matches the publishedsource.

@@ -1,5 +1,5 @@
 {
-  "default_style": "connected",
+  "default_style": "volume",
   "views": {
     "front": {
       "label": "Front",
@@ -222,6 +222,23 @@
         }
       },
       "note": "Smoothed v22 boundaries; broad locks preserved, temple/nape seams remain"
+    },
+    "volume": {
+      "label": "Volume locks",
+      "source_glb_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+      "views": {
+        "front": {
+          "model": "assets/volume-front.png",
+          "overlay": "assets/overlay-volume-front.jpg",
+          "source_registered_model_sha256": "8a035745169f89ecb9cab8ba3086204855d1219b12515a440ea5ed1e37c73424"
+        },
+        "three": {
+          "model": "assets/volume-three.png",
+          "overlay": "assets/overlay-volume-three.jpg",
+          "source_registered_model_sha256": "25660dfb449033f7e37192a8bd887b6417db29058b130f4068cbb5a0069d02de"
+        }
+      },
+      "note": "Rounded solid locks; detached cheek fragments removed, minor side/nape seams remain"
     }
   },
   "crop": {

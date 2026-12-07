@@ -163,7 +163,7 @@ function renderHairComparison(){
   const card=$('#hairComparison'),choices=$('#hairChoices');if(!card||!choices)return;
   const c=active?.customizer,variants=c?.slots?.get('hair');
   card.hidden=!variants?.has('v10');if(card.hidden){choices.replaceChildren();return;}
-  const labels={messy:'V9 original',v10:'V10 experiment',lab_shell:'Sculpted shell',lab_curves:'Curve clumps',lab_reshape:'Reshaped V9',lab_refined:'Improved reshape',lab_scratch:'Reference traced',lab_hull:'Two-view volume',lab_codex:'Codex v22 hair',lab_connected:'Connected sculpt',lab_layered:'Layered locks',lab_clean:'Cleaned v22'};
+  const labels={messy:'V9 original',v10:'V10 experiment',lab_shell:'Sculpted shell',lab_curves:'Curve clumps',lab_reshape:'Reshaped V9',lab_refined:'Improved reshape',lab_scratch:'Reference traced',lab_hull:'Two-view volume',lab_codex:'Codex v22 hair',lab_connected:'Connected sculpt',lab_layered:'Layered locks',lab_clean:'Cleaned v22',lab_volume:'Volume locks'};
   const options=Object.entries(labels).filter(([key])=>variants.has(key));options.push([null,'Bald']);choices.classList.toggle('many',options.length>6);
   const note=$('#hairComparisonNote');if(note)note.hidden=!(variants.get(c.state.slots.hair)?.records.some(r=>r.hatFallback)&&c.state.accessories.some(x=>['beanie','buckethat'].includes(x)));
   choices.replaceChildren(...options.map(([key,label])=>{

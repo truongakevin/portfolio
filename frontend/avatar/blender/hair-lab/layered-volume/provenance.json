@@ -1,0 +1,365 @@
+{
+  "method": "Closed convex sculpted lock volumes with shared rounded equators and single capped centers, preserving layered front outlines, overlaps and retained rear coverage. No slab faces or tube sweeps.",
+  "sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+  "vertices": 18177,
+  "triangles": 35366,
+  "groups": [
+    {
+      "name": "retained-rear-and-sides-0",
+      "start": 0,
+      "vertices": 6722,
+      "triangles": 12926
+    },
+    {
+      "name": "retained-rear-and-sides-1",
+      "start": 6722,
+      "vertices": 1055,
+      "triangles": 1816
+    },
+    {
+      "name": "hidden-continuous-crown-support",
+      "start": 7777,
+      "vertices": 1872,
+      "triangles": 3600
+    },
+    {
+      "name": "left-crown-cover",
+      "start": 9649,
+      "vertices": 1066,
+      "triangles": 2128
+    },
+    {
+      "name": "left-temple",
+      "start": 10715,
+      "vertices": 1066,
+      "triangles": 2128
+    },
+    {
+      "name": "right-temple",
+      "start": 11781,
+      "vertices": 1066,
+      "triangles": 2128
+    },
+    {
+      "name": "left-fringe",
+      "start": 12847,
+      "vertices": 1066,
+      "triangles": 2128
+    },
+    {
+      "name": "center-fringe",
+      "start": 13913,
+      "vertices": 1066,
+      "triangles": 2128
+    },
+    {
+      "name": "right-fringe",
+      "start": 14979,
+      "vertices": 1066,
+      "triangles": 2128
+    },
+    {
+      "name": "right-crown",
+      "start": 16045,
+      "vertices": 1066,
+      "triangles": 2128
+    },
+    {
+      "name": "main-sweep",
+      "start": 17111,
+      "vertices": 1066,
+      "triangles": 2128
+    }
+  ],
+  "chunks": [
+    {
+      "name": "left-crown-cover",
+      "front_center_depth_m": 0.03396024210979417,
+      "back_center_depth_m": 0.02097544365604934,
+      "center_total_thickness_m": 0.05493568576584351,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.000349236733286103,
+      "front_outline_construction_residual_px": 1.797546735911271e-13
+    },
+    {
+      "name": "left-temple",
+      "front_center_depth_m": 0.033999499036351334,
+      "back_center_depth_m": 0.020999690581275824,
+      "center_total_thickness_m": 0.05499918961762716,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.00032500718782051043,
+      "front_outline_construction_residual_px": 1.7053025658242404e-13
+    },
+    {
+      "name": "right-temple",
+      "front_center_depth_m": 0.03399961975978305,
+      "back_center_depth_m": 0.020999765145748354,
+      "center_total_thickness_m": 0.054999384905531405,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.0003286697227720059,
+      "front_outline_construction_residual_px": 2.2914314707516465e-13
+    },
+    {
+      "name": "left-fringe",
+      "front_center_depth_m": 0.03397038581086409,
+      "back_center_depth_m": 0.02098170888318076,
+      "center_total_thickness_m": 0.05495209469404485,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.00043397839245935214,
+      "front_outline_construction_residual_px": 1.797546735911271e-13
+    },
+    {
+      "name": "center-fringe",
+      "front_center_depth_m": 0.03393629661651702,
+      "back_center_depth_m": 0.020960653792554632,
+      "center_total_thickness_m": 0.05489695040907166,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.00031950594844524886,
+      "front_outline_construction_residual_px": 1.7053025658242404e-13
+    },
+    {
+      "name": "right-fringe",
+      "front_center_depth_m": 0.03395196775684222,
+      "back_center_depth_m": 0.0209703330262849,
+      "center_total_thickness_m": 0.054922300783127126,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.00044754731994570027,
+      "front_outline_construction_residual_px": 1.7053025658242404e-13
+    },
+    {
+      "name": "right-crown",
+      "front_center_depth_m": 0.037999993971680135,
+      "back_center_depth_m": 0.022399996446464086,
+      "center_total_thickness_m": 0.06039999041814422,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.0005305884352370781,
+      "front_outline_construction_residual_px": 2.1316282072803006e-13
+    },
+    {
+      "name": "main-sweep",
+      "front_center_depth_m": 0.04744044873920349,
+      "back_center_depth_m": 0.027964896098898906,
+      "center_total_thickness_m": 0.0754053448381024,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "signed_volume_m3": 0.0006839416667143954,
+      "front_outline_construction_residual_px": 1.797546735911271e-13
+    }
+  ],
+  "retained_cleanup": [
+    {
+      "primitive": 0,
+      "welded_component_sizes": [
+        6722,
+        42,
+        25,
+        19,
+        3
+      ],
+      "removed_triangles": 113,
+      "kept_triangles": 12926
+    },
+    {
+      "primitive": 1,
+      "welded_component_sizes": [
+        543,
+        512,
+        16
+      ],
+      "removed_triangles": 19,
+      "kept_triangles": 1816
+    }
+  ],
+  "base_binary_prefix_exact": true,
+  "head_joint": 5,
+  "render_provenance": {
+    "main": {
+      "model_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+      "authored_defaults": [
+        "body_hands",
+        "body_head",
+        "body_neck",
+        "eyes_sleepy",
+        "hair_messy",
+        "mouth_default",
+        "outer_hoodie",
+        "pants_cargo",
+        "shirt_tee",
+        "shoes_platform"
+      ],
+      "hidden_body": [
+        "feet",
+        "shins",
+        "thighs",
+        "torso",
+        "upperarms"
+      ],
+      "source_bounds": [
+        [
+          -0.24845729768276215,
+          -0.20985595881938934,
+          -0.0006091700633987784
+        ],
+        [
+          0.2585475444793701,
+          0.22681249678134918,
+          0.9853580594062805
+        ]
+      ],
+      "uniform_world_scale": 4.0538872698130755,
+      "views": {
+        "front": {
+          "yaw": 0,
+          "pitch": 0,
+          "size": [
+            768,
+            1152
+          ],
+          "action": "Idle",
+          "frame": 0,
+          "ortho_scale": 4.484149932861328
+        },
+        "three": {
+          "yaw": -25.0,
+          "pitch": 0.0,
+          "size": [
+            768,
+            1152
+          ],
+          "action": "Idle",
+          "frame": 0,
+          "ortho_scale": 4.484149932861328
+        },
+        "back": {
+          "yaw": 180,
+          "pitch": 0,
+          "size": [
+            768,
+            1152
+          ],
+          "action": "Idle",
+          "frame": 0,
+          "ortho_scale": 4.484149932861328
+        }
+      },
+      "render": "Cycles16, transparent, Standard color management"
+    },
+    "opposite": {
+      "model_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+      "authored_defaults": [
+        "body_hands",
+        "body_head",
+        "body_neck",
+        "eyes_sleepy",
+        "hair_messy",
+        "mouth_default",
+        "outer_hoodie",
+        "pants_cargo",
+        "shirt_tee",
+        "shoes_platform"
+      ],
+      "hidden_body": [
+        "feet",
+        "shins",
+        "thighs",
+        "torso",
+        "upperarms"
+      ],
+      "source_bounds": [
+        [
+          -0.24845729768276215,
+          -0.20985595881938934,
+          -0.0006091700633987784
+        ],
+        [
+          0.2585475444793701,
+          0.22681249678134918,
+          0.9853580594062805
+        ]
+      ],
+      "uniform_world_scale": 4.0538872698130755,
+      "views": {
+        "three": {
+          "yaw": 25.0,
+          "pitch": 0.0,
+          "size": [
+            768,
+            1152
+          ],
+          "action": "Idle",
+          "frame": 0,
+          "ortho_scale": 4.484149932861328
+        }
+      },
+      "render": "Cycles16, transparent, Standard color management"
+    },
+    "side": {
+      "model_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
+      "authored_defaults": [
+        "body_hands",
+        "body_head",
+        "body_neck",
+        "eyes_sleepy",
+        "hair_messy",
+        "mouth_default",
+        "outer_hoodie",
+        "pants_cargo",
+        "shirt_tee",
+        "shoes_platform"
+      ],
+      "hidden_body": [
+        "feet",
+        "shins",
+        "thighs",
+        "torso",
+        "upperarms"
+      ],
+      "source_bounds": [
+        [
+          -0.24845729768276215,
+          -0.20985595881938934,
+          -0.0006091700633987784
+        ],
+        [
+          0.2585475444793701,
+          0.22681249678134918,
+          0.9853580594062805
+        ]
+      ],
+      "uniform_world_scale": 4.0538872698130755,
+      "views": {
+        "three": {
+          "yaw": 90.0,
+          "pitch": 0.0,
+          "size": [
+            768,
+            1152
+          ],
+          "action": "Idle",
+          "frame": 0,
+          "ortho_scale": 4.484149932861328
+        }
+      },
+      "render": "Cycles16, transparent, Standard color management"
+    }
+  },
+  "remaining_limitations": [
+    "Inherited crown/support overlap seam is visible in side view.",
+    "Connected ear/nape edges remain rough, not a final likeness match."
+  ]
+}

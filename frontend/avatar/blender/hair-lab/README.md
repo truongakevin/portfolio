@@ -116,3 +116,24 @@ GLTFLoader/customizer check passes all14authored hairchoices, hatfallback and
 5clips. Live all3newbuttons and Wave/Idle tested. Desktop1280x720 and
 phone390x844controls fit onscreen. New fixed front/three overlays are added
 to the same hair-lab page, whose image-only default now opens Connected sculpt.
+
+## Thickened Layered locks and face-fragment cleanup
+
+Kevin preferred Layered locks and asked for actual chunks rather than sheets.
+Volume locks preserves those explicit front outlines/order but uses eight closed
+convex lock volumes, roundedsharedrims and cappedcenters. First polefan winding
+was inconsistent and made blackcenter marks; corrected before publication.
+Each chunk verifies zero boundary/nonmanifold/orientationconflict edges.
+
+Selective retainedsource cleanup removes132triangles of disconnected clipping
+debris, fixing floating cheekpatches. Main sidebands remain. A thin farsideband
+edge, rough ear/nape and crownsupport seam are inherited limitations. Fiveviews
+(front,three,back,opposite25,side90) independently reviewed with scopedapproval.
+Source is layered-volume/, helper and diagnosis layered-seams/. Original layered
+style remains selectable for before/after. Face/body/rig and fiveclips exact.
+
+Version17 revision30b88f0db2444204896403fdb31f6963, SHA256
+9ec10ea2a6cb3172d6603c2c647c84cab62088990467e2f4b779f12ba3b66e8c.
+All15authoredhairchoices and hatfallback restore pass actualGLTFLoader check.
+Live original/new switch, Wave/Idle, thirteen-wayoverlays and390x844controls
+verified. Viewerreleasehair-volume-1, V9actualdefault retained.
