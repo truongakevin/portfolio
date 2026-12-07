@@ -1,0 +1,31 @@
+{
+  "tool": "Built-in image_gen, identity-preserving image edits",
+  "status": "Generated design derivatives. Scalp is inferred, not measured. Original references and live model unchanged.",
+  "common_prompt": "Remove all black hair including crown, fringe, sideburns and nape hair. Reveal a smooth peach bald scalp with a natural short rounded dome, not an oversized skin replacement of the hair silhouette. Preserve the visible cheek outline, chin, ears, sleepy eyes with upper eyelid bars, o mouth, no nose or separate eyebrows, short neck, outfit, body pose, camera, framing, background and soft lighting as closely as possible. One image, no text, collage or new accessories.",
+  "views": {
+    "front": {
+      "file": "reference-bald-v1-front.png",
+      "source_reference": "../assets/reference-front.png",
+      "sha256": "ef33edd9f823607e3015a4fe8581841384353d2486f668c2a129e3f45a24e790",
+      "view_prompt": "Single front-view full body, arms at sides."
+    },
+    "three": {
+      "file": "reference-bald-v1-three.png",
+      "source_reference": "../assets/reference-three.png",
+      "sha256": "d32285038eb889f4f0d7c3bdb17ea1b963d120a6238d461034cb4fdd085109ea",
+      "view_prompt": "Edit original three-quarter arms-down target; use bald front as head-volume support, rotate into the original camera view."
+    },
+    "back": {
+      "file": "reference-bald-v1-back.png",
+      "source_reference": "../assets/reference-back.png",
+      "sha256": "075fb27e7255df67d6b531e7b2a4141755c1a485e4c6ecd2b2519aff0268cd8f",
+      "view_prompt": "Edit original full-body back view; use bald front as head-volume support, with no face visible."
+    },
+    "tpose": {
+      "file": "reference-bald-v1-tpose.png",
+      "source_reference": "../assets/reference-tpose.png",
+      "sha256": "a1e50e68fae798800aba82706efa78f719a0a50ca8b1d36efd7f91ca6ee51a10",
+      "view_prompt": "Edit original landscape front technical T-pose, both arms horizontal, using bald front as supporting head-volume reference."
+    }
+  }
+}
