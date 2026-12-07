@@ -94,3 +94,8 @@ Customize. Switching keeps the camera, outfit and animation. The shell/curves
 experimental nodes use mk_hat_fallback=messy, visibly explaining fittedV9 hair
 under hats and restoring the experiment when the hat is removed. Source and
 candidate provenance live in frontend/avatar/blender/hair-lab.
+
+The hair lab now includes Improved reshape and two fresh Reference traced /
+Two-view volume experiments. The viewer's Hair overlays link opens the fixed
+front/three-quarter image comparison page. The many-choice grid uses three
+columns to keep the model and controls on one screen. V9 remains default.

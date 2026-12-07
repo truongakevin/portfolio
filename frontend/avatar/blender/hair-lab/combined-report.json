@@ -1,6 +1,6 @@
 {
   "base_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
-  "output_sha256": "784b211c777bcad713a02ee5f5c1f99ad88442935fa17dd60de44b796d069287",
+  "output_sha256": "3147f3aeccefbc6179962d8b5038efb80ffb9581776e5b94774b91c37373ef57",
   "base_binary_prefix_exact": true,
   "default_hair": "V9 original",
   "styles": [
@@ -23,6 +23,21 @@
       "variant": "lab_reshape",
       "label": "Reshaped V9",
       "source_sha256": "2214edb597b8b1d25bc3f45a13714e72056f05138cc9667cb60f770940ddea59"
+    },
+    {
+      "variant": "lab_refined",
+      "label": "Improved reshape",
+      "source_sha256": "aaf61245105847603996c66fd6170ae1dfc4fc40e02a15173102c66991a13474"
+    },
+    {
+      "variant": "lab_scratch",
+      "label": "Reference traced",
+      "source_sha256": "94da6c818dd6d3381eee5926584655d6b72f440c1f72c1c5bd75676838442ad9"
+    },
+    {
+      "variant": "lab_hull",
+      "label": "Two-view volume",
+      "source_sha256": "b04763858eb5a9882a2a96f486691d2fa76c23b1766dfe81f09f2a02325e3716"
     }
   ]
 }

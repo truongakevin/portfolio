@@ -33,3 +33,51 @@ Validation: actual GLTFLoader parse, each hairstyle isolated correctly, default
 V9 selection, all five real clips preserved, hat fallback and restoration tested.
 Live browser checked all six quick buttons and Customize entries, camera retained
 when switching, and 390x844 layout fits one screen. Default left at V9 original.
+
+## Front and three-quarter comparison, then fresh construction tests
+
+Aligned head overlays for every approach are now at
+/avatar/claude/codex/compare/hair-lab/, linked directly from the viewer.
+Opacity/reveal/side-by-side controls preserve the identical pixel crop, cameras
+and body registration. No per-style head fit or image warping is performed.
+Manual clump guides have about12px uncertainty. The original five-way visual
+review chose ReshapedV9 narrowly overV9, especially in three-quarter view.
+
+Refine worker then rounded its main-sweep lower belly and closed a visible
+canopy hole. Independent alpha review found44 interior transparent pixels in
+three-quarter reduced to0, with0 changed exterior silhouette pixels there and
+1 in front. This is a local improvement, not a complete hair likeness score.
+It was published as version13, ada4ad19352848918158172c2f68d477.
+
+Kevin then requested a genuine from-scratch experiment. Two fresh methods were
+built, rendered and independently reviewed, with all rendered hair geometry new:
+
+- Reference traced: fresh scalp plus reference polygon clumps, using calibrated
+  dual-view affine projection. Calibrating the projection to0.00013px does not
+  mean the hairstyle fits that accurately. Skull coverage and occlusion leave
+  the main clump's three-quarter construction-boundary residual around44px.
+  Cap-like crown, puffy fringe and tab-like flares remain.
+- Two-view volume: intersection of signed-distance silhouette prisms, followed
+  by smooth volume extraction. The first4 paths were partial dominant guides;
+  the final experiment includes11 traced groups plus a fresh rear shell.
+  The main clump has a roughly4px isolated projection-boundary error, but this
+  excludes head/clump occlusion and does not establish a coherent visible style.
+  Detached fringe roots, bare forehead and blunt cap transitions remain.
+
+Neither fresh experiment beat Improvedreshape. The visible-surface structure
+and coherent roots matter in addition to projected construction outlines.
+The two methods remain selectable experiments, without replacing V9 default.
+All hats for the fresh-topology methods use the existing declared V9 fallback.
+The thought-through alternatives also include connected-volume sculpting with
+remeshing, and image-to-3D followed by manual cleanup. Those new production
+pipelines were not executed in this pass; no paid generation was used.
+
+Method background:
+https://ieeexplore.ieee.org/abstract/document/273735/authors
+https://docs.blender.org/manual/en/4.5/modeling/meshes/retopology.html
+
+Final combined viewer version14:9ff53050fb2041ceb892ad04f276d870,
+SHA2563147f3aeccefbc6179962d8b5038efb80ffb9581776e5b94774b91c37373ef57.
+V9 remains the actual default. check-hair-lab.mjs parses the actual combinedGLB
+and checks every style isolation, hat fallback/restoration, default and5clips.
+Live buttons, opacity/reveal endpoints and390x844phone layout were verified.

@@ -1,0 +1,278 @@
+{
+  "method": "Independent visual comparison of fixed-camera front and three-quarter head crops plus 50 percent image overlays. No candidate camera fit, image warping, or overall silhouette score was used to select a hairstyle.",
+  "overall_order": [
+    "reshape",
+    "v9",
+    "v10",
+    "curves",
+    "shell"
+  ],
+  "closest": "reshape",
+  "confidence": "Low separating Reshaped V9 and V9, moderate separating them from the other approaches. This is a structural likeness judgment, not proof of a near-identical hair match.",
+  "front": {
+    "closest_group": [
+      "reshape",
+      "v9"
+    ],
+    "order": [
+      "reshape",
+      "v9",
+      "v10",
+      "curves",
+      "shell"
+    ],
+    "note": "Reshaped V9 and V9 are nearly tied in front. Reshaped V9 has a slightly less horizontal main sweep and slimmer temple plate, but retains an exposed band. V9 retains similarly coherent fringe mass."
+  },
+  "three": {
+    "order": [
+      "reshape",
+      "v9",
+      "v10",
+      "curves",
+      "shell"
+    ],
+    "note": "Reshaped V9 is narrowly closest because it preserves the reference-like overlapping front and side masses while reducing the flat main-sweep direction slightly. The cap band and left canopy slit remain conspicuous."
+  },
+  "approaches": {
+    "v9": {
+      "strengths": [
+        "Coherent overlapping fringe and side mass",
+        "Outer crown and side-flare volume broadly similar to the reference"
+      ],
+      "differences": [
+        "Main sweep is a broad horizontal shelf instead of a convex diagonal leaf",
+        "Straight band exposed beneath main sweep",
+        "Dark slit under near-left canopy in three-quarter view",
+        "Temple lock is a broad angular plate ending in a hook"
+      ]
+    },
+    "v10": {
+      "strengths": [
+        "Main leaf direction is more diagonal",
+        "Temple lock is somewhat slimmer"
+      ],
+      "differences": [
+        "Main sweep reads smaller and more separate from the supporting mass",
+        "Crown root and right/front lock integration are less coherent",
+        "Cap band and slit remain",
+        "It does not capture the reference's broad convex leaf and full fringe arrangement"
+      ]
+    },
+    "shell": {
+      "strengths": [
+        "Continuous scalp coverage",
+        "No floating inter-clump gaps"
+      ],
+      "differences": [
+        "Reads as a smooth cap",
+        "Missing the overlapping swept leaf/clump structure",
+        "Scalloped fringe does not reproduce the asymmetrical individual reference locks",
+        "Missing reference-like side-flare layering"
+      ]
+    },
+    "curves": {
+      "strengths": [
+        "Rounded locks have more depth",
+        "Main sweep has a diagonal direction"
+      ],
+      "differences": [
+        "Front bangs read as separate parallel pill-shaped pieces",
+        "Roots and upper sweep appear added on top of the old cap",
+        "Front depth is too pronounced relative to target clump integration",
+        "Cap band and old canopy gap remain"
+      ]
+    },
+    "reshape": {
+      "strengths": [
+        "Preserves the fuller original fringe and coherent supporting masses",
+        "Slightly more diagonal main sweep",
+        "Slimmer temple plate without introducing a thin detached blade"
+      ],
+      "differences": [
+        "Main leaf still too flat",
+        "Straight cap band still exposed",
+        "Left three-quarter canopy slit still present",
+        "Temple hook and smooth surface language remain unlike the reference"
+      ]
+    }
+  },
+  "refinement_priorities": [
+    "Keep existing clump topology and full fringe. Give the main sweep a convex rounded lower edge and curved diagonal volume without shrinking it into an isolated teardrop.",
+    "Integrate cap and fringe roots so the horizontal band is covered. Avoid wholesale forward translation of bangs, which previously crossed the right crown leaf.",
+    "Close the old near-left three-quarter canopy slit through local cap or root coverage rather than global hair expansion.",
+    "Round and slim the temple lock's pointed inner hook beside the ear while keeping a volumetric root. Do not replace it with a thin blade."
+  ],
+  "limits": [
+    "All approaches share the same head, face, outfit and fixed camera. Their common head/face projection mismatch is not a hairstyle-ranking signal.",
+    "Reference hair is an inferred rendered design. Surface faceting and shading differ from the model render and should not be mistaken for exact geometry landmarks.",
+    "Whole-body or whole-head silhouette IoU can reward the wrong hairstyle and does not measure the main sweep, fringe roots, or clump overlap."
+  ],
+  "manual_reference_main_sweep_landmarks": {
+    "coordinate_canvas": [
+      768,
+      1152
+    ],
+    "uncertainty_px": [
+      10,
+      15
+    ],
+    "front": {
+      "left_tip": [
+        205,
+        215
+      ],
+      "lower_belly": [
+        260,
+        230
+      ],
+      "crown_root": [
+        390,
+        65
+      ]
+    },
+    "three": {
+      "left_tip": [
+        195,
+        215
+      ],
+      "lower_belly": [
+        260,
+        232
+      ],
+      "crown_root": [
+        380,
+        65
+      ]
+    },
+    "warning": "Approximate visual guides, not automatic segmentation or proven mesh correspondences. Surface faceting makes the crown root ambiguous."
+  },
+  "refinement_trials": [
+    {
+      "trial": 1,
+      "verdict": "Reject as a combined improvement",
+      "positive": "No obvious new scalp holes in the two inspected views",
+      "problems": [
+        "Temple lift turns the near-ear lock into a broad blunt rectangular plate",
+        "Main sweep lower edge remains straight and its left tip becomes more pointed"
+      ],
+      "next": "Revert temple lift/tip translation, localize a downward convex belly deformation to main33 with both endpoints anchored."
+    },
+    {
+      "trial": 2,
+      "default_mesh_sha256": "7fca89b687e670fef383b43a6485d970b4ac26ec10c46481921cb7bf21c6d380",
+      "verdict": "Accept as a limited convex-sweep improvement",
+      "observed_improvements": [
+        "Main sweep lower edge is rounder and less horizontal in both front and three-quarter views",
+        "The straight cap band is less dominant beneath the rounded belly",
+        "Original full fringe roots remain coherent"
+      ],
+      "no_new_blocker_seen": [
+        "No obvious new root crossings or scalp holes in the inspected head crops",
+        "The rejected broad temple plate from trial1 is reverted"
+      ],
+      "remaining": [
+        "Existing left three-quarter canopy white hole and dark slit remain",
+        "Temple tip still has a hook",
+        "Main sweep and crown remain smoother and less faceted than reference"
+      ],
+      "scope": "Visual inspection of two fixed-camera crops, not exhaustive rig/hat validation"
+    },
+    {
+      "trial": 3,
+      "default_mesh_sha256": "67b057c2a393dff41ebbea3dbd3164e560b3a902b11bceeb7b8f16c3f8d07389",
+      "final_hat_fit_sha256": "aaf61245105847603996c66fd6170ae1dfc4fc40e02a15173102c66991a13474",
+      "verdict": "Accept as a limited improvement to the closest starting point",
+      "observed_improvements": [
+        "Rounded main-sweep belly from trial2 retained in front and three-quarter views",
+        "The transparent white hole beneath the near-left three-quarter canopy is closed",
+        "Outer head silhouette is effectively unchanged, so the gap was not hidden through global hair expansion"
+      ],
+      "independent_alpha_check": {
+        "front": {
+          "external_head_silhouette_changed_pixels": 1,
+          "all_interior_transparent_pixels_before": 0,
+          "all_interior_transparent_pixels_after": 0
+        },
+        "three": {
+          "external_head_silhouette_changed_pixels": 0,
+          "all_interior_transparent_pixels_before": 44,
+          "all_interior_transparent_pixels_after": 0
+        }
+      },
+      "no_new_blocker_seen": [
+        "No new root crossings, detached bang strips, or obvious scalp holes in the two inspected crops",
+        "Existing temple shape and crown remain stable"
+      ],
+      "remaining": [
+        "Cap band and some dark surface seams remain",
+        "Temple tip still has a hook",
+        "Main sweep and crown remain smoother and less faceted than reference"
+      ],
+      "scope": "Independent front and three-quarter image/alpha review. Parent owns rig, animation, hat and live viewer validation."
+    }
+  ],
+  "refined_closest": {
+    "label": "Refined Reshaped V9",
+    "source": "Reshaped V9",
+    "verdict": "Limited visual improvement, not a near-identical hairstyle match",
+    "final_hat_fit_sha256": "aaf61245105847603996c66fd6170ae1dfc4fc40e02a15173102c66991a13474"
+  },
+  "fresh_method_tests": {
+    "scratch": {
+      "sha256": "94da6c818dd6d3381eee5926584655d6b72f440c1f72c1c5bd75676838442ad9",
+      "method": "All-new scalp/nape plus clumps constructed from paired manually traced front and three-quarter boundaries, with explicit depth support",
+      "geometry_provenance": "Worker reports all hair primitive vertices/indices are new; original model binary prefix is retained only for protected nonhair/reference assets",
+      "verdict": "Valid fresh modeling experiment, not closer than Refined Reshaped V9",
+      "observed": [
+        "Overall hair coverage and multiple clumps are present",
+        "New side flips make the method visually distinct",
+        "Visible crown remains too cap-dominant, with upper clump interiors merged into the convex shell",
+        "Front fringe reads too small and puffy compared with the broader pointed reference locks",
+        "Side-flare roots appear as upright tabs rather than emerging from the main hair mass"
+      ],
+      "rejected_trials": [
+        "Trial1 clump interiors were occluded by cap",
+        "Trial3 cap recession exposed a skin slit, so retained trial2"
+      ],
+      "confidence": "Moderate visual judgment from fixed front and three-quarter renders; not an anatomical or pixel-perfect reconstruction claim"
+    },
+    "hull": {
+      "sha256": "b04763858eb5a9882a2a96f486691d2fa76c23b1766dfe81f09f2a02325e3716",
+      "method": "Per-clump intersection of extruded two-view trace masks, within an outer ellipsoid depth bound, plus new recessed scalp",
+      "coverage": "Initial four-guide trial was incomplete because the review guide file only described four dominant visible boundaries. Final trial adds all seven missing scratch trace groups for eleven clump groups. Missing coverage in the first trials must not be attributed solely to depth ambiguity.",
+      "verdict": "Complete-group method test fails the visual likeness gate; not a hairstyle winner",
+      "observed": [
+        "Broad diagonal main leaf is recovered",
+        "Several lower fringe surfaces remain visibly detached or largely occluded by the head",
+        "Large forehead areas remain exposed between fragments",
+        "Crown shell has a blunt horizontal edge",
+        "Side-flare pieces read as disconnected tabs rather than coherent layered hair"
+      ],
+      "scope": "Three bounded trials, last adding complete trace-group coverage. Independently inspected final front and three-quarter renders.",
+      "lesson": "Small per-clump projection errors or good mask overlap do not establish a valid visible hairstyle when the volume is behind the head or its roots do not integrate."
+    }
+  },
+  "final_visual_selection": {
+    "closest_baseline": "Reshaped V9, narrowly ahead of V9",
+    "preferred_tested_refinement": "Refined Reshaped V9, limited rounded-belly and transparent-hole improvement",
+    "fresh_rebuild_winner": null,
+    "note": "Neither fresh trace construction nor volume intersection outperformed the existing closest/refined hairstyle in the inspected views. Keep them labeled as method experiments, not improvements."
+  },
+  "final_provisional_visual_order": [
+    "refined_reshape",
+    "reshape",
+    "v9",
+    "v10",
+    "curves",
+    "scratch",
+    "shell",
+    "hull"
+  ],
+  "what_from_scratch_taught": [
+    "All-new topology alone did not improve likeness. The fresh trace method remained cap-dominant because visible clump interiors and shell depth were not integrated convincingly.",
+    "Two-view mask intersections can recover a main clump boundary while placing supporting volumes behind the head. Low per-clump reprojection error cannot establish visible root/fringe coherence.",
+    "Partial guide coverage caused some missing pieces in the early hull trial. Completing eleven trace groups removed that procedural omission, but the remaining detached roots and exposed forehead still failed the visual gate.",
+    "A coherent depth and overlap hierarchy must be designed with the cap underneath the frontal clumps, connected hidden roots, and plausible outward thickness. Image outlines alone do not supply that hierarchy.",
+    "The accepted old-mesh refinement has concrete but limited evidence: rounder main-sweep belly and a 44-pixel transparent canopy hole closed without expanding the outer head silhouette. It remains visibly different from the reference."
+  ]
+}

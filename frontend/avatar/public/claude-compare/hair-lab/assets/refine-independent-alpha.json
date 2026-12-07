@@ -1,0 +1,12 @@
+{
+  "front": {
+    "external_head_silhouette_changed_pixels": 1,
+    "all_interior_transparent_pixels_before": 0,
+    "all_interior_transparent_pixels_after": 0
+  },
+  "three": {
+    "external_head_silhouette_changed_pixels": 0,
+    "all_interior_transparent_pixels_before": 44,
+    "all_interior_transparent_pixels_after": 0
+  }
+}

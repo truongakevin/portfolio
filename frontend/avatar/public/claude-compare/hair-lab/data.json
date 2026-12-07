@@ -1,0 +1,167 @@
+{
+  "default_style": "improved",
+  "views": {
+    "front": {
+      "label": "Front",
+      "reference": "assets/reference-front.png",
+      "source_reference_sha256": "db2af5bef70bdd396a9372e023e30480e0c02592caf417c7e4e8c872158f1615"
+    },
+    "three": {
+      "label": "\u00be view",
+      "reference": "assets/reference-three.png",
+      "source_reference_sha256": "03093aceb2765af0e1336fe4bc3c9136dfbdb7bd776272fa0a9b822ed1fe39c5"
+    }
+  },
+  "styles": {
+    "v9": {
+      "label": "V9 original",
+      "source_glb_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+      "views": {
+        "front": {
+          "model": "assets/v9-front.png",
+          "overlay": "assets/overlay-v9-front.jpg",
+          "source_registered_model_sha256": "00ecf0967a369b64557f06d4b5723fd22aec4ea516e80e2bbed28bd6ad384902"
+        },
+        "three": {
+          "model": "assets/v9-three.png",
+          "overlay": "assets/overlay-v9-three.jpg",
+          "source_registered_model_sha256": "2fb76e2a49232e18a42b6f626e49b71858a8eb894069182e6c466d6e371394f1"
+        }
+      },
+      "note": "Restored viewer default"
+    },
+    "v10": {
+      "label": "V10 experiment",
+      "source_glb_sha256": "c693828b52a64373ff344136c65297d68d0db04a294da1caad9c330abc8c2b36",
+      "views": {
+        "front": {
+          "model": "assets/v10-front.png",
+          "overlay": "assets/overlay-v10-front.jpg",
+          "source_registered_model_sha256": "408180e8cbe3595f74f3f706e297cf955a1d5ddd7be5e6e3324812f3c5a7d34c"
+        },
+        "three": {
+          "model": "assets/v10-three.png",
+          "overlay": "assets/overlay-v10-three.jpg",
+          "source_registered_model_sha256": "53aee309a65b7a7ff29a9949e2f165863427b9c2f314a13047369a9f655c4627"
+        }
+      },
+      "note": "Rejected experiment, retained for comparison"
+    },
+    "shell": {
+      "label": "Sculpted shell",
+      "source_glb_sha256": "8cbd69cc081278827b1091bbcde98768319bafcedbf5bf3ebb0fa86cf6db4f30",
+      "views": {
+        "front": {
+          "model": "assets/shell-front.png",
+          "overlay": "assets/overlay-shell-front.jpg",
+          "source_registered_model_sha256": "80c58ac3113b47bab59efd246cf09aba9d692db4102720ee0204cd107787beef"
+        },
+        "three": {
+          "model": "assets/shell-three.png",
+          "overlay": "assets/overlay-shell-three.jpg",
+          "source_registered_model_sha256": "815afbc33ea4d8172cae7870a009e766647aa953b4e71f10437367a23e7c8f9a"
+        }
+      },
+      "note": "Fresh shell, cap-like"
+    },
+    "curves": {
+      "label": "Curve clumps",
+      "source_glb_sha256": "7cc8ac96c0b913c371d927d060c9e78f226e770e80e28473147a5a110ac3e523",
+      "views": {
+        "front": {
+          "model": "assets/curves-front.png",
+          "overlay": "assets/overlay-curves-front.jpg",
+          "source_registered_model_sha256": "5d3d27c3d016d1dac635cb486855cf790194b3863ae920e44c8e5b2a60ac3b96"
+        },
+        "three": {
+          "model": "assets/curves-three.png",
+          "overlay": "assets/overlay-curves-three.jpg",
+          "source_registered_model_sha256": "c4924e9c9425c9bee92e01ff51a3691c38905511cc19d30171e5f0e89496ee75"
+        }
+      },
+      "note": "Rounded locks, separate roots remain"
+    },
+    "reshape": {
+      "label": "Reshaped V9",
+      "source_glb_sha256": "2214edb597b8b1d25bc3f45a13714e72056f05138cc9667cb60f770940ddea59",
+      "views": {
+        "front": {
+          "model": "assets/reshape-front.png",
+          "overlay": "assets/overlay-reshape-front.jpg",
+          "source_registered_model_sha256": "ebd8f2f929d0db33c30bd3362eb5145dbe816b50b667de136190b411a4c9dc07"
+        },
+        "three": {
+          "model": "assets/reshape-three.png",
+          "overlay": "assets/overlay-reshape-three.jpg",
+          "source_registered_model_sha256": "d1e311024291b2aae652a83015e9aa7563d85c68ac489bdf4e4c633a0b4816fa"
+        }
+      },
+      "note": "Closest initial approach, near-tie with V9"
+    },
+    "improved": {
+      "label": "Improved reshape",
+      "source_glb_sha256": "aaf61245105847603996c66fd6170ae1dfc4fc40e02a15173102c66991a13474",
+      "views": {
+        "front": {
+          "model": "assets/improved-front.png",
+          "overlay": "assets/overlay-improved-front.jpg",
+          "source_registered_model_sha256": "1e87a370e25d664e6a6fd3dc4a1f5780d12758ab705a7b8fcc680f0679505d54"
+        },
+        "three": {
+          "model": "assets/improved-three.png",
+          "overlay": "assets/overlay-improved-three.jpg",
+          "source_registered_model_sha256": "9b220f47144a9d0635f0e65010dce7bcc8d7c39ceb976cbfdb2c5ee411276ff3"
+        }
+      },
+      "note": "Rounder sweep and closed canopy hole; limited improvement"
+    },
+    "scratch": {
+      "label": "Reference traced",
+      "source_glb_sha256": "94da6c818dd6d3381eee5926584655d6b72f440c1f72c1c5bd75676838442ad9",
+      "views": {
+        "front": {
+          "model": "assets/scratch-front.png",
+          "overlay": "assets/overlay-scratch-front.jpg",
+          "source_registered_model_sha256": "2764c1aeb650cbfda44ccc03c91a26b454bff7d398aaba268fd79b4184242920"
+        },
+        "three": {
+          "model": "assets/scratch-three.png",
+          "overlay": "assets/overlay-scratch-three.jpg",
+          "source_registered_model_sha256": "2d8f8ceb53e4553976d443e256ce258d625479a38fa32c143e12d023cc812099"
+        }
+      },
+      "note": "Entirely new mesh, not closer than Improved reshape"
+    },
+    "hull": {
+      "label": "Two-view volume",
+      "source_glb_sha256": "b04763858eb5a9882a2a96f486691d2fa76c23b1766dfe81f09f2a02325e3716",
+      "views": {
+        "front": {
+          "model": "assets/hull-front.png",
+          "overlay": "assets/overlay-hull-front.jpg",
+          "source_registered_model_sha256": "5b8ec180c02ac47fd3b2e5d7cd68b40688a8423a596fb9ed2883c509b25687b8"
+        },
+        "three": {
+          "model": "assets/hull-three.png",
+          "overlay": "assets/overlay-hull-three.jpg",
+          "source_registered_model_sha256": "734824d269f1fc0424ab226e7b8d69254f50d81365555f9acc964ff7e0a677ab"
+        }
+      },
+      "note": "Fresh two-view volumes; detached roots remain"
+    }
+  },
+  "crop": {
+    "source_size": [
+      768,
+      1152
+    ],
+    "pixel_box": [
+      90,
+      20,
+      680,
+      550
+    ],
+    "operation": "Identical integer-pixel crop for every reference and model. No fitting, translation, rotation or rescaling."
+  },
+  "method": "All model images use the same frozen camera, world normalization and body registration. The original front and three-quarter reference pixels stay unchanged. These are rendered-image overlays, not extracted hair-only contours. Compare clump shape, fringe, gaps and volume visually; overall head alignment also includes the shared face and ears."
+}

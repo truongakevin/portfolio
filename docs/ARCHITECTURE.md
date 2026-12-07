@@ -125,3 +125,9 @@ and preserves V10 as a selectable style, alongside three independent experiments
 Version12 (4cbd285bf293469d9cc7bfb39d874afa) bundles these on the same skin, with
 instant Hairstyle buttons and Customize options. Source/provenance is maintained
 in frontend/avatar/blender/hair-lab. V9 binary geometry and five clips are retained.
+
+The hair overlay viewer at /avatar/claude/codex/compare/hair-lab/ compares all
+approaches using fixed head crops. Version14 adds Improvedreshape and two fully
+fresh hair prototypes. Neither fresh prototype won the independent visible-form
+review; V9 remains default. Source and review/projection/trace provenance are
+under frontend/avatar/blender/hair-lab/{refine,scratch,hull} and approach-review.json.
