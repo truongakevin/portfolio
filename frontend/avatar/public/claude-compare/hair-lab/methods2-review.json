@@ -1,0 +1,14 @@
+{
+  "method_order": [
+    "connected",
+    "layered",
+    "clean"
+  ],
+  "observations": {
+    "connected": "Voxel-united v22 volume; smoother edges, inherited nape folds remain",
+    "layered": "Experimental broad slabs; flatter crown and low fringe remain off",
+    "clean": "Smoothed v22 boundaries; broad locks preserved, temple/nape seams remain"
+  },
+  "judgment": "Connected sculpt and Cleaned v22 are usable incremental alternatives to the extracted style. Layered locks remains a less faithful explicit experiment. No new method is claimed to fully match the reference. Default model hair remains V9.",
+  "protected": "Previous combined binary prefix exact; head/body/outfit/rig and five clips retained. All14authored hairvariants isolate and restore after hats."
+}

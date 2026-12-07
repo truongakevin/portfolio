@@ -1,0 +1,27 @@
+{
+  "trial": 1,
+  "sha256": "23d264a55353ad82f310762bc8abe16fa6dca453bf967f7be3c3aad63cebd6f0",
+  "source_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
+  "base_binary_prefix_exact": true,
+  "method": "Position weld, boundary-only smoothing with bounded displacement and two-ring falloff, coherent normal correction, slight lower-flare restraint and rear-nape lift. No volume remesh.",
+  "primitives": [
+    {
+      "primitive": 0,
+      "before_vertices": 51180,
+      "after_vertices": 8967,
+      "triangles": 17190,
+      "boundary_edges": 746,
+      "maximum_vertex_move_m": 0.01285584457218647,
+      "removed_small_component_vertices": 0
+    },
+    {
+      "primitive": 1,
+      "before_vertices": 1605,
+      "after_vertices": 1084,
+      "triangles": 1863,
+      "boundary_edges": 312,
+      "maximum_vertex_move_m": 0.011734720319509506,
+      "removed_small_component_vertices": 16
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "3e990c810c2313e91e848cadcacd6b52dab263243ff2827e7df32957cf85a239",
+  "decision": "retain_as_explicit_experiment_only",
+  "observations": [
+    "Broad leaf overlaps are recognizable and rear source volume stays coherent.",
+    "Slab faces are flatter than reference, lower fringe tips are too close to eyes, and upper-left thin slab still reads as a separate plate.",
+    "Tiny crown-root dark seam and exposed smooth support remain. No large rectangular temple gaps like rejected Codex clean trial2.",
+    "Small detached-looking skin-side hair patch remains near the left ear in three-quarter and jagged far temple/nape source strips remain."
+  ],
+  "reference_likeness": "Not closer than extracted Codexv22/cleanedCodex in overall structure. Root integration and lower fringe need future work.",
+  "alpha_checks": {
+    "front": {
+      "head_interior_transparent_pixels": 0,
+      "scope": "raw upper520rows, exterior silhouette filled; does not prove likeness or detect all shaded seams"
+    },
+    "three": {
+      "head_interior_transparent_pixels": 0,
+      "scope": "raw upper520rows, exterior silhouette filled; does not prove likeness or detect all shaded seams"
+    },
+    "back": {
+      "head_interior_transparent_pixels": 0,
+      "scope": "raw upper520rows, exterior silhouette filled; does not prove likeness or detect all shaded seams"
+    }
+  }
+}

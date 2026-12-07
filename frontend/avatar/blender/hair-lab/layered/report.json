@@ -1,0 +1,65 @@
+{
+  "method": "Broad flattened polygon leaf slabs, explicit front silhouette, skull-following depth, buried crown roots, retained v22 rear/side coverage. No round tube sweeps or visual hull intersections.",
+  "sha256": "3e990c810c2313e91e848cadcacd6b52dab263243ff2827e7df32957cf85a239",
+  "vertices": 50134,
+  "triangles": 33066,
+  "groups": [
+    {
+      "name": "retained-rear-and-sides-0",
+      "vertices": 39019,
+      "triangles": 13039
+    },
+    {
+      "name": "retained-rear-and-sides-1",
+      "vertices": 1563,
+      "triangles": 1835
+    },
+    {
+      "name": "hidden-continuous-crown-support",
+      "vertices": 1872,
+      "triangles": 3600
+    },
+    {
+      "name": "left-crown-cover",
+      "vertices": 960,
+      "triangles": 1824
+    },
+    {
+      "name": "left-temple",
+      "vertices": 960,
+      "triangles": 1824
+    },
+    {
+      "name": "right-temple",
+      "vertices": 960,
+      "triangles": 1824
+    },
+    {
+      "name": "left-fringe",
+      "vertices": 960,
+      "triangles": 1824
+    },
+    {
+      "name": "center-fringe",
+      "vertices": 960,
+      "triangles": 1824
+    },
+    {
+      "name": "right-fringe",
+      "vertices": 960,
+      "triangles": 1824
+    },
+    {
+      "name": "right-crown",
+      "vertices": 960,
+      "triangles": 1824
+    },
+    {
+      "name": "main-sweep",
+      "vertices": 960,
+      "triangles": 1824
+    }
+  ],
+  "base_binary_prefix_exact": true,
+  "head_joint": 5
+}

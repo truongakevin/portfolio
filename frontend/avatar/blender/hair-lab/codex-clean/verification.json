@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "sha256": "23d264a55353ad82f310762bc8abe16fa6dca453bf967f7be3c3aad63cebd6f0",
+  "protected": "All nonhair meshes, rig, five animation arrays, materials and original binary prefix exact. Only hair mesh pointers/name and appended accessors/views change.",
+  "head_joint": 5,
+  "primitives": 2
+}

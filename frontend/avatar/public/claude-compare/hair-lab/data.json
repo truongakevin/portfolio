@@ -1,5 +1,5 @@
 {
-  "default_style": "improved",
+  "default_style": "connected",
   "views": {
     "front": {
       "label": "Front",
@@ -171,6 +171,57 @@
         "source_registered_model_sha256": "4eccb0abaf3d5f71a7be21d73cc020fa3f6ec6645eb0df9098329a581972a357",
         "note": "Back review uses the same frozen registration and head crop. No back reference overlay is claimed."
       }
+    },
+    "connected": {
+      "label": "Connected sculpt",
+      "source_glb_sha256": "a5a9a9032a50bcef3a757605febd02732cc844fbb4766b6d20bf1d117048b8f1",
+      "views": {
+        "front": {
+          "model": "assets/connected-front.png",
+          "overlay": "assets/overlay-connected-front.jpg",
+          "source_registered_model_sha256": "c03ee8bd9ded149a3cc1166ae20fa985f41773332e1e6ac92f82148a3cc122ab"
+        },
+        "three": {
+          "model": "assets/connected-three.png",
+          "overlay": "assets/overlay-connected-three.jpg",
+          "source_registered_model_sha256": "f4146ebdcd6776bc5eaffd4394d732f8d5f40cdf949b32209cea05b410a946f8"
+        }
+      },
+      "note": "Voxel-united v22 volume; smoother edges, inherited nape folds remain"
+    },
+    "layered": {
+      "label": "Layered locks",
+      "source_glb_sha256": "3e990c810c2313e91e848cadcacd6b52dab263243ff2827e7df32957cf85a239",
+      "views": {
+        "front": {
+          "model": "assets/layered-front.png",
+          "overlay": "assets/overlay-layered-front.jpg",
+          "source_registered_model_sha256": "777f0187a3346d6420f2ec08f69f438e36a1a63abc1c65e343e7aff770872dec"
+        },
+        "three": {
+          "model": "assets/layered-three.png",
+          "overlay": "assets/overlay-layered-three.jpg",
+          "source_registered_model_sha256": "76b6f112023c581ee4090fff110d65cc2d15fa63d4d91e0193566692de4e11f7"
+        }
+      },
+      "note": "Experimental broad slabs; flatter crown and low fringe remain off"
+    },
+    "clean": {
+      "label": "Cleaned v22",
+      "source_glb_sha256": "23d264a55353ad82f310762bc8abe16fa6dca453bf967f7be3c3aad63cebd6f0",
+      "views": {
+        "front": {
+          "model": "assets/clean-front.png",
+          "overlay": "assets/overlay-clean-front.jpg",
+          "source_registered_model_sha256": "baff67e3539d701378153ae4b3d2d76b43e42d0e221c67baf1d1fe892a99ba07"
+        },
+        "three": {
+          "model": "assets/clean-three.png",
+          "overlay": "assets/overlay-clean-three.jpg",
+          "source_registered_model_sha256": "aa4c87a5283a5aa20260d5f75a57512ba01103fb9d669a42c8cd29cb0b96d534"
+        }
+      },
+      "note": "Smoothed v22 boundaries; broad locks preserved, temple/nape seams remain"
     }
   },
   "crop": {

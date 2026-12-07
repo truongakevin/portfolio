@@ -1,0 +1,31 @@
+{
+  "voxel_size": 0.0024,
+  "solidify_inside": 0.004,
+  "smooth_factor": 0.25,
+  "smooth_iterations": 3,
+  "decimate_ratio": 0.5,
+  "vertices": 23991,
+  "triangles": 48002,
+  "method": "Blender solidify, actual voxel remesh union, gentle smoothing and decimation. Source broad-lock volume retained; local surface topology rebuilt.",
+  "web_budget_target_vertices": 24000,
+  "sha256": "a5a9a9032a50bcef3a757605febd02732cc844fbb4766b6d20bf1d117048b8f1",
+  "source_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
+  "base_binary_prefix_exact": true,
+  "all_nonhair_meshes_exact": true,
+  "skins_and_animations_exact": true,
+  "head_joint": 5,
+  "bounds_min": [
+    -0.2487596720457077,
+    0.5730838775634766,
+    -0.27979686856269836
+  ],
+  "bounds_max": [
+    0.24696820974349976,
+    0.9747697710990906,
+    0.19600990414619446
+  ],
+  "connected_components": 1,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "review": "Usable optional connected topology. Broad source locks retained, tiny surface edges smoother, modest silhouette change; inherited nape folds remain. No likeness winner claim."
+}

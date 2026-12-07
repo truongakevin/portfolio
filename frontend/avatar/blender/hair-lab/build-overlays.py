@@ -31,7 +31,8 @@ data={'default_style':'v9','views':{},'styles':{},'crop':{'source_size':[768,115
 if previous.get('default_style')in styles:data['default_style']=previous['default_style']
 for key,(label,path,glb)in styles.items():
  data['styles'][key]={'label':label,'source_glb_sha256':sha(glb)if glb and glb.exists()else None,'views':{}}
- if 'note'in previous.get('styles',{}).get(key,{}):data['styles'][key]['note']=previous['styles'][key]['note']
+ for field in ['note','back_review']:
+  if field in previous.get('styles',{}).get(key,{}):data['styles'][key][field]=previous['styles'][key][field]
 for view in ['front','three']:
  refpath=a.root/'assets'/f'reference-{view}.png';ref=crop(refpath);ref.save(assets/f'reference-{view}.png')
  data['views'][view]={'label':'Front'if view=='front'else'¾ view','reference':f'assets/reference-{view}.png','source_reference_sha256':sha(refpath)}

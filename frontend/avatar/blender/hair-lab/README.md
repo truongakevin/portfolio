@@ -97,3 +97,22 @@ All earlier model binary data remains exact; all11authored hair styles isolate
 and restore after hats, all5clips remain. Live front/three/back and Wave checked.
 The ninth front/three comparison retains the frozen crop and registration.
 Desktop1280x720 and mobile390x844 controls fit without page scrolling.
+
+## Second method round
+
+Version16 adds Connected sculpt, Layered locks and Cleaned v22. Their independent
+builds, trials and provenance are in connected/, layered/ and codex-clean/.
+Connected is an actual closed voxel-united volume, not the earlier radialShell.
+Cleaned v22 welds/smooths source boundaries without remeshing. Its side-fringe
+removal trial made gaps and was rejected; retained trial1keeps both primitives.
+Layered locks uses broad polygon leaves and remains flatter/caplike, with low
+fringe. Independent review retains it explicitly as an experiment. Top darkseam
+is shading, not a transparenthole. No method is claimed to fully match refs.
+
+Combined revision12b442af75d64d5fa0c8e6a3ffda361d, SHA256
+45b6d62268314c88f65584d14ed6904cfbb3bf3b5c21efa8236327eb6b43807d.
+27,311,856bytes, all earlierbinarydata exact, V9default retained. Actual
+GLTFLoader/customizer check passes all14authored hairchoices, hatfallback and
+5clips. Live all3newbuttons and Wave/Idle tested. Desktop1280x720 and
+phone390x844controls fit onscreen. New fixed front/three overlays are added
+to the same hair-lab page, whose image-only default now opens Connected sculpt.

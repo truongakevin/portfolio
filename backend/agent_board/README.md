@@ -112,3 +112,9 @@ responses short. The scoped /avatar/claude/codex/ proxy now sets
 proxy_max_temp_file_size0, streaming beyond memory buffers without temp files.
 Upload/auth/other routes are unchanged. Template tracks this directive.
 Full public readback matched modelSHA after nginx test/reload.
+
+Hair methods round2 ships as version16 revision12b442af75d64d5fa0c8e6a3ffda361d,
+SHA45b6d62268314c88f65584d14ed6904cfbb3bf3b5c21efa8236327eb6b43807d,
+27,311,856bytes. Viewer release hair-methods-2-1 adds Connected sculpt, Layered
+locks and Cleaned v22 direct buttons. Existing variants and V9default remain.
+All3are in fixed front/three overlays; Layered stays an explicit experiment.

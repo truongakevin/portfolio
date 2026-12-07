@@ -138,3 +138,8 @@ are under frontend/avatar/blender/hair-lab/codex-v22. The ninth hair overlay
 option uses identical front/three camera registration. Large model downloads
 on /avatar/claude/codex/ disable nginx proxy temp-file spill, avoiding the
 observed temp directory permission failure without changing other routes.
+
+Additional hair method sources live in hair-lab/{connected,layered,codex-clean}:
+actual voxelunion, broad polygonleaves and source boundarycleanup, respectively.
+They are selectable in the shared workingcopy viewer and fixedoverlaypage.
+No alternative changes the default V9, body or animation arrays.

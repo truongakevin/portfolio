@@ -1,0 +1,27 @@
+{
+  "decision": "approve_as_optional_boundary_cleanup",
+  "candidate_sha256": "23d264a55353ad82f310762bc8abe16fa6dca453bf967f7be3c3aad63cebd6f0",
+  "reviewed_views": [
+    "front",
+    "three",
+    "back"
+  ],
+  "render_directory": "/tmp/hair-lab-codex-clean/render1",
+  "observations": [
+    "Original broad overlapping crown locks, fringe and rear scallops retained.",
+    "Central fringe tip and small lower boundary edges visibly smoother than original extracted v22.",
+    "Trial2 with authored side-fringe removed was independently rejected because front/three/back had large rectangular gaps above ears; final is reverted trial1 with both primitives present.",
+    "No blocking new scalp holes in final front/three/back."
+  ],
+  "limitations": [
+    "Near-ear dark tip seams and inward nape shadows remain.",
+    "Small shape changes are local cleanup, not a demonstrated full hairstyle likeness improvement.",
+    "Reference has more deliberate low-poly leaf planes; this method preserves smoother reconstructed surfaces."
+  ],
+  "protected": {
+    "source_binary_prefix_exact": true,
+    "nodes_skins_animations_materials_exact": true,
+    "all_nonhair_meshes_exact": true,
+    "hair_primitives": 2
+  }
+}

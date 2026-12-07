@@ -1,0 +1,14 @@
+{
+  "front": {
+    "interior_head_transparent_pixels": 0,
+    "interpretation": "Counts enclosed alpha holes only, not shadows or likeness."
+  },
+  "three": {
+    "interior_head_transparent_pixels": 0,
+    "interpretation": "Counts enclosed alpha holes only, not shadows or likeness."
+  },
+  "back": {
+    "interior_head_transparent_pixels": 0,
+    "interpretation": "Counts enclosed alpha holes only, not shadows or likeness."
+  }
+}
