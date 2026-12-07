@@ -131,3 +131,10 @@ approaches using fixed head crops. Version14 adds Improvedreshape and two fully
 fresh hair prototypes. Neither fresh prototype won the independent visible-form
 review; V9 remains default. Source and review/projection/trace provenance are
 under frontend/avatar/blender/hair-lab/{refine,scratch,hull} and approach-review.json.
+
+The hair lab also offers original Codex v22 hair extracted from the merged old
+head and fitted to the current skull. Source/provenance and independent review
+are under frontend/avatar/blender/hair-lab/codex-v22. The ninth hair overlay
+option uses identical front/three camera registration. Large model downloads
+on /avatar/claude/codex/ disable nginx proxy temp-file spill, avoiding the
+observed temp directory permission failure without changing other routes.

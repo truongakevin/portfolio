@@ -1,4 +1,4 @@
-"""Build fixed-pixel head overlays for five hair approaches.
+"""Build fixed-pixel head overlays for registered hair approaches.
 
 No model or reference fitting occurs here. Model PNGs must already be registered
 with the shared frozen fixture. Add another approach with
@@ -12,6 +12,7 @@ ap=argparse.ArgumentParser()
 ap.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]/'public/claude-compare')
 ap.add_argument('--style',action='append',default=[],help='key:label:aligned-directory; replaces matching default key')
 a=ap.parse_args();out=a.root/'hair-lab';assets=out/'assets';assets.mkdir(exist_ok=True,parents=True)
+previous=json.loads((out/'data.json').read_text())if(out/'data.json').exists()else{}
 styles={
  'v9':('V9 original',Path('/tmp/claude-hair-v10/baseline'),Path('/tmp/claude-skull/final.glb')),
  'v10':('V10 experiment',Path('/tmp/claude-hair-v10/final-aligned'),Path('/tmp/claude-hair-v10/final-hats.glb')),
@@ -27,7 +28,10 @@ def crop(path):
  im=Image.open(path).convert('RGBA');assert im.size==(768,1152),(path,im.size)
  b=Image.new('RGBA',im.size,bg);b.alpha_composite(im);return b.crop(roi).convert('RGB')
 data={'default_style':'v9','views':{},'styles':{},'crop':{'source_size':[768,1152],'pixel_box':list(roi),'operation':'Identical integer-pixel crop for every reference and model. No fitting, translation, rotation or rescaling.'},'method':'All model images use the same frozen camera, world normalization and body registration. The original front and three-quarter reference pixels stay unchanged. These are rendered-image overlays, not extracted hair-only contours. Compare clump shape, fringe, gaps and volume visually; overall head alignment also includes the shared face and ears.'}
-for key,(label,path,glb)in styles.items():data['styles'][key]={'label':label,'source_glb_sha256':sha(glb)if glb and glb.exists()else None,'views':{}}
+if previous.get('default_style')in styles:data['default_style']=previous['default_style']
+for key,(label,path,glb)in styles.items():
+ data['styles'][key]={'label':label,'source_glb_sha256':sha(glb)if glb and glb.exists()else None,'views':{}}
+ if 'note'in previous.get('styles',{}).get(key,{}):data['styles'][key]['note']=previous['styles'][key]['note']
 for view in ['front','three']:
  refpath=a.root/'assets'/f'reference-{view}.png';ref=crop(refpath);ref.save(assets/f'reference-{view}.png')
  data['views'][view]={'label':'Front'if view=='front'else'¾ view','reference':f'assets/reference-{view}.png','source_reference_sha256':sha(refpath)}

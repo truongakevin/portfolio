@@ -36,6 +36,8 @@ location ^~ /avatar/claude/codex/compare/ {
     autoindex off;
 }
 location ^~ /avatar/claude/codex/ {
+    # Stream large GLBs without proxy temporary files.
+    proxy_max_temp_file_size 0;
     limit_req zone=agent_board_api burst=20 nodelay;
     limit_req_status 429;
     proxy_pass http://127.0.0.1:9553/progress/__CLAUDE_CODEX_PROJECT_ID__/;

@@ -1,0 +1,22 @@
+{
+  "source_sha256": "b172aac43a1045f799fdd2ee2ca702329b485dc80f28147985b67947f991679c",
+  "target_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+  "sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
+  "head_component": 1,
+  "removed_disconnected_cap_vertices": 208,
+  "cap_vertices": 51180,
+  "cap_triangles": 17190,
+  "side_vertices": 1605,
+  "fit_scale": [
+    0.239,
+    0.249,
+    0.255
+  ],
+  "fit_shift": [
+    0.006,
+    -0.025,
+    0.012
+  ],
+  "base_binary_prefix_exact": true,
+  "method": "Welded head component, neutral charcoal atlas-times-vertex-colour segmentation, boundary clipping, unchanged separate charcoal side fringe. Source UVs/atlas retained as provenance, but visible cap uses the source uniform charcoal side-fringe material to remove inherited skin-colour flecks. Rigid head joint5 on target."
+}

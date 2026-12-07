@@ -99,3 +99,16 @@ The hair lab now includes Improved reshape and two fresh Reference traced /
 Two-view volume experiments. The viewer's Hair overlays link opens the fixed
 front/three-quarter image comparison page. The many-choice grid uses three
 columns to keep the model and controls on one screen. V9 remains default.
+
+Codex working-copy version15 adds the extracted original Codex v22 hairstyle
+with retained broad locks and fitted head attachment. V9 remains default, hats
+use its fitted fallback. Source is hair-lab/codex-v22. Viewer release
+hair-codex-v22-2 compacts desktop controls through800pxheight. Published model
+revision18d7759b762d4cd19c5dee67ec7745d4, SHA256
+21af29234a8cd1969f930bc2391bcff061cab8d8e88040c9c2b0ebd8d108fe2c.
+
+Large GLB readback exposed nginx proxy temp permission failures, which cut
+responses short. The scoped /avatar/claude/codex/ proxy now sets
+proxy_max_temp_file_size0, streaming beyond memory buffers without temp files.
+Upload/auth/other routes are unchanged. Template tracks this directive.
+Full public readback matched modelSHA after nginx test/reload.

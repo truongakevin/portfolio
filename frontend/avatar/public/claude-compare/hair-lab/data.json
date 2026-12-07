@@ -148,6 +148,29 @@
         }
       },
       "note": "Fresh two-view volumes; detached roots remain"
+    },
+    "codex": {
+      "label": "Codex v22 hair",
+      "source_glb_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
+      "views": {
+        "front": {
+          "model": "assets/codex-front.png",
+          "overlay": "assets/overlay-codex-front.jpg",
+          "source_registered_model_sha256": "a808298e729735283218bf8954925d22b9e8f83eb8f79293db35f09c82d376fb"
+        },
+        "three": {
+          "model": "assets/codex-three.png",
+          "overlay": "assets/overlay-codex-three.jpg",
+          "source_registered_model_sha256": "a21eed6df691d433c6f9c4c453c90b540ff9d45356eec60a64f3f11bd4888381"
+        }
+      },
+      "note": "Extracted v22 hair, fitted to current head; charcoal cleaned of source skin flecks",
+      "back_review": {
+        "model": "assets/codex-back.png",
+        "contact": "assets/codex-three-view.jpg",
+        "source_registered_model_sha256": "4eccb0abaf3d5f71a7be21d73cc020fa3f6ec6645eb0df9098329a581972a357",
+        "note": "Back review uses the same frozen registration and head crop. No back reference overlay is claimed."
+      }
     }
   },
   "crop": {

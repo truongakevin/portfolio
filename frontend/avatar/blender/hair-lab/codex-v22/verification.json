@@ -1,0 +1,5 @@
+{
+  "protected": "Original binary prefix, skins, animations, every nonhair mesh and all node transforms exact. Hair node loses obsolete morph weights only. New hair rigidly uses target head joint5.",
+  "candidate_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
+  "passed": true
+}

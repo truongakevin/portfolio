@@ -1,0 +1,52 @@
+{
+  "decision": "approve_as_optional_extracted_hairstyle",
+  "candidate_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
+  "reviewed_views": [
+    "front",
+    "three",
+    "back"
+  ],
+  "render_directory": "/tmp/hair-lab-codex-v22/render-final-frozen",
+  "observations": [
+    "Recognizable v22 broad overlapping crown locks, long fringe and lateral outward flares are preserved.",
+    "Earlier crown holes and pale skin-colour flecks are absent in final renders. The visible cap now uses uniform source charcoal side-fringe material rather than the contaminated projected atlas.",
+    "Earlier flat horizontal nape cut is replaced by the original lower scalloped locks.",
+    "No blocking visible scalp holes or major head intersections in the reviewed three views.",
+    "Four tiny disconnected cap islands totalling208vertices were removed. Authored separate side-fringe geometry remains."
+  ],
+  "limitations": [
+    "Central fringe and near-ear boundaries retain some jagged source/extraction edges.",
+    "Lower nape/side locks cast very dark interior shadows near the jaw, which merits user review at close range.",
+    "Current head proportions and lighting differ from the original v22 avatar, so the transferred hair will not render pixel-identically to the source page.",
+    "This review approves a usable comparison option, not a claim that it is the closest hairstyle to the approved references."
+  ],
+  "geometry_check": {
+    "candidate_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
+    "protected": {
+      "asset": "exact",
+      "extensionsUsed": "exact",
+      "scene": "exact",
+      "scenes": "exact",
+      "nodes": "all exact except obsolete hair morph weights removed",
+      "animations": "exact",
+      "materials": "original prefix exact",
+      "meshes": "all except original hair mesh exact",
+      "skins": "exact",
+      "accessors": "original prefix exact",
+      "bufferViews": "original prefix exact",
+      "buffers": "binary prefix exact"
+    },
+    "head_joint_index": 5,
+    "head_joint_name": "head",
+    "animations": [
+      "Dance",
+      "Idle",
+      "TPose",
+      "Walk",
+      "Wave"
+    ],
+    "hair_primitive_count": 2,
+    "all_hair_vertices_head_weight_1": true
+  },
+  "animations_and_live_viewer": "Rig and original clip arrays verified exact. Parent will verify live viewer animation and switching after integration."
+}

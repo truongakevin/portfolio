@@ -13,7 +13,7 @@ for spec in a.style:
  variant,label,path=spec.split(':',2);sd,sb=read(Path(path));sn=next(n for n in sd['nodes']if n.get('name')=='hair_messy')
  for field in ['skin','translation','rotation','scale','matrix']:assert sn.get(field)==original_node.get(field),(variant,field)
  for key in ['skins','animations']:assert sd.get(key)==d.get(key),(variant,key)
- sm=copy.deepcopy(sd['meshes'][sn['mesh']]);vmap={};amap={}
+ sm=copy.deepcopy(sd['meshes'][sn['mesh']]);vmap={};amap={};mmap={};tmap={};imap={};smap={}
  def view(i):
   if i in vmap:return vmap[i]
   v=copy.deepcopy(sd['bufferViews'][i]);assert v.get('buffer',0)==0;st=v.get('byteOffset',0);raw=sb[st:st+v['byteLength']];b.extend(b'\0'*(-len(b)%4));v['byteOffset']=len(b);b.extend(raw);v['buffer']=0;ni=len(d['bufferViews']);d['bufferViews'].append(v);vmap[i]=ni;return ni
@@ -24,8 +24,39 @@ for spec in a.style:
   if 'sparse'in ac:
    for key in ['indices','values']:ac['sparse'][key]['bufferView']=view(ac['sparse'][key]['bufferView'])
   ni=len(d['accessors']);d['accessors'].append(ac);amap[i]=ni;return ni
+ def image(i):
+  if i in imap:return imap[i]
+  im=copy.deepcopy(sd['images'][i])
+  if 'bufferView'in im:im['bufferView']=view(im['bufferView'])
+  else:assert im.get('uri','').startswith('data:'),'Only embedded hair images are allowed'
+  ni=len(d.setdefault('images',[]));d['images'].append(im);imap[i]=ni;return ni
+ def texture(i):
+  if i in tmap:return tmap[i]
+  tx=copy.deepcopy(sd['textures'][i]);assert not tx.get('extensions'),'Unsupported texture extension'
+  if 'source'in tx:tx['source']=image(tx['source'])
+  if 'sampler'in tx:
+   si=tx['sampler']
+   if si not in smap:smap[si]=len(d.setdefault('samplers',[]));d['samplers'].append(copy.deepcopy(sd['samplers'][si]))
+   tx['sampler']=smap[si]
+  ni=len(d.setdefault('textures',[]));d['textures'].append(tx);tmap[i]=ni;return ni
+ def material(i):
+  if i in mmap:return mmap[i]
+  mat=copy.deepcopy(sd['materials'][i])
+  if i<len(d['materials']) and mat==d['materials'][i]:mmap[i]=i;return i
+  def remap(obj):
+   if isinstance(obj,dict):
+    for k,v in obj.items():
+     if k.endswith('Texture') and isinstance(v,dict) and 'index'in v:v['index']=texture(v['index'])
+     else:remap(v)
+   elif isinstance(obj,list):
+    for v in obj:remap(v)
+  remap(mat)
+  for ext in mat.get('extensions',{}):
+   assert ext in ['KHR_materials_unlit'],'Unsupported extracted hair material extension'
+   if ext not in d.setdefault('extensionsUsed',[]):d['extensionsUsed'].append(ext)
+  ni=len(d['materials']);d['materials'].append(mat);mmap[i]=ni;return ni
  for pr in sm['primitives']:
-  assert pr.get('material')==d['meshes'][original_node['mesh']]['primitives'][0].get('material'),(variant,'material')
+  if 'material'in pr:pr['material']=material(pr['material'])
   pr['attributes']={k:accessor(i)for k,i in pr['attributes'].items()}
   if 'indices'in pr:pr['indices']=accessor(pr['indices'])
   for target in pr.get('targets',[]):

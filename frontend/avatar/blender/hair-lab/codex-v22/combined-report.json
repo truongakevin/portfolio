@@ -1,0 +1,13 @@
+{
+  "base_sha256": "3147f3aeccefbc6179962d8b5038efb80ffb9581776e5b94774b91c37373ef57",
+  "output_sha256": "21af29234a8cd1969f930bc2391bcff061cab8d8e88040c9c2b0ebd8d108fe2c",
+  "base_binary_prefix_exact": true,
+  "default_hair": "V9 original",
+  "styles": [
+    {
+      "variant": "lab_codex",
+      "label": "Codex v22 hair",
+      "source_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a"
+    }
+  ]
+}

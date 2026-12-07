@@ -81,3 +81,19 @@ SHA2563147f3aeccefbc6179962d8b5038efb80ffb9581776e5b94774b91c37373ef57.
 V9 remains the actual default. check-hair-lab.mjs parses the actual combinedGLB
 and checks every style isolation, hat fallback/restoration, default and5clips.
 Live buttons, opacity/reveal endpoints and390x844phone layout were verified.
+
+## Extracted original Codex v22 hair
+
+Version15 adds Codex v22 hair, extracted from the original /avatar/codex/ GLB
+and fitted to the current head. Source and verification live in codex-v22/.
+Broad locks/cap/nape are retained, with four disconnected segmentation islands
+removed and source charcoal replacing contaminated atlas skin flecks. Minor
+connected fringe/temple/nape seams remain. Independent review approves an
+optional extracted style, not a reference-likeness winner. V9 stays default.
+
+Combined revision18d7759b762d4cd19c5dee67ec7745d4, SHA256
+21af29234a8cd1969f930bc2391bcff061cab8d8e88040c9c2b0ebd8d108fe2c.
+All earlier model binary data remains exact; all11authored hair styles isolate
+and restore after hats, all5clips remain. Live front/three/back and Wave checked.
+The ninth front/three comparison retains the frozen crop and registration.
+Desktop1280x720 and mobile390x844 controls fit without page scrolling.
