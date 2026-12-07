@@ -73,3 +73,7 @@ before image, with front and three-quarter close-up links.
 `/avatar/claude/codex/compare/` is an Nginx static alias to the frontend
 `avatar/claude-compare` asset directory. The older `/avatar/claude-compare/` URL
 also remains usable.
+
+The head/ears/neck pass is owned by `frontend/avatar/blender/claude-head`. It
+preserves version 3 clothing and facial/animation data, with fixed-camera
+version 3 versus version 4 comparison images.

@@ -13,10 +13,10 @@ def span(doc,i):
 def write(path,doc,binary):
  body=json.dumps(doc,separators=(',',':')).encode();body+=b' '*(-len(body)%4);chunks=struct.pack('<II',len(body),0x4e4f534a)+body+struct.pack('<II',len(binary),0x004e4942)+binary;Path(path).write_bytes(struct.pack('<4sII',b'glTF',2,12+len(chunks))+chunks)
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('--base',type=Path,required=True);ap.add_argument('--candidate',type=Path,action='append',required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();base,bb=read(a.base);doc=copy.deepcopy(base);binary=bytearray(bb);used=set();report={}
+ ap=argparse.ArgumentParser();ap.add_argument('--base',type=Path,required=True);ap.add_argument('--candidate',type=Path,action='append',required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--allow-node',action='append');a=ap.parse_args();base,bb=read(a.base);doc=copy.deepcopy(base);binary=bytearray(bb);used=set();report={}
  allowed={}
  for n in base['nodes']:
-  if n.get('name')in ['outer_hoodie','pants_cargo','shirt_tee']:
+  if n.get('name')in (a.allow_node or ['outer_hoodie','pants_cargo','shirt_tee']):
    for p in base['meshes'][n['mesh']]['primitives']:
     for semantic in ['POSITION','NORMAL','TANGENT']:
      if semantic in p['attributes']:allowed[p['attributes'][semantic]]=n['name']+':'+semantic
@@ -36,5 +36,5 @@ if __name__=='__main__':
   assert rebuilt==cb,'Binary edits outside allowed garment accessor spans'
   report[str(candidate)]={str(i):allowed[i] for i in changed}
  write(a.output,doc,binary)
- report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();report['invariants']='All nodes, skins, bind matrices, animation keys, UVs, weights, morphs, topology and non-garment buffers unchanged.'
+ report['output_sha256']=hashlib.sha256(a.output.read_bytes()).hexdigest();report['allowed_nodes']=a.allow_node or ['outer_hoodie','pants_cargo','shirt_tee'];report['invariants']='All nodes, skins, bind matrices, animation keys, UVs, weights, morphs and topology unchanged. Binary edits restricted to the explicitly allowed geometry accessors.'
  a.output.with_suffix('.verification.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

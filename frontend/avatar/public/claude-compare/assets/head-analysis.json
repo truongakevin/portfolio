@@ -1,0 +1,114 @@
+{
+  "model_sha256": "68c3b4a3db2de68b35e35e6dd6482701c3f93d06d99b3ac5680862239c132835",
+  "recommendation": "Publish as a targeted head, ear and neck proportion iteration, with remaining shape limits stated.",
+  "method": "Independent visual review of fixed front, three-quarter, back and T-pose images, two expression samples (Happy and Surprised), and sampled Wave and Dance frames. Widths use visible skin row spans, cross-checked visually. No camera/refit changes. Lower-jaw spans have about 3-5px endpoint uncertainty; neck and ear attachment edges about 4-8px because of shadow and occlusion.",
+  "front_lower_jaw_widths_px": [
+    {
+      "row": 430,
+      "reference": 236,
+      "before": 242,
+      "after": 229
+    },
+    {
+      "row": 440,
+      "reference": 205,
+      "before": 224,
+      "after": 197
+    },
+    {
+      "row": 445,
+      "reference": 185,
+      "before": 212,
+      "after": 176
+    },
+    {
+      "row": 450,
+      "reference": 158,
+      "before": 199,
+      "after": 155
+    },
+    {
+      "row": 455,
+      "reference": 123,
+      "before": 180,
+      "after": 120
+    },
+    {
+      "row": 460,
+      "reference": 69,
+      "before": 151,
+      "after": 84
+    }
+  ],
+  "front_neck_widths_px": [
+    {
+      "row": 468,
+      "reference": 57,
+      "before": 82,
+      "after": 65
+    },
+    {
+      "row": 470,
+      "reference": 57,
+      "before": 82,
+      "after": 66
+    },
+    {
+      "row": 475,
+      "reference": 66,
+      "before": 84,
+      "after": 68
+    },
+    {
+      "row": 480,
+      "reference": 58,
+      "before": 94,
+      "after": 71
+    },
+    {
+      "row": 483,
+      "reference": 46,
+      "before": 79,
+      "after": 65
+    }
+  ],
+  "front_near_ear_visible_exterior_px": {
+    "reference": {
+      "outermost_x": 181,
+      "top_y": 314,
+      "bottom_y": 407
+    },
+    "before": {
+      "outermost_x": 172,
+      "top_y": 313,
+      "bottom_y": 410
+    },
+    "after": {
+      "outermost_x": 180,
+      "top_y": 318,
+      "bottom_y": 407
+    },
+    "uncertainty_px": 5,
+    "note": "Inner attachment is partly occluded by hair/cheek. Exterior measurements are more reliable than a full ear bounding box."
+  },
+  "observations": [
+    "Progressive lower-jaw taper is substantially closer to reference and reduces the long flat lower-face span.",
+    "Upper cheeks retain volume, and protected eyes/mouth do not visibly clip through skin in the reviewed neutral, Happy and Surprised renders.",
+    "Ears read as rounder discs and their outer placement is closer to the reference.",
+    "The upper neck is narrower while existing exposed height remains.",
+    "Reviewed back/T-pose and sampled Wave/Dance frames show no new detached surfaces or gross clipping."
+  ],
+  "remaining_limits": [
+    "A horizontal cheek/jaw shading transition remains visible in three-quarter, so this is not a complete head likeness match.",
+    "Hair crown/fringe masses and head-to-hair silhouette still differ from the reference and were not remodeled.",
+    "Jaw widths near rows430-445 are now slightly narrower than reference; upper neck remains about8px wider at some sampled rows.",
+    "Inner ear bowl/folds remain simplified.",
+    "Expression and animation checks are samples, not exhaustive proof for every morph combination or frame."
+  ],
+  "guides": {
+    "pink": "Unchanged.",
+    "blue_hood_sleeve_torso": "Exact prior coordinates retained because those garment surfaces are unchanged.",
+    "head_and_neck": "No invented internal head/neck guides. New outer contour comes from actual alpha.",
+    "tpose": "No invented inner guide."
+  }
+}
