@@ -77,3 +77,8 @@ also remains usable.
 The head/ears/neck pass is owned by `frontend/avatar/blender/claude-head`. It
 preserves version 3 clothing and facial/animation data, with fixed-camera
 version 3 versus version 4 comparison images.
+
+The hair/cheek pass is owned by `frontend/avatar/blender/claude-hair`. Version6
+refines the hair side flares and temple locks and broadens the lower cheek normal
+transition. Main crown geometry remains version4. The comparison shows version4
+versus version6 with frozen normalization and front/three-quarter close-ups.

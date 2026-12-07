@@ -1,0 +1,288 @@
+{
+  "coordinate_system": "Frozen registered 768x1152 images, x right, y down. Pixel boundaries, not physical measurements.",
+  "method": "Hair dark-color component in upper image, excluding black borders and transparent background. Widths sample visible outer hair envelope only. Landmarks manually read from shaded images, approximate6px uncertainty.",
+  "views": {
+    "front": {
+      "reference": {
+        "image": "/Users/kevintruong/programming/projects/portfolio/frontend/avatar/public/claude-compare/assets/reference-front.png",
+        "crown_y": 48,
+        "rows": [
+          {
+            "y": 80,
+            "left": 277,
+            "right": 511,
+            "width": 235
+          },
+          {
+            "y": 120,
+            "left": 227,
+            "right": 562,
+            "width": 336
+          },
+          {
+            "y": 180,
+            "left": 185,
+            "right": 603,
+            "width": 419
+          },
+          {
+            "y": 240,
+            "left": 162,
+            "right": 626,
+            "width": 465
+          },
+          {
+            "y": 270,
+            "left": 142,
+            "right": 646,
+            "width": 505
+          },
+          {
+            "y": 300,
+            "left": 150,
+            "right": 638,
+            "width": 489
+          },
+          {
+            "y": 330,
+            "left": 171,
+            "right": 617,
+            "width": 447
+          }
+        ]
+      },
+      "version4": {
+        "image": "/tmp/claude-head/combined-aligned/model-front.png",
+        "crown_y": 47,
+        "rows": [
+          {
+            "y": 80,
+            "left": 278,
+            "right": 500,
+            "width": 223
+          },
+          {
+            "y": 120,
+            "left": 228,
+            "right": 561,
+            "width": 334
+          },
+          {
+            "y": 180,
+            "left": 196,
+            "right": 596,
+            "width": 401
+          },
+          {
+            "y": 240,
+            "left": 149,
+            "right": 622,
+            "width": 474
+          },
+          {
+            "y": 270,
+            "left": 159,
+            "right": 648,
+            "width": 490
+          },
+          {
+            "y": 300,
+            "left": 133,
+            "right": 630,
+            "width": 498
+          },
+          {
+            "y": 330,
+            "left": 198,
+            "right": 616,
+            "width": 419
+          }
+        ]
+      },
+      "manual_landmarks": {
+        "reference": {
+          "central_left_fringe_tip": [
+            278,
+            314
+          ],
+          "central_narrow_tip": [
+            413,
+            311
+          ],
+          "central_right_fringe_tip": [
+            447,
+            318
+          ],
+          "left_sideburn_tip": [
+            256,
+            363
+          ],
+          "right_sideburn_tip": [
+            544,
+            359
+          ]
+        },
+        "version4": {
+          "central_left_fringe_tip": [
+            278,
+            314
+          ],
+          "central_narrow_tip": [
+            425,
+            314
+          ],
+          "central_right_fringe_tip": [
+            450,
+            324
+          ],
+          "left_sideburn_tip": [
+            245,
+            354
+          ],
+          "right_sideburn_tip": [
+            544,
+            357
+          ]
+        },
+        "interpretation": "Some front fringe endpoints already align closely. The main mismatch is shape and volume between endpoints: broad nearly horizontal upper lock edge, short chunky sideburn footprint, and sharp protruding flares. Do not force every tip to move."
+      }
+    },
+    "three": {
+      "reference": {
+        "image": "/Users/kevintruong/programming/projects/portfolio/frontend/avatar/public/claude-compare/assets/reference-three.png",
+        "crown_y": 48,
+        "rows": [
+          {
+            "y": 80,
+            "left": 257,
+            "right": 482,
+            "width": 226
+          },
+          {
+            "y": 120,
+            "left": 203,
+            "right": 532,
+            "width": 330
+          },
+          {
+            "y": 180,
+            "left": 160,
+            "right": 573,
+            "width": 414
+          },
+          {
+            "y": 240,
+            "left": 139,
+            "right": 621,
+            "width": 483
+          },
+          {
+            "y": 270,
+            "left": 112,
+            "right": 600,
+            "width": 489
+          },
+          {
+            "y": 300,
+            "left": 132,
+            "right": 605,
+            "width": 474
+          },
+          {
+            "y": 330,
+            "left": 130,
+            "right": 572,
+            "width": 443
+          }
+        ]
+      },
+      "version4": {
+        "image": "/tmp/claude-head/combined-aligned/model-three.png",
+        "crown_y": 53,
+        "rows": [
+          {
+            "y": 80,
+            "left": 286,
+            "right": 477,
+            "width": 192
+          },
+          {
+            "y": 120,
+            "left": 212,
+            "right": 530,
+            "width": 319
+          },
+          {
+            "y": 180,
+            "left": 166,
+            "right": 573,
+            "width": 408
+          },
+          {
+            "y": 240,
+            "left": 126,
+            "right": 590,
+            "width": 465
+          },
+          {
+            "y": 270,
+            "left": 106,
+            "right": 614,
+            "width": 509
+          },
+          {
+            "y": 300,
+            "left": 106,
+            "right": 600,
+            "width": 495
+          },
+          {
+            "y": 330,
+            "left": 150,
+            "right": 586,
+            "width": 437
+          }
+        ]
+      },
+      "manual_landmarks": {
+        "reference": {
+          "near_sideburn_tip": [
+            273,
+            377
+          ],
+          "first_front_fringe_tip": [
+            285,
+            314
+          ],
+          "central_narrow_tip": [
+            434,
+            300
+          ],
+          "far_front_fringe_tip": [
+            468,
+            311
+          ]
+        },
+        "version4": {
+          "near_sideburn_tip": [
+            266,
+            356
+          ],
+          "first_front_fringe_tip": [
+            338,
+            316
+          ],
+          "central_narrow_tip": [
+            480,
+            314
+          ],
+          "far_front_fringe_tip": [
+            498,
+            326
+          ]
+        },
+        "interpretation": "Three-quarter fringe distribution is shifted toward the far eye by about30-50px, near sideburn ends about21px too high. Clump correspondence is approximate, not identical topology."
+      }
+    }
+  }
+}

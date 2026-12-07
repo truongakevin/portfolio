@@ -1,0 +1,25 @@
+{
+  "sha256": "0b3ad85798c8f4caadc10c7074a5702e7723bd035f6f728253b396d1569f11fc",
+  "recommendation": "Publish version6 as bounded iteration, not complete reference match",
+  "reviewed_images": [
+    "/tmp/claude-hair/evidence/hair-closeup-front.jpg",
+    "/tmp/claude-hair/evidence/hair-closeup-three.jpg"
+  ],
+  "observed_improvements": [
+    "Harsh horizontal lower-cheek shading band replaced with smooth rounded gradient in front and three-quarter.",
+    "Temple sideburns longer and narrower, closer to reference curved downward coverage.",
+    "Side flare depth softened while width and height retained close to baseline, avoiding over-short stubs from rejected version5.",
+    "Crown and main upper sweep returned to baseline, avoiding regressed top spikes and larger gaps from rejected trials."
+  ],
+  "remaining_differences": [
+    "Main top sweep and fringe remain oversized smooth ribbon masses compared with faceted reference locks.",
+    "Existing small three-quarter gap between near outer crown lock and scalp is still visible.",
+    "Crown cowlick and layering differ from the reference.",
+    "Face illumination still yellower than reference warm peach.",
+    "Side flares still end in sharp geometric tips compared with reference rounded curled ends."
+  ],
+  "blockers": [],
+  "scope_limit": "Visual still review only. Structural, animation, expression and live deployment verification owned by root. No claim all contours improve or likeness complete.",
+  "revision": "version6",
+  "review_note": "Rechecked updated front and three-quarter after width correction. Better overall flare envelope than version5, cheek smoothing retained, no new blocking regression."
+}

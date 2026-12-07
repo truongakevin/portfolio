@@ -1,0 +1,10 @@
+{
+  "before_sha256": "68c3b4a3db2de68b35e35e6dd6482701c3f93d06d99b3ac5680862239c132835",
+  "after_sha256": "0b3ad85798c8f4caadc10c7074a5702e7723bd035f6f728253b396d1569f11fc",
+  "changed_accessors": [
+    52,
+    225,
+    226
+  ],
+  "protected": "All clothing, neck, alternative hair styles, facial expression meshes and morphs, hands, shoes, rig, nodes, UVs, skinning weights, indices, animation samplers and keys are byte-exact."
+}
