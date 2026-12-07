@@ -1,0 +1,168 @@
+{
+  "input_sha256": "0b3ad85798c8f4caadc10c7074a5702e7723bd035f6f728253b396d1569f11fc",
+  "output_sha256": "7f04a45026cc21ec574c9b69abdd54067d553bb4115b4dfe2714a647d1863686",
+  "changes": {
+    "MK_Skin": {
+      "srgb": "#f6ad8b",
+      "before": {
+        "baseColorFactor": [
+          0.9301108717918396,
+          0.47353148460388184,
+          0.24228112399578094,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.550000011920929
+      },
+      "after": {
+        "baseColorFactor": [
+          0.9215818562772946,
+          0.4178850708481375,
+          0.2581828529215958,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.550000011920929
+      }
+    },
+    "MK_Hair": {
+      "srgb": "#2c2928",
+      "before": {
+        "baseColorFactor": [
+          0.005605391692370176,
+          0.0036765073891729116,
+          0.0030352699104696512,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.800000011920929
+      },
+      "after": {
+        "baseColorFactor": [
+          0.02518685962736163,
+          0.02217388479338738,
+          0.021219010376003555,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.95
+      }
+    },
+    "MK_Hoodie": {
+      "srgb": "#5a565b",
+      "before": {
+        "baseColorFactor": [
+          0.09530746936798096,
+          0.08228270709514618,
+          0.07818742096424103,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8999999761581421
+      },
+      "after": {
+        "baseColorFactor": [
+          0.10224173308810132,
+          0.09305896284668745,
+          0.10461648409110419,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8999999761581421
+      }
+    },
+    "MK_Pants": {
+      "srgb": "#191718",
+      "before": {
+        "baseColorFactor": [
+          0.010960093699395657,
+          0.009134058840572834,
+          0.008568125776946545,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8999999761581421
+      },
+      "after": {
+        "baseColorFactor": [
+          0.00972121732023785,
+          0.008568125618069307,
+          0.009134058702220787,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8999999761581421
+      }
+    },
+    "MK_Shirt": {
+      "srgb": "#f1eeee",
+      "before": {
+        "baseColorFactor": [
+          0.8962693810462952,
+          0.8713670969009399,
+          0.8307698965072632,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8500000238418579
+      },
+      "after": {
+        "baseColorFactor": [
+          0.8796223968878317,
+          0.8549926081242338,
+          0.8549926081242338,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8500000238418579
+      }
+    },
+    "MK_ShoeSole": {
+      "srgb": "#f1eded",
+      "before": {
+        "baseColorFactor": [
+          0.8962693810462952,
+          0.8631572127342224,
+          0.8069522380828857,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.550000011920929
+      },
+      "after": {
+        "baseColorFactor": [
+          0.8796223968878317,
+          0.846873231509858,
+          0.846873231509858,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.550000011920929
+      }
+    },
+    "MK_Laces": {
+      "srgb": "#f3f0ef",
+      "before": {
+        "baseColorFactor": [
+          0.9215818643569946,
+          0.9046611785888672,
+          0.8713670969009399,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.699999988079071
+      },
+      "after": {
+        "baseColorFactor": [
+          0.8962693533742664,
+          0.8713671191987972,
+          0.8631572134541023,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.699999988079071
+      }
+    }
+  },
+  "invariants": "GLB binary chunk byte-exact. Geometry, normals, UVs, skinning, rig, animation keys, facial morphs, scene and customization metadata unchanged. Only listed material PBR factors change."
+}

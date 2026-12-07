@@ -1,0 +1,14 @@
+{
+  "sha256": "7f04a45026cc21ec574c9b69abdd54067d553bb4115b4dfe2714a647d1863686",
+  "changed_materials": [
+    "MK_Skin",
+    "MK_Hair",
+    "MK_Hoodie",
+    "MK_Pants",
+    "MK_Shirt",
+    "MK_ShoeSole",
+    "MK_Laces"
+  ],
+  "binary_exact": true,
+  "protected": "All geometry and normals, topology, skinning, rig, morphs, animation keys, scene and customization metadata are identical to version6."
+}

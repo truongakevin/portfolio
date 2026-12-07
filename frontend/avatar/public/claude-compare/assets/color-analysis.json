@@ -1,0 +1,251 @@
+{
+  "method": "Matched fixed image rectangles, medians of shaded sRGB pixels. Geometry/shadows differ from generated reference, so these are local diagnostics, not albedo estimates or complete likeness scores.",
+  "rois": {
+    "hair": [
+      300,
+      120,
+      440,
+      220
+    ],
+    "skin_mid": [
+      325,
+      370,
+      420,
+      395
+    ],
+    "skin_highlight": [
+      400,
+      340,
+      430,
+      365
+    ],
+    "hoodie": [
+      315,
+      610,
+      355,
+      680
+    ],
+    "pants": [
+      310,
+      850,
+      355,
+      930
+    ],
+    "shoe_sole": [
+      330,
+      1050,
+      365,
+      1065
+    ]
+  },
+  "views": {
+    "front": {
+      "hair": {
+        "reference": [
+          51,
+          46,
+          45
+        ],
+        "before": [
+          61,
+          58,
+          58
+        ],
+        "after": [
+          73,
+          70,
+          69
+        ]
+      },
+      "skin_mid": {
+        "reference": [
+          253,
+          204,
+          160
+        ],
+        "before": [
+          255,
+          215,
+          157
+        ],
+        "after": [
+          255,
+          203,
+          162
+        ]
+      },
+      "skin_highlight": {
+        "reference": [
+          253,
+          205,
+          162
+        ],
+        "before": [
+          255,
+          239,
+          176
+        ],
+        "after": [
+          255,
+          226,
+          181
+        ]
+      },
+      "hoodie": {
+        "reference": [
+          123,
+          115,
+          116
+        ],
+        "before": [
+          113,
+          106,
+          104
+        ],
+        "after": [
+          116,
+          111,
+          116
+        ]
+      },
+      "pants": {
+        "reference": [
+          45,
+          41,
+          40
+        ],
+        "before": [
+          53,
+          51,
+          51
+        ],
+        "after": [
+          52,
+          51,
+          51
+        ]
+      },
+      "shoe_sole": {
+        "reference": [
+          225,
+          209,
+          200
+        ],
+        "before": [
+          245,
+          241,
+          233
+        ],
+        "after": [
+          243,
+          239,
+          239
+        ]
+      }
+    },
+    "three": {
+      "hair": {
+        "reference": [
+          51,
+          45,
+          44
+        ],
+        "before": [
+          59,
+          57,
+          56
+        ],
+        "after": [
+          70,
+          68,
+          67
+        ]
+      },
+      "skin_mid": {
+        "reference": [
+          254,
+          204,
+          163
+        ],
+        "before": [
+          255,
+          208,
+          152
+        ],
+        "after": [
+          255,
+          197,
+          156
+        ]
+      },
+      "skin_highlight": {
+        "reference": [
+          253,
+          209,
+          172
+        ],
+        "before": [
+          255,
+          230,
+          169
+        ],
+        "after": [
+          255,
+          217,
+          174
+        ]
+      },
+      "hoodie": {
+        "reference": [
+          91,
+          86,
+          86
+        ],
+        "before": [
+          106,
+          100,
+          97
+        ],
+        "after": [
+          109,
+          105,
+          110
+        ]
+      },
+      "pants": {
+        "reference": [
+          47,
+          43,
+          41
+        ],
+        "before": [
+          51,
+          49,
+          49
+        ],
+        "after": [
+          50,
+          49,
+          49
+        ]
+      },
+      "shoe_sole": {
+        "reference": [
+          238,
+          225,
+          219
+        ],
+        "before": [
+          255,
+          251,
+          243
+        ],
+        "after": [
+          252,
+          249,
+          248
+        ]
+      }
+    }
+  }
+}

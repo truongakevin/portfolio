@@ -1,0 +1,83 @@
+{
+  "model_sha256": "7f04a45026cc21ec574c9b69abdd54067d553bb4115b4dfe2714a647d1863686",
+  "authored_defaults": [
+    "body_hands",
+    "body_head",
+    "body_neck",
+    "eyes_sleepy",
+    "hair_messy",
+    "mouth_default",
+    "outer_hoodie",
+    "pants_cargo",
+    "shirt_tee",
+    "shoes_platform"
+  ],
+  "hidden_body": [
+    "feet",
+    "shins",
+    "thighs",
+    "torso",
+    "upperarms"
+  ],
+  "source_bounds": [
+    [
+      -0.24845729768276215,
+      -0.20985595881938934,
+      -0.0006091700633987784
+    ],
+    [
+      0.2585475444793701,
+      0.22681249678134918,
+      0.9853580594062805
+    ]
+  ],
+  "uniform_world_scale": 4.0538872698130755,
+  "views": {
+    "back": {
+      "yaw": 180,
+      "pitch": 0,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328
+    },
+    "tpose": {
+      "yaw": 0,
+      "pitch": 0,
+      "size": [
+        1152,
+        768
+      ],
+      "action": "TPose",
+      "frame": 0,
+      "ortho_scale": 6.726224899291992
+    },
+    "front": {
+      "yaw": 0,
+      "pitch": 0,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328
+    },
+    "three": {
+      "yaw": -25.0,
+      "pitch": 0.0,
+      "size": [
+        768,
+        1152
+      ],
+      "action": "Idle",
+      "frame": 0,
+      "ortho_scale": 4.484149932861328
+    }
+  },
+  "render": "Cycles16, transparent, Standard color management",
+  "note": "All four views used the identical frozen fixture. Front and three-quarter rendered in the first invocation, back and T-pose in the second."
+}

@@ -82,3 +82,9 @@ The hair/cheek pass is owned by `frontend/avatar/blender/claude-hair`. Version6
 refines the hair side flares and temple locks and broadens the lower cheek normal
 transition. Main crown geometry remains version4. The comparison shows version4
 versus version6 with frozen normalization and front/three-quarter close-ups.
+
+The material-only palette revision is maintained in
+`frontend/avatar/blender/claude-color`. Version7 preserves all version6 geometry
+and animation data, with fixed-view color sheets and material verification at
+`/avatar/claude/codex/compare/`. The live viewer and comparison renderers use
+different tone mapping; the palette was visually checked in both.
