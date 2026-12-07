@@ -1,0 +1,42 @@
+{
+  "front": {
+    "before": {
+      "silhouette_iou": 0.9113,
+      "outer_mean_distance_px": 9.4
+    },
+    "after": {
+      "silhouette_iou": 0.9526,
+      "outer_mean_distance_px": 5.29
+    }
+  },
+  "three": {
+    "before": {
+      "silhouette_iou": 0.8944,
+      "outer_mean_distance_px": 10.97
+    },
+    "after": {
+      "silhouette_iou": 0.917,
+      "outer_mean_distance_px": 8.48
+    }
+  },
+  "back": {
+    "before": {
+      "silhouette_iou": 0.9106,
+      "outer_mean_distance_px": 9.03
+    },
+    "after": {
+      "silhouette_iou": 0.929,
+      "outer_mean_distance_px": 7.33
+    }
+  },
+  "tpose": {
+    "before": {
+      "silhouette_iou": 0.8129,
+      "outer_mean_distance_px": 12.05
+    },
+    "after": {
+      "silhouette_iou": 0.8384,
+      "outer_mean_distance_px": 10.54
+    }
+  }
+}

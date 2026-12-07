@@ -1,0 +1,206 @@
+{
+  "model_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+  "registration": "Frozen body-based uniform scale and translation; fixed cameras. No head registration or nonuniform image scaling.",
+  "method": "Reference and v8 masks rasterized from existing frozen contour polygons. After mask uses aligned PNG alpha >=128. Width is max x minus min x plus 1 at a fixed image row. Crown is topmost occupied row.",
+  "uncertainty_px": 3,
+  "views": {
+    "front": {
+      "crown_row": {
+        "reference": 147,
+        "before": 93,
+        "after": 139
+      },
+      "crown_error_px": {
+        "before": -54,
+        "after": -8
+      },
+      "fixed_row_widths_px": [
+        {
+          "row": 200,
+          "reference": 263,
+          "before": 265,
+          "after": 265,
+          "before_error_px": 2,
+          "after_error_px": 2
+        },
+        {
+          "row": 250,
+          "reference": 322,
+          "before": 283,
+          "after": 331,
+          "before_error_px": -39,
+          "after_error_px": 9
+        },
+        {
+          "row": 280,
+          "reference": 335,
+          "before": 287,
+          "after": 340,
+          "before_error_px": -48,
+          "after_error_px": 5
+        },
+        {
+          "row": 310,
+          "reference": 336,
+          "before": 290,
+          "after": 340,
+          "before_error_px": -46,
+          "after_error_px": 4
+        }
+      ]
+    },
+    "three": {
+      "crown_row": {
+        "reference": 131,
+        "before": 96,
+        "after": 142
+      },
+      "crown_error_px": {
+        "before": -35,
+        "after": 11
+      },
+      "fixed_row_widths_px": [
+        {
+          "row": 200,
+          "reference": 295,
+          "before": 303,
+          "after": 290,
+          "before_error_px": 8,
+          "after_error_px": -5
+        },
+        {
+          "row": 250,
+          "reference": 350,
+          "before": 326,
+          "after": 363,
+          "before_error_px": -24,
+          "after_error_px": 13
+        },
+        {
+          "row": 280,
+          "reference": 368,
+          "before": 331,
+          "after": 365,
+          "before_error_px": -37,
+          "after_error_px": -3
+        },
+        {
+          "row": 310,
+          "reference": 375,
+          "before": 335,
+          "after": 365,
+          "before_error_px": -40,
+          "after_error_px": -10
+        }
+      ]
+    },
+    "back": {
+      "crown_row": {
+        "reference": 127,
+        "before": 94,
+        "after": 139
+      },
+      "crown_error_px": {
+        "before": -33,
+        "after": 12
+      },
+      "fixed_row_widths_px": [
+        {
+          "row": 200,
+          "reference": 282,
+          "before": 263,
+          "after": 263,
+          "before_error_px": -19,
+          "after_error_px": -19
+        },
+        {
+          "row": 250,
+          "reference": 321,
+          "before": 282,
+          "after": 330,
+          "before_error_px": -39,
+          "after_error_px": 9
+        },
+        {
+          "row": 280,
+          "reference": 329,
+          "before": 287,
+          "after": 339,
+          "before_error_px": -42,
+          "after_error_px": 10
+        },
+        {
+          "row": 310,
+          "reference": 360,
+          "before": 289,
+          "after": 340,
+          "before_error_px": -71,
+          "after_error_px": -20
+        }
+      ]
+    },
+    "tpose": {
+      "crown_row": {
+        "reference": 95,
+        "before": 49,
+        "after": 81
+      },
+      "crown_error_px": {
+        "before": -46,
+        "after": -14
+      },
+      "fixed_row_widths_px": [
+        {
+          "row": 140,
+          "reference": 190,
+          "before": 189,
+          "after": 210,
+          "before_error_px": -1,
+          "after_error_px": 20
+        },
+        {
+          "row": 170,
+          "reference": 217,
+          "before": 196,
+          "after": 234,
+          "before_error_px": -21,
+          "after_error_px": 17
+        },
+        {
+          "row": 190,
+          "reference": 222,
+          "before": 198,
+          "after": 234,
+          "before_error_px": -24,
+          "after_error_px": 12
+        },
+        {
+          "row": 210,
+          "reference": 221,
+          "before": 279,
+          "after": 279,
+          "before_error_px": 58,
+          "after_error_px": 58
+        }
+      ]
+    }
+  },
+  "visual_review": {
+    "front": "Much shorter and wider upper skull than v8. Lower face remains stable. Upper dome still has slightly angular shoulder transitions above temples.",
+    "three": "Tall capsule shape is reduced and temple shading dent is gone. Upper dome remains more angular and flatter-sided than reference.",
+    "verdict": "Clear improvement, acceptable as an iteration with remaining mismatch disclosed. Does not establish near-identical reference likeness.",
+    "back": "Crown is lower and overall dome less elongated. Existing horizontal lower-head shading band and flat skull base remain. Head is wider than target at row250 and280, narrower at row200. Row310 includes target ear silhouette and is not a pure scalp width.",
+    "tpose": "Crown height improves but upper fixed-row widths become 12 to20 pixels too broad. Ear-inclusive row210 is unchanged and not a pure scalp-width diagnostic."
+  },
+  "limitations": [
+    "Bald targets are AI-inferred scalp shapes and do not define unique 3D anatomy.",
+    "The same coherent mesh cannot exactly reproduce inconsistent projected scalp shapes across all four generated references.",
+    "Outer silhouettes at ear height include ears. Fixed-row widths should not all be interpreted as scalp-only width.",
+    "This pass preserves existing lower-head back shading band and unrelated body geometry issues."
+  ],
+  "aggregate_crown_absolute_error_px": {
+    "before_mean": 42.0,
+    "after_mean": 11.25,
+    "reduction_percent": 73.2
+  }
+}

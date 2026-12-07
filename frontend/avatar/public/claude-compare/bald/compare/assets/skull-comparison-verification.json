@@ -1,0 +1,56 @@
+{
+  "model_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+  "revision": "25121050ea6647c6a597512eb1965974",
+  "frozen_before_data_sha256": "227e8412c3a14d79c626c7d1fc3634fb44ed2fcce2e9dfc3e8b1a10dd9bef048",
+  "registered_reference_sha256": {
+    "front": "612b45fbe2d8bf58fed37744a67ec34f8e7e5a410ff155ebfc47bfa09a5bd454",
+    "three": "eca6c6a08d92e8db380ad082c91b1b0ae55bedc8a5d8809bcf1ef3dbf07bb4e5",
+    "back": "d31e1d599c9e475d8787525eb47d85a5387829a0e8f821927af3e8bfa359afa2",
+    "tpose": "fbb304a58738f788513a2f4aeb23419540a576db2cf3e2258a3bda5605ceb214"
+  },
+  "reference_refit": false,
+  "camera_refit": false,
+  "nonuniform_scale": false,
+  "metrics": {
+    "front": {
+      "before": {
+        "silhouette_iou": 0.9113,
+        "outer_mean_distance_px": 9.4
+      },
+      "after": {
+        "silhouette_iou": 0.9526,
+        "outer_mean_distance_px": 5.29
+      }
+    },
+    "three": {
+      "before": {
+        "silhouette_iou": 0.8944,
+        "outer_mean_distance_px": 10.97
+      },
+      "after": {
+        "silhouette_iou": 0.917,
+        "outer_mean_distance_px": 8.48
+      }
+    },
+    "back": {
+      "before": {
+        "silhouette_iou": 0.9106,
+        "outer_mean_distance_px": 9.03
+      },
+      "after": {
+        "silhouette_iou": 0.929,
+        "outer_mean_distance_px": 7.33
+      }
+    },
+    "tpose": {
+      "before": {
+        "silhouette_iou": 0.8129,
+        "outer_mean_distance_px": 12.05
+      },
+      "after": {
+        "silhouette_iou": 0.8384,
+        "outer_mean_distance_px": 10.54
+      }
+    }
+  }
+}

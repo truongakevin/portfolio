@@ -104,3 +104,10 @@ Bald diagnostic references and a four-view hair-hidden model comparison live at
 are in `frontend/avatar/blender/claude-bald`. The comparison retains the original
 model scale and registers generated references using body features only.
 No live avatar geometry, hair selection or active comparison reference is replaced.
+
+The version9 skull revision is maintained in `frontend/avatar/blender/claude-skull`.
+It lowers/widens the upper skull, fits all three hairstyles and softens temple
+shading. The lower face, ears, outfit, palette and animation data are preserved.
+Both haired and bald comparisons now show version8 versus version9 with frozen
+cameras and reference registration. Published revision25121050ea6647c6a597512eb1965974.
+The upper scalp contour remains more angular than the generated reference.

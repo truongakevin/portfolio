@@ -1,5 +1,6 @@
 {
-  "method": "Projected image rows after body-only registration, approximate silhouette extraction. Crown and forehead samples diagnose shape, not anatomical measurements. Generated scalps are inferred.",
+  "method": "Projected crown and fixed forehead-row spans after frozen body-only registration. These diagnose silhouette differences, not anatomical dimensions or full likeness. Generated bald scalps are inferred.",
+  "model_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
   "views": {
     "front": {
       "reference": {
@@ -8,11 +9,17 @@
         "250_width": 321,
         "280_width": 334
       },
-      "model": {
+      "before": {
         "crown_row": 93,
-        "200_width": 264,
+        "200_width": 263,
         "250_width": 282,
         "280_width": 286
+      },
+      "after": {
+        "crown_row": 139,
+        "200_width": 264,
+        "250_width": 330,
+        "280_width": 339
       }
     },
     "three": {
@@ -22,27 +29,57 @@
         "250_width": 349,
         "280_width": 367
       },
-      "model": {
+      "before": {
         "crown_row": 96,
         "200_width": 302,
         "250_width": 325,
         "280_width": 330
+      },
+      "after": {
+        "crown_row": 142,
+        "200_width": 289,
+        "250_width": 362,
+        "280_width": 364
       }
     },
     "back": {
       "reference": {
-        "crown_row": 127
+        "crown_row": 127,
+        "200_width": 281,
+        "250_width": 320,
+        "280_width": 328
       },
-      "model": {
-        "crown_row": 94
+      "before": {
+        "crown_row": 94,
+        "200_width": 262,
+        "250_width": 281,
+        "280_width": 285
+      },
+      "after": {
+        "crown_row": 139,
+        "200_width": 262,
+        "250_width": 329,
+        "280_width": 338
       }
     },
     "tpose": {
       "reference": {
-        "crown_row": 95
+        "crown_row": 95,
+        "140_width": 189,
+        "160_width": 210,
+        "180_width": 220
       },
-      "model": {
-        "crown_row": 49
+      "before": {
+        "crown_row": 49,
+        "140_width": 189,
+        "160_width": 193,
+        "180_width": 197
+      },
+      "after": {
+        "crown_row": 81,
+        "140_width": 209,
+        "160_width": 229,
+        "180_width": 233
       }
     }
   }
