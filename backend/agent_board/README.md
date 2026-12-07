@@ -86,3 +86,11 @@ again, retaining outfit, accessories and expression. If a default look was saved
 that action stores the same non-color preferences with no fixed color overrides.
 
 Customize > Hair includes Bald, which hides all authored hair variants. Bald is stored as a null hair choice and works with local saved/default looks and compatible revision changes.
+
+The Codex working-copy hair lab bundles V9 original (default), rejected V10,
+Sculpted shell, Curve clumps and Reshaped V9 in one GLB. The viewer shows direct
+Hairstyles buttons when the v10 comparison variant is present, also available in
+Customize. Switching keeps the camera, outfit and animation. The shell/curves
+experimental nodes use mk_hat_fallback=messy, visibly explaining fittedV9 hair
+under hats and restoring the experiment when the hat is removed. Source and
+candidate provenance live in frontend/avatar/blender/hair-lab.

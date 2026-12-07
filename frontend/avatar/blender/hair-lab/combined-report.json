@@ -1,0 +1,28 @@
+{
+  "base_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+  "output_sha256": "784b211c777bcad713a02ee5f5c1f99ad88442935fa17dd60de44b796d069287",
+  "base_binary_prefix_exact": true,
+  "default_hair": "V9 original",
+  "styles": [
+    {
+      "variant": "v10",
+      "label": "V10 experiment",
+      "source_sha256": "c693828b52a64373ff344136c65297d68d0db04a294da1caad9c330abc8c2b36"
+    },
+    {
+      "variant": "lab_shell",
+      "label": "Sculpted shell",
+      "source_sha256": "8cbd69cc081278827b1091bbcde98768319bafcedbf5bf3ebb0fa86cf6db4f30"
+    },
+    {
+      "variant": "lab_curves",
+      "label": "Curve clumps",
+      "source_sha256": "7cc8ac96c0b913c371d927d060c9e78f226e770e80e28473147a5a110ac3e523"
+    },
+    {
+      "variant": "lab_reshape",
+      "label": "Reshaped V9",
+      "source_sha256": "2214edb597b8b1d25bc3f45a13714e72056f05138cc9667cb60f770940ddea59"
+    }
+  ]
+}

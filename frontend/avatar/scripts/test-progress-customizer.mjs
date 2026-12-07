@@ -36,3 +36,9 @@ test('preset imports reject unknown variants and malformed fields and clamp vali
  c.apply(source);assert.equal(c.state.slots.hair,'messy');assert.equal(c.state.slots.eyes,'sleepy');assert.equal(c.state.slots.outer,null);assert.deepEqual(c.state.accessories,['headphones']);assert.equal(c.state.colors.MK_Hair,'#222222');assert.equal(c.state.morphs.Blink,1);assert.equal(c.state.morphs.Smile,0);assert.equal(c.state.expression,'neutral');assert.equal(source.morphs.Blink,4);
  const noTags=createCustomizer(new THREE.Group());assert.equal(noTags.supported,false);
 });
+test('experimental hair returns after removing a hat while the fitted baseline is used under hats',()=>{
+ const f=fixture(),shell=new THREE.Group();shell.userData={mk_slot:'hair',mk_variant:'lab_shell',mk_label:'Sculpted shell',mk_hat_fallback:'messy'};f.root.add(shell);
+ const c=createCustomizer(f.root),s=c.snapshot();s.slots.hair='lab_shell';c.apply(s);assert.equal(shell.visible,true);assert.equal(f.objects.hair_messy.visible,false);
+ s.accessories=['beanie'];c.apply(s);assert.equal(c.state.slots.hair,'lab_shell');assert.equal(shell.visible,false);assert.equal(f.objects.hair_messy.visible,true);
+ s.accessories=[];c.apply(s);assert.equal(shell.visible,true);assert.equal(f.objects.hair_messy.visible,false);
+});

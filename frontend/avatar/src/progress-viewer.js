@@ -156,7 +156,21 @@ function customizerChanged(state,userChange=false){
     stage.dataset.customization=JSON.stringify(active.customizer.snapshot());
     const visible=[];active.model.traverseVisible(node=>{if(node.userData.mk_slot)visible.push(node.userData.mk_slot+':'+node.userData.mk_variant);});
     stage.dataset.visibleVariants=JSON.stringify(visible);
+    renderHairComparison();
   }
+}
+function renderHairComparison(){
+  const card=$('#hairComparison'),choices=$('#hairChoices');if(!card||!choices)return;
+  const c=active?.customizer,variants=c?.slots?.get('hair');
+  card.hidden=!variants?.has('v10');if(card.hidden){choices.replaceChildren();return;}
+  const labels={messy:'V9 original',v10:'V10 experiment',lab_shell:'Sculpted shell',lab_curves:'Curve clumps',lab_reshape:'Reshaped V9'};
+  const options=Object.entries(labels).filter(([key])=>variants.has(key));options.push([null,'Bald']);
+  const note=$('#hairComparisonNote');if(note)note.hidden=!(variants.get(c.state.slots.hair)?.records.some(r=>r.hatFallback)&&c.state.accessories.some(x=>['beanie','buckethat'].includes(x)));
+  choices.replaceChildren(...options.map(([key,label])=>{
+    const el=button(label,key??'bald','data-hairstyle',()=>{
+      const next=c.snapshot();next.slots.hair=key;c.apply(next);customizerChanged(c.snapshot(),true);renderCustomizer();
+    });el.setAttribute('aria-pressed',String(c.state.slots.hair===key));return el;
+  }));
 }
 function renderCustomizer(){
   const enabled=customizationEnabled&&Boolean(active?.customizer?.supported);

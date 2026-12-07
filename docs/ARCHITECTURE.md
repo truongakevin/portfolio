@@ -119,3 +119,9 @@ colors and animations are unchanged. Main comparison now shows9 versus10;
 bald comparison retains8 versus9 because the scalp did not change.
 Permanent render registration is stored independently of changing provenance in
 `assets/frozen-render-registration.json`. Existing camera transforms are retained.
+
+Kevin rejected version10 hair. The hair approach lab restores version9 as default
+and preserves V10 as a selectable style, alongside three independent experiments.
+Version12 (4cbd285bf293469d9cc7bfb39d874afa) bundles these on the same skin, with
+instant Hairstyle buttons and Customize options. Source/provenance is maintained
+in frontend/avatar/blender/hair-lab. V9 binary geometry and five clips are retained.

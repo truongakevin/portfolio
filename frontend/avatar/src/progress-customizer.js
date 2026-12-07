@@ -16,7 +16,7 @@ export function createCustomizer(model){
   model.traverse(object=>{
     const meta=object.userData||{},slot=meta.mk_slot,variant=meta.mk_variant;
     if(KNOWN.has(slot)&&typeof variant==='string'&&SAFE.test(variant)&&!object.isBone){
-      const record={object,slot,variant,label:typeof meta.mk_label==='string'?meta.mk_label.slice(0,100):variant,default:truth(meta.mk_default),always:truth(meta.mk_always),hides:typeof meta.mk_hides==='string'?meta.mk_hides.split(',').map(x=>x.trim()).filter(x=>SAFE.test(x)):[]};
+      const record={object,slot,variant,hatFallback:typeof meta.mk_hat_fallback==='string'&&SAFE.test(meta.mk_hat_fallback)?meta.mk_hat_fallback:null,label:typeof meta.mk_label==='string'?meta.mk_label.slice(0,100):variant,default:truth(meta.mk_default),always:truth(meta.mk_always),hides:typeof meta.mk_hides==='string'?meta.mk_hides.split(',').map(x=>x.trim()).filter(x=>SAFE.test(x)):[]};
       tagged.push(record);
       if(!groups.has(slot))groups.set(slot,new Map());
       if(!groups.get(slot).has(variant))groups.get(slot).set(variant,{variant,label:record.label,records:[]});
@@ -67,7 +67,10 @@ export function createCustomizer(model){
   }
   function apply(input){
     state=normalize(input);
-    const selected=tagged.filter(r=>r.always||r.slot==='body'||r.slot==='mouth'||(r.slot==='acc'?state.accessories.includes(r.variant):state.slots[r.slot]===r.variant));
+    const hatSelected=state.accessories.some(x=>HATS.has(x));
+    const fallback=groups.get('hair')?.get(state.slots.hair)?.records.find(r=>r.hatFallback)?.hatFallback;
+    const visibleHair=hatSelected&&groups.get('hair')?.has(fallback)?fallback:state.slots.hair;
+    const selected=tagged.filter(r=>r.always||r.slot==='body'||r.slot==='mouth'||(r.slot==='acc'?state.accessories.includes(r.variant):(r.slot==='hair'?visibleHair:state.slots[r.slot])===r.variant));
     const hiddenBody=new Set(selected.flatMap(r=>r.hides));
     for(const r of tagged)r.object.visible=selected.includes(r)&&!(r.slot==='body'&&hiddenBody.has(r.variant));
     for(const [name,material] of materials)for(const item of material.items)item.color.set(state.colors[name]);
@@ -100,6 +103,7 @@ export function createCustomizer(model){
         const row=section(label),buttons=element('div',null,'mk-options');row.append(buttons);
         if(OPTIONAL.has(slot))buttons.append(choice(slot==='hair'?'Bald':'None',state.slots[slot]===null,()=>{const next=snapshot();next.slots[slot]=null;apply(next);}));
         for(const variant of variants.values())buttons.append(choice(variant.label,state.slots[slot]===variant.variant,()=>{const next=snapshot();next.slots[slot]=variant.variant;apply(next);}));
+        if(slot==='hair'&&variants.get(state.slots.hair)?.records.some(r=>r.hatFallback)&&state.accessories.some(x=>HATS.has(x)))row.append(element('p','V9 hair is used under hats for this experiment.'));
       }
       if(groups.has('acc')){
         const row=section('Accessories'),buttons=element('div',null,'mk-options');row.append(buttons);
