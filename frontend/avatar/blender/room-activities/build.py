@@ -46,10 +46,10 @@ def pose(activity,t):
  knee=bump(.6,.14)if activity=='Sleep'else 0
  typing=(1-bump(.62,.11))*(1-stretch)if activity=='DeskWork'else 0
  # Upright body directions. Sleep whole-rig orientation is applied last.
- lean=(-.04+.24*stretch if activity=='DeskWork' else .28+laugh*(.14+.08*S(16)) if activity=='LoungePhone' else -.22*hunch)
+ lean=(-.04+.24*stretch if activity=='DeskWork' else .42-laugh*(.12+.05*S(16)) if activity=='LoungePhone' else -.22*hunch)
  direction('spine',(0,lean,1));direction('chest',(0,lean,1))
  if activity=='Sleep':direction('spine',(0,-.10,1));direction('chest',(0,-.16,1));direction('neck',(0,-.10,1));direction('head',(0,-.06,1))
- elif activity=='LoungePhone':direction('neck',(0,-.16+.22*laugh,1));direction('head',(0,-.16+.22*laugh,1))
+ elif activity=='LoungePhone':direction('neck',(0,-.04+.16*laugh,1));direction('head',(0,-.22+.30*laugh,1))
  elif activity=='DeskWork':direction('head',(0,-.12+.30*stretch,1))
  for side,s in [('L',1),('R',-1)]:
   if activity=='Sleep':
@@ -63,18 +63,20 @@ def pose(activity,t):
     direction('thigh.R',mix((-.02,-.86,-.51),(-.02,-.98,-.18),k));direction('shin.R',mix((0,.30,-.95),(0,.62,-.78),k))
     direction('upper_arm.R',(-.10,-.55,-.83));direction('forearm.R',(.05,-.97,-.22));direction('hand.R',(.05,-.9,-.42))
    direction('foot.'+side,(0,-1,-.25))
+  elif activity=='LoungePhone':
+   # Lounging: reclined on the backrest, right leg stretched along the seat, left knee up.
+   if side=='L':direction('thigh.L',(.16,-.72,.68));direction('shin.L',(-.02,-.58,-.81));direction('foot.L',(.05,-1,-.08))
+   else:direction('thigh.R',(-.12,-1,.02));direction('shin.R',(.02,-1,-.07));direction('foot.R',(-.10,-.45,.89))
+   direction('upper_arm.'+side,(s*.10,-.42,-.90));direction('forearm.'+side,(-s*.56,-.68,.46));direction('hand.'+side,(-s*.40,-.50,.76))
   else:
    spread=.10 if activity=='ToiletSit' else .03
-   kick=.26*(.5+.5*S(6))if(activity=='LoungePhone'and side=='L')else 0
-   direction('thigh.'+side,(s*spread,-1,-.015));direction('shin.'+side,(s*.025,.04-kick,-1));direction('foot.'+side,(0,-1,-.20))
+   direction('thigh.'+side,(s*spread,-1,-.015));direction('shin.'+side,(s*.025,.04,-1));direction('foot.'+side,(0,-1,-.20))
    if activity=='DeskWork':
     tap=.43+.17*typing*(S(12)if side=='L'else S(12,.5))
     direction('upper_arm.'+side,mix((s*.16,-.40,-.90),(s*.45,.10,.90),stretch));direction('forearm.'+side,mix((-s*.34,-1,tap),(-s*.85,.15,.35),stretch));direction('hand.'+side,mix((0,-1,-.10),(-s*.6,.2,.2),stretch))
-   elif activity=='LoungePhone':
-    direction('upper_arm.'+side,(s*.02,-.32,-1));direction('forearm.'+side,(-s*.46,-.76,.42));direction('hand.'+side,(-s*.30,-.85,.45))
    else:
     direction('upper_arm.'+side,(s*.08,-.35,-.94));direction('forearm.'+side,(-s*.18,-.9,-.6));direction('hand.'+side,(0,-1,-.12))
-  direction('fingers.'+side,(-s*.35,-.82,.12)if activity=='LoungePhone'else(0,-1,-.06)if activity=='DeskWork'else(0,-.1,-1))
+  direction('fingers.'+side,(-s*.60,-.45,.66)if activity=='LoungePhone'else(0,-1,-.06)if activity=='DeskWork'else(0,-.1,-1))
  motion(activity,t)
  if activity=='Sleep':rig.pose.bones['root'].rotation_quaternion=SLEEP_ROOT
  bpy.context.view_layer.update()
@@ -115,8 +117,8 @@ def motion(activity,t):
   rot('spine',Z,.045*S(1));rot('chest',X,.022*S(4)+.07*S(16)*laugh)
   rot('head',Z,.11*S(1,.1));rot('head',X,.05*S(2)+.09*S(16,.1)*laugh)
   rot('fingertips.R',X,.06+.40*up(S(8)));rot('fingers.R',X,.05*S(8,.1))
-  rot('upper_arm.L',X,.30*bump(.28,.08));rot('forearm.L',X,.45*bump(.28,.08))
-  rot('foot.L',X,.18*S(6,.4))
+  rot('upper_arm.L',X,.18*bump(.28,.07));rot('forearm.L',X,.28*bump(.28,.07))
+  rot('thigh.L',Z,.09*S(2,.3));rot('foot.R',X,.22*S(6,.4))
  elif activity=='ToiletSit':
   tap=bump(.22,.17)
   rot('spine',X,.06*S(2));rot('chest',X,.02*S(4))
