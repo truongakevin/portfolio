@@ -1,4 +1,4 @@
-"""Selected Mini Kevin room rig, five lively activity loops in actual bone basis."""
+"""Selected Mini Kevin room rig, six lively activity loops in actual bone basis."""
 import bpy,math,json,hashlib
 from pathlib import Path
 from mathutils import Vector,Matrix,Quaternion
@@ -21,7 +21,8 @@ for o in bpy.data.objects:
   if o.data.shape_keys.animation_data:o.data.shape_keys.animation_data_clear()
   for k in o.data.shape_keys.key_blocks:k.value=0
 scene=bpy.context.scene;scene.render.fps=24
-DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8}
+DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8,'BrushTeeth':8}
+MOUTH=None
 rest={b.name:b.matrix_local.to_quaternion()for b in rig.data.bones}
 rest_direction={b.name:(b.tail_local-b.head_local).normalized()for b in rig.data.bones}
 def direction(name,v):
@@ -34,6 +35,7 @@ def reset():
  bpy.context.view_layer.update()
 def pose(activity,t):
  reset()
+ if activity=='BrushTeeth':return brush_pose(t)
  # Big readable beats are driven through world directions (Blender: +Z up, -Y front),
  # so they cannot bend the wrong way. All terms loop seamlessly over t in [0,1].
  S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
@@ -88,6 +90,33 @@ def pose(activity,t):
  if activity=='Sleep':rig.pose.bones['root'].rotation_quaternion=SLEEP_ROOT
  bpy.context.view_layer.update()
 X,Y,Z=(1,0,0),(0,1,0),(0,0,1)
+def mouth_rest():
+ o=next(o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('mouth'))
+ pts=[o.matrix_world@v.co for v in o.data.vertices]
+ return sum(pts,Vector())/len(pts)
+def reach(side,wrist,pole,hand_dir):
+ # Two-bone IK: place the wrist on a target, elbow bent toward the pole.
+ up=rig.pose.bones['upper_arm.'+side];a=up.bone.length;b=rig.pose.bones['forearm.'+side].bone.length
+ shoulder=up.head.copy();d=Vector(wrist)-shoulder;n=max(abs(a-b)+1e-4,min(d.length,a+b-1e-4));d.normalize()
+ along=(a*a-b*b+n*n)/(2*n);out=math.sqrt(max(0,a*a-along*along))
+ p=Vector(pole);p=(p-d*p.dot(d)).normalized();elbow=shoulder+d*along+p*out
+ direction('upper_arm.'+side,elbow-shoulder);direction('forearm.'+side,shoulder+d*n-elbow);direction('hand.'+side,hand_dir)
+def brush_pose(t):
+ """Standing on a step stool at the vanity: scrub, glance side to side, lean in to spit."""
+ S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
+ d=((t-.84+.5)%1)-.5;spit=math.exp(-(d/.055)**2)
+ lean=-.05-.30*spit
+ direction('spine',(0,lean,1));direction('chest',(0,lean,1));direction('neck',(0,lean-.04*S(2),1))
+ direction('head',(.07*S(1)*(1-spit),lean-.05,1))
+ for side,s in [('L',1),('R',-1)]:
+  direction('thigh.'+side,(s*.03,0,-1));direction('shin.'+side,(0,0,-1))
+ head=rig.pose.bones['head'];mouth=head.matrix@head.bone.matrix_local.inverted()@MOUTH
+ scrub=.022*S(16)*(1-spit)
+ wrist=mouth+Vector((-.085+scrub,-.025,-.075-.07*spit))
+ reach('R',wrist,(-1,.1,-.6),(.62,-.15,.55))
+ reach('L',(.15,-.14-.03*spit,.455),(1,.35,-.4),(-.1,-1,-.2))
+ direction('fingers.R',(.55,-.5,.1));direction('fingers.L',(0,-1,-.35))
+ rot('foot.L',X,.16*max(0.,S(8))*math.exp(-(((t-.35+.5)%1-.5)/.12)**2))
 def side_root(sign):
  r0=rig.data.bones['root'].matrix_local.to_quaternion();l0=Quaternion((1,0,0),-math.pi/2)
  w0=r0@l0@r0.inverted();long=w0@Vector((0,0,1))
@@ -146,6 +175,7 @@ def motion(activity,t):
   rot('upper_arm.R',Z,.22*bump(.35,.06));rot('forearm.R',X,.25*bump(.35,.06))
   rot('hand.L',X,.25*bump(.78,.04))
 
+MOUTH=mouth_rest()
 choose_sleep_root()
 metadata={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'units':'meters in authored GLB; integration scales uniformly to room','axes':{'up':'+Y','standing_front':'+Z','sleep_head_toward':'-Z','sleep_face':'+Y'},'activities':{}}
 for name,duration in DURATIONS.items():
@@ -161,7 +191,7 @@ for name,duration in DURATIONS.items():
   ev=o.evaluated_get(dg);me=ev.to_mesh();points.extend(ev.matrix_world@v.co for v in me.vertices);ev.to_mesh_clear()
  def gl(v):return [v.x,v.z,-v.y]
  bounds={'min':[min(gl(v)[i]for v in points)for i in range(3)],'max':[max(gl(v)[i]for v in points)for i in range(3)]}
- seat=[0,.235,0]if name!='Sleep'else[0,-.080,-.36]
+ seat=[0,0,0]if name=='BrushTeeth'else[0,.235,0]if name!='Sleep'else[0,-.080,-.36]
  metadata['activities'][name]={'duration':duration,'contactAnchor':seat,'contact':'seat center under hips'if name!='Sleep'else'mattress body-back contact, longitudinal center','bounds':bounds,'hands':{side:gl(rig.pose.bones['hand.'+side].head)for side in ['L','R']}}
 rig.animation_data.action=None
 for tr in rig.animation_data.nla_tracks:tr.mute=False
