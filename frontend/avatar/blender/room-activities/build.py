@@ -1,4 +1,4 @@
-"""Selected Mini Kevin room rig, four lively activity loops in actual bone basis."""
+"""Selected Mini Kevin room rig, five lively activity loops in actual bone basis."""
 import bpy,math,json,hashlib
 from pathlib import Path
 from mathutils import Vector,Matrix,Quaternion
@@ -21,7 +21,7 @@ for o in bpy.data.objects:
   if o.data.shape_keys.animation_data:o.data.shape_keys.animation_data_clear()
   for k in o.data.shape_keys.key_blocks:k.value=0
 scene=bpy.context.scene;scene.render.fps=24
-DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8}
+DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8}
 rest={b.name:b.matrix_local.to_quaternion()for b in rig.data.bones}
 rest_direction={b.name:(b.tail_local-b.head_local).normalized()for b in rig.data.bones}
 def direction(name,v):
@@ -45,12 +45,14 @@ def pose(activity,t):
  hunch=bump(.30,.12)if activity=='ToiletSit'else 0
  knee=bump(.6,.14)if activity=='Sleep'else 0
  typing=(1-bump(.62,.11))*(1-stretch)if activity=='DeskWork'else 0
+ chuckle=bump(.70,.06)if activity=='CouchTV'else 0
  # Upright body directions. Sleep whole-rig orientation is applied last.
- lean=(-.04+.24*stretch if activity=='DeskWork' else .42-laugh*(.12+.05*S(16)) if activity=='LoungePhone' else -.22*hunch)
+ lean=(-.04+.24*stretch if activity=='DeskWork' else .42-laugh*(.12+.05*S(16)) if activity=='LoungePhone' else .36-chuckle*(.14+.05*S(16)) if activity=='CouchTV' else -.22*hunch)
  direction('spine',(0,lean,1));direction('chest',(0,lean,1))
  if activity=='Sleep':direction('spine',(0,-.10,1));direction('chest',(0,-.16,1));direction('neck',(0,-.10,1));direction('head',(0,-.06,1))
  elif activity=='LoungePhone':direction('neck',(0,-.04+.16*laugh,1));direction('head',(0,-.22+.30*laugh,1))
  elif activity=='DeskWork':direction('head',(0,-.12+.30*stretch,1))
+ if activity=='CouchTV':direction('neck',(0,.02,1));direction('head',(0,-.08+.20*chuckle,1))
  for side,s in [('L',1),('R',-1)]:
   if activity=='Sleep':
    # Side sleeper (left side down, applied by the root rotation): knees drawn up and
@@ -68,6 +70,11 @@ def pose(activity,t):
    if side=='L':direction('thigh.L',(.16,-.72,.68));direction('shin.L',(-.02,-.58,-.81));direction('foot.L',(.05,-1,-.08))
    else:direction('thigh.R',(-.12,-1,.02));direction('shin.R',(.02,-1,-.07));direction('foot.R',(-.10,-.45,.89))
    direction('upper_arm.'+side,(s*.10,-.42,-.90));direction('forearm.'+side,(-s*.56,-.68,.46));direction('hand.'+side,(-s*.40,-.50,.76))
+  elif activity=='CouchTV':
+   # Sunk into the couch watching TV: legs out with ankles together, remote in the right hand.
+   direction('thigh.'+side,(s*.16,-1,.03));direction('shin.'+side,(-s*.09,-1,-.07));direction('foot.'+side,(s*.12,-.45,.89))
+   if side=='L':direction('upper_arm.L',(.42,.02,-.90));direction('forearm.L',(.30,-.62,-.72));direction('hand.L',(.05,-.9,-.42))
+   else:direction('upper_arm.R',(-.14,-.36,-.92));direction('forearm.R',(.22,-.94,.24));direction('hand.R',(.12,-.98,.10))
   else:
    spread=.10 if activity=='ToiletSit' else .03
    direction('thigh.'+side,(s*spread,-1,-.015));direction('shin.'+side,(s*.025,.04,-1));direction('foot.'+side,(0,-1,-.20))
@@ -119,6 +126,13 @@ def motion(activity,t):
   rot('fingertips.R',X,.06+.40*up(S(8)));rot('fingers.R',X,.05*S(8,.1))
   rot('upper_arm.L',X,.18*bump(.28,.07));rot('forearm.L',X,.28*bump(.28,.07))
   rot('thigh.L',Z,.09*S(2,.3));rot('foot.R',X,.22*S(6,.4))
+ elif activity=='CouchTV':
+  chuckle=bump(.70,.05);click=bump(.30,.035)+bump(.40,.035)
+  rot('spine',Z,.03*S(1));rot('chest',X,.025*S(4)+.07*S(16)*chuckle)
+  rot('head',Z,.12*S(1,.2));rot('head',Y,.16*bump(.12,.09));rot('head',X,.03*S(2)+.08*S(16,.1)*chuckle)
+  rot('forearm.R',X,.16*bump(.35,.09));rot('hand.R',X,.28*click)
+  rot('foot.L',X,.20*S(4));rot('foot.R',X,.20*S(4,.5))
+  rot('fingers.L',X,.45*max(0.,S(12))*bump(.88,.07))
  elif activity=='ToiletSit':
   tap=bump(.22,.17)
   rot('spine',X,.06*S(2));rot('chest',X,.02*S(4))
