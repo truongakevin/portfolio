@@ -158,6 +158,9 @@ def toilet_pose(t):
  # Phone hold: the same arm directions as the lounge chair, so the phone sits the same way.
  for side,s in [('L',1),('R',-1)]:
   direction('upper_arm.'+side,(s*.10,-.42,-.90));direction('forearm.'+side,(-s*.56,-.68,.46));direction('hand.'+side,(-s*.40,-.50,.76))
+  # Elbows out: same wrist and hand, so the phone stays put, with the elbow swung sideways.
+  wrist=rig.pose.bones['forearm.'+side].tail.copy()
+  reach(side,wrist,(s,.15,-.15),(-s*.40,-.50,.76))
   direction('fingers.'+side,(-s*.60,-.45,.66))
  rot('fingertips.R',X,.06+.40*max(0.,S(14))*(1-laugh));rot('fingers.R',X,.05*S(14,.1))
  if paper<1e-6:return
