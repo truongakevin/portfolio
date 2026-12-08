@@ -75,7 +75,7 @@ def pose(activity,t):
    # Lounging: reclined on the backrest, right leg stretched along the seat, left knee up.
    if side=='L':direction('thigh.L',(.16,-.72,.68));direction('shin.L',(-.02,-.58,-.81));direction('foot.L',(.05,-1,-.08))
    else:direction('thigh.R',(-.12,-1,.02));direction('shin.R',(.02,-1,-.07));direction('foot.R',(-.10,-.45,.89))
-   direction('upper_arm.'+side,(s*.10,-.42,-.90));direction('forearm.'+side,(-s*.56,-.68,.46));direction('hand.'+side,(-s*.40,-.50,.76))
+   direction('upper_arm.'+side,(s*.16,-.20,-.97));direction('forearm.'+side,(-s*.50,-.86,-.06));direction('hand.'+side,(-s*.42,-.88,.20))
   elif activity=='CouchTV':
    # Sunk into the couch watching TV: legs out with ankles together, remote in the right hand.
    direction('thigh.'+side,(s*.16,-1,.03));direction('shin.'+side,(-s*.09,-1,-.07));direction('foot.'+side,(s*.12,-.45,.89))
@@ -89,7 +89,7 @@ def pose(activity,t):
     direction('upper_arm.'+side,mix((s*.16,-.40,-.90),(s*.45,.10,.90),stretch));direction('forearm.'+side,mix((-s*.34,-1,tap),(-s*.85,.15,.35),stretch));direction('hand.'+side,mix((0,-1,-.10),(-s*.6,.2,.2),stretch))
    else:
     direction('upper_arm.'+side,(s*.08,-.35,-.94));direction('forearm.'+side,(-s*.18,-.9,-.6));direction('hand.'+side,(0,-1,-.12))
-  direction('fingers.'+side,(-s*.60,-.45,.66)if activity=='LoungePhone'else(0,-1,-.06)if activity=='DeskWork'else(0,-.1,-1))
+  direction('fingers.'+side,(-s*.62,-.70,.35)if activity=='LoungePhone'else(0,-1,-.06)if activity=='DeskWork'else(0,-.1,-1))
  motion(activity,t)
  if activity=='Sleep':rig.pose.bones['root'].rotation_quaternion=SLEEP_ROOT
  bpy.context.view_layer.update()
@@ -157,8 +157,8 @@ def toilet_pose(t):
  arms=[bone+'.'+side for side in 'LR' for bone in ('upper_arm','forearm','hand','fingers')]
  # Phone hold: the same arm directions as the lounge chair, so the phone sits the same way.
  for side,s in [('L',1),('R',-1)]:
-  direction('upper_arm.'+side,(s*.10,-.42,-.90));direction('forearm.'+side,(-s*.56,-.68,.46));direction('hand.'+side,(-s*.40,-.50,.76))
-  direction('fingers.'+side,(-s*.60,-.45,.66))
+  direction('upper_arm.'+side,(s*.16,-.20,-.97));direction('forearm.'+side,(-s*.50,-.86,-.06));direction('hand.'+side,(-s*.42,-.88,.20))
+  direction('fingers.'+side,(-s*.62,-.70,.35))
  rot('fingertips.R',X,.06+.40*max(0.,S(14))*(1-laugh));rot('fingers.R',X,.05*S(14,.1))
  if paper<1e-6:return
  phone={n:rig.pose.bones[n].rotation_quaternion.copy()for n in arms}
