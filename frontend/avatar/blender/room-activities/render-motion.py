@@ -16,7 +16,7 @@ scene.render.resolution_x = 420; scene.render.resolution_y = 420; scene.render.f
 scene.render.image_settings.file_format = 'PNG'
 cam_data = bpy.data.cameras.new('C'); cam_data.type = 'ORTHO'
 cam = bpy.data.objects.new('C', cam_data); scene.collection.objects.link(cam); scene.camera = cam
-DUR = {'Sleep': 10, 'DeskWork': 8, 'LoungePhone': 8, 'ToiletSit': 8, 'CouchTV': 8, 'BrushTeeth': 8, 'Shower': 8}
+DUR = {'Sleep': 10, 'DeskWork': 8, 'LoungePhone': 8, 'ToiletSit': 12, 'CouchTV': 8, 'BrushTeeth': 8, 'Shower': 8}
 PHASES = {'DeskWork': [0, .1, .3, .62, .8, .86], 'LoungePhone': [0, .15, .28, .55, .57, .8],
           'ToiletSit': [0, .22, .3, .45, .58, .7], 'Sleep': [0, .25, .35, .6, .78, .9],
           'CouchTV': [0, .12, .3, .4, .7, .88],

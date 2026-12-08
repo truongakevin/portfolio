@@ -5,14 +5,18 @@ P=Path('/tmp/room-avatar-activities/room-avatar.glb');raw=P.read_bytes();n=struc
 def acc(vals):
  b.extend(b'\0'*(-len(b)%4));off=len(b);b.extend(struct.pack('<'+'f'*len(vals),*vals));vi=len(d['bufferViews']);d['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':len(vals)*4});ai=len(d['accessors']);d['accessors'].append({'bufferView':vi,'componentType':5126,'count':len(vals),'type':'SCALAR','min':[min(vals)],'max':[max(vals)]});return ai
 for a in d['animations']:
- duration={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8,'BrushTeeth':8,'Shower':8}[a['name']];weights=[0.]*count
+ duration={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':12,'CouchTV':8,'BrushTeeth':8,'Shower':8}[a['name']];weights=[0.]*count
  bi=names.index('Blink')
  if a['name'] in ('Sleep','Shower'):
   weights[bi]=1;times=[0,duration];frames=weights*2
+ elif a['name']=='ToiletSit':
+  times=[];frames=[]
+  for at,v in [(0,0),(1.9,0),(1.96,1),(2.05,0),(3.7,0),(3.9,1),(7.6,1),(7.9,0),(10.2,0),(10.26,1),(10.35,0),(12,0)]:
+   w=[0.]*count;w[bi]=v;times.append(float(at));frames+=w
  else:
   # Occasional quick blinks (about 0.15 s each), at loop-safe times.
   times=[0.];frames=list(weights)
-  for c in {'DeskWork':[1.4,4.9,5.3],'LoungePhone':[2.2,6.1],'ToiletSit':[1.1,3.6,6.8],'CouchTV':[1.8,4.4,7.0],'BrushTeeth':[1.3,3.9,5.6]}[a['name']]:
+  for c in {'DeskWork':[1.4,4.9,5.3],'LoungePhone':[2.2,6.1],'CouchTV':[1.8,4.4,7.0],'BrushTeeth':[1.3,3.9,5.6]}[a['name']]:
    for dt,v in [(-.06,0),(0,1),(.09,0)]:
     w=[0.]*count;w[bi]=v;times.append(c+dt);frames+=w
   times.append(float(duration));frames+=list(weights)

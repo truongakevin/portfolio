@@ -23,7 +23,7 @@ for o in bpy.data.objects:
   if o.data.shape_keys.animation_data:o.data.shape_keys.animation_data_clear()
   for k in o.data.shape_keys.key_blocks:k.value=0
 scene=bpy.context.scene;scene.render.fps=24
-DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8,'BrushTeeth':8,'Shower':8}
+DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':12,'CouchTV':8,'BrushTeeth':8,'Shower':8}
 MOUTH=None
 rest={b.name:b.matrix_local.to_quaternion()for b in rig.data.bones}
 rest_direction={b.name:(b.tail_local-b.head_local).normalized()for b in rig.data.bones}
@@ -39,6 +39,7 @@ def pose(activity,t):
  reset()
  if activity=='BrushTeeth':return brush_pose(t)
  if activity=='Shower':return shower_pose(t)
+ if activity=='ToiletSit':return toilet_pose(t)
  # Big readable beats are driven through world directions (Blender: +Z up, -Y front),
  # so they cannot bend the wrong way. All terms loop seamlessly over t in [0,1].
  S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
@@ -54,7 +55,7 @@ def pose(activity,t):
  # Upright body directions. Sleep whole-rig orientation is applied last.
  lean=(-.04+.24*stretch if activity=='DeskWork' else .42-laugh*(.12+.05*S(16)) if activity=='LoungePhone' else .36-chuckle*(.14+.05*S(16)) if activity=='CouchTV' else -.22*hunch)
  direction('spine',(0,lean,1));direction('chest',(0,lean,1))
- if activity=='Sleep':direction('spine',(0,-.10,1));direction('chest',(0,-.16,1));direction('neck',(0,-.10,1));direction('head',(0,-.06,1))
+ if activity=='Sleep':direction('spine',(-.05,-.10,1));direction('chest',(-.12,-.16,1));direction('neck',(-.34,-.10,1));direction('head',(-.20,-.06,1))
  elif activity=='LoungePhone':direction('neck',(0,-.04+.16*laugh,1));direction('head',(0,-.22+.30*laugh,1))
  elif activity=='DeskWork':direction('head',(0,-.12+.30*stretch,1))
  if activity=='CouchTV':direction('neck',(0,.02,1));direction('head',(0,-.08+.20*chuckle,1))
@@ -135,6 +136,83 @@ def shower_pose(t):
   hand=Vector((-s*.25,-.15,1))*lather+Vector((-s*.7,-.3,.4))*rinse+Vector((-s*.8,-.3,.15))*wash
   reach(side,wrist,(s,.25,-.55),hand,aim)
   aim('fingers.'+side,Vector((-s*.5,-.2,.8))*lather+Vector((-s*.8,-.3,0))*(1-lather))
+def toilet_pose(t):
+ """Think with chin in hand, strain, sag back in relief, then pull some toilet paper."""
+ S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
+ def window(a,b,e=.09):
+  step=lambda v:0 if v<=0 else 1 if v>=1 else v*v*(3-2*v)
+  return max(step((x-a)/e+.5)*step((b-x)/e+.5)for x in (t-1,t,t+1))
+ strain=window(.30,.50);relief=window(.50,.67);paper=window(.67,.93,.08);think=max(0,1-strain-relief-paper)
+ shake=S(48)*strain
+ lean=-.26*think-.40*strain+.24*relief-.14*paper
+ direction('spine',(.012*shake,lean*.8,1));direction('chest',(.02*shake,lean,1))
+ direction('neck',(0,lean*.7+.18*relief,1))
+ tilt=.16*think*S(2,.1)+.12*paper
+ direction('head',(tilt,-.20*think-.38*strain+.42*relief-.30*paper,1))
+ for side,s in [('L',1),('R',-1)]:
+  tap=max(0,S(14,0 if side=='L' else .5))*think
+  swing=S(5,0 if side=='L' else .5)*relief
+  direction('thigh.'+side,(s*(.10+.05*relief),-1,-.015+.10*strain))
+  direction('shin.'+side,(s*.025,.04+.22*strain-.30*swing,-1))
+  direction('foot.'+side,(s*.05,-1,-.20+.28*tap+.25*strain))
+ head=rig.pose.bones['head'];chin=head.matrix@head.bone.matrix_local.inverted()@MOUTH
+ pull=.5-.5*math.cos(2*math.pi*max(0,min(1,(t-.72)/.18))*2)
+ for side,s in [('L',1),('R',-1)]:
+  knee=Vector((s*.085,-.15,.355))
+  fist=Vector((s*(.055+.006*shake),-.165,.385+.006*shake))
+  loose=Vector((s*.19,-.02,.33))
+  if side=='R':
+   rest=chin+Vector((-.055,-.012,-.07+.006*S(6)));rest_hand=(.60,-.12,.55)
+   sheet=Vector((-.015-.12*pull,-.185,.43-.05*pull));pole=(-1,.15,-.6)
+  else:
+   rest=knee;rest_hand=(-.25,-.8,-.35)
+   sheet=Vector((.085,-.17,.43));pole=(1,.2,-.5)
+  wrist=rest*think+fist*strain+loose*relief+sheet*paper
+  hand=Vector(rest_hand)*think+Vector((-s*.5,-.8,.1))*strain+Vector((s*.1,-.2,-1))*relief+Vector((-s*.65,-.65,.1))*paper
+  reach(side,wrist,pole,hand,aim)
+  aim('fingers.'+side,Vector((-s*.2,-.5,-.8))*(1-paper)+Vector((-s*.7,-.6,-.1))*paper)
+def make_blanket():
+ """A blanket draped over the sleeping pose: the envelope of the body across the whole loop,
+ resting just above the puffy duvet (model y -0.137), open above the shoulders."""
+ x0,x1,z0,z1,nx,nz=-.40,.46,-.47,.33,45,43;bed=-.137
+ raw=[[bed]*nz for _ in range(nx)]
+ skip=('body_head','body_neck','hair','eyes','mouth','pants_shorts','body_torso','body_upperarms','body_thighs','body_shins','body_feet')
+ dx,dz=(x1-x0)/(nx-1),(z1-z0)/(nz-1)
+ for k in range(20):
+  pose('Sleep',k/20);dg=bpy.context.evaluated_depsgraph_get()
+  for o in bpy.data.objects:
+   if o.type!='MESH' or o.name.startswith(skip) or o.name.startswith('Icosphere'):continue
+   ev=o.evaluated_get(dg);me=ev.to_mesh()
+   for v in me.vertices:
+    w=ev.matrix_world@v.co;x,y,z=w.x,w.z,-w.y
+    i,j=round((x-x0)/dx),round((z-z0)/dz)
+    for a in range(i-2,i+3):
+     for b in range(j-2,j+3):
+      if 0<=a<nx and 0<=b<nz:raw[a][b]=max(raw[a][b],y)
+   ev.to_mesh_clear()
+ soft=[row[:] for row in raw]
+ for _ in range(10):
+  soft=[[max(raw[i][j],sum(soft[min(nx-1,max(0,i+a))][min(nz-1,max(0,j+b))]for a in (-1,0,1)for b in (-1,0,1))/9)for j in range(nz)]for i in range(nx)]
+ verts=[];faces=[];band=[]
+ smooth=lambda v:0 if v<=0 else 1 if v>=1 else v*v*(3-2*v)
+ for i in range(nx):
+  for j in range(nz):
+   x,z=x0+i*dx,z0+j*dz
+   edge=smooth(min(x-x0,x1-x)/.09)*smooth(min((z-z0)/.025,(z1-z)/.07))
+   fold=.005*math.sin(x*31+z*9)*math.sin(z*23)+(.012 if z-z0<.075 else 0)
+   y=bed-.012+(soft[i][j]+.016+fold-bed+.012)*max(edge,.04 if soft[i][j]<=bed+.001 else min(1,edge*3))
+   verts.append((x,-z,y))
+ for i in range(nx-1):
+  for j in range(nz-1):
+   a=i*nz+j;faces.append((a,a+1,a+nz+1,a+nz));band.append(1 if j*dz<.075 else 0)
+ mesh=bpy.data.meshes.new('sleep_blanket');mesh.from_pydata(verts,[],faces);mesh.update()
+ for name,color in [('blanket',(.105,.150,.255,1)),('blanket_fold',(.66,.63,.57,1))]:
+  m=bpy.data.materials.new(name);m.use_nodes=True;bsdf=m.node_tree.nodes['Principled BSDF']
+  bsdf.inputs['Base Color'].default_value=color;bsdf.inputs['Roughness'].default_value=.95;m.diffuse_color=color;m.use_backface_culling=False
+  mesh.materials.append(m)
+ for p,k in zip(mesh.polygons,band):p.material_index=k;p.use_smooth=True
+ o=bpy.data.objects.new('sleep_blanket',mesh);bpy.context.scene.collection.objects.link(o)
+ reset()
 def brush_pose(t):
  """Standing on a step stool at the vanity: scrub, glance side to side, lean in to spit."""
  S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
@@ -196,13 +274,6 @@ def motion(activity,t):
   rot('forearm.R',X,.16*bump(.35,.09));rot('hand.R',X,.28*click)
   rot('foot.L',X,.20*S(4));rot('foot.R',X,.20*S(4,.5))
   rot('fingers.L',X,.45*max(0.,S(12))*bump(.88,.07))
- elif activity=='ToiletSit':
-  tap=bump(.22,.17)
-  rot('spine',X,.06*S(2));rot('chest',X,.02*S(4))
-  rot('head',Y,.55*bump(.45,.07)-.55*bump(.70,.07));rot('head',X,.05*S(2,.2))
-  rot('foot.L',X,.30*up(S(8))*tap);rot('foot.R',X,.30*up(S(8,.5))*tap)
-  for s,ph in [('L',0),('R',.25)]:rot('fingers.'+s,X,.40*up(S(16,ph))*bump(.86,.07))
-  rot('upper_arm.R',X,.25*bump(.58,.06));rot('forearm.R',X,.45*bump(.58,.06))
  elif activity=='Sleep':
   rot('chest',X,.065*S(4));rot('spine',X,.03*S(4,.1))
   rot('head',Z,.06*S(1));rot('head',X,.04*S(4,.2))
@@ -215,7 +286,7 @@ metadata={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'units
 for name,duration in DURATIONS.items():
  action=bpy.data.actions.new(name);rig.animation_data.action=action
  frames=int(duration*24);previous={}
- for frame in range(0,frames+1,1 if name in ('BrushTeeth','Shower') else 2):
+ for frame in range(0,frames+1,1 if name in ('BrushTeeth','Shower','ToiletSit') else 2):
   rig.animation_data.action=None;scene.frame_set(frame);pose(name,frame/frames)
   # q and -q are the same rotation, but interpolating across a sign flip swings the limb
   # through a wrong orientation for a frame. Keep each key in the previous key's hemisphere.
@@ -236,6 +307,7 @@ for name,duration in DURATIONS.items():
  seat=[0,0,0]if name in ('BrushTeeth','Shower')else[0,.235,0]if name!='Sleep'else[0,-.080,-.36]
  metadata['activities'][name]={'duration':duration,'contactAnchor':seat,'contact':'seat center under hips'if name!='Sleep'else'mattress body-back contact, longitudinal center','bounds':bounds,'hands':{side:gl(rig.pose.bones['hand.'+side].head)for side in ['L','R']}}
 rig.animation_data.action=None
+make_blanket()
 for tr in rig.animation_data.nla_tracks:tr.mute=False
 # Body remains canonical selected appearance, separate phone attachment is integration-owned.
 rig['room_activity_rig']=True

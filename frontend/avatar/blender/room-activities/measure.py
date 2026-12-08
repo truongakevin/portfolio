@@ -6,7 +6,7 @@ for tr in rig.animation_data.nla_tracks:tr.mute=True
 scene=bpy.context.scene;scene.render.fps=24
 report={'modelSha256':hashlib.sha256((OUT/'room-avatar.glb').read_bytes()).hexdigest(),'bytes':(OUT/'room-avatar.glb').stat().st_size,'standingHeight':.98,'axes':{'up':'+Y','front':'+Z','sleepHeadToward':'-Z','sleepFace':'+Y'},'sleepClipContainsLyingRotation':True,'activities':{}}
 def gl(v):return [v.x,v.z,-v.y]
-for name,duration in [('Sleep',10),('DeskWork',8),('LoungePhone',8),('ToiletSit',8),('CouchTV',8),('BrushTeeth',8),('Shower',8)]:
+for name,duration in [('Sleep',10),('DeskWork',8),('LoungePhone',8),('ToiletSit',12),('CouchTV',8),('BrushTeeth',8),('Shower',8)]:
  action=next(a for a in bpy.data.actions if a.name.startswith(name+'_MK_Rig'));rig.animation_data.action=action;samples=[]
  for t in [0,.25,.5,.75,1]:
   scene.frame_set(round(t*duration*24));bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();points=[]
