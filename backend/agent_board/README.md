@@ -126,3 +126,30 @@ original Layered locks and V9default. Newclosedroundedlocks and selectiveface
 fragment cleanup are documented in hair-lab/{layered-volume,layered-seams}.
 The hair-overlaypage opens Volume locks and links front/three beforeafter and
 five-angle evidence. FullpublicGLB readbackhash matches the publishedsource.
+
+## Consolidated public avatar
+
+The canonical app is now https://kevinatruong.com/avatar/. Exactroot renders
+/studio/{AVATAR_CLAUDE_CODEX_PROJECT}/ with canonicalUI flags. The same working
+manifest and immutable assets are reused, without a second modelstore. New
+`deployment/nginx/avatar-main.conf.template` owns canonicalroutes, including
+historyaliases to the independent Claude/OriginalCodex projects, comparison
+aliases and staticreferencegallery. Uploads retain existing scopedtokenauth.
+
+Releaseavatar-consolidated-2 is live. Topviews are Avatar,Compare,References,
+History. Original routes remain compatible. Unsaved canonicalcurrentlook starts
+Volume locks; existing savedworkingdefaults takeprecedence. ManualLoad supports
+legacySave. Per-source look/camera/animation state is restored, includingrapid
+history-return races. /avatar/compare/original/ preservesold staticbody studies.
+
+Verification:30backendtests,5looktests,5customizertests, actual all3historyloads,
+rapidCurrent/Claude/Current restoration, all4comparisonframes, referencegallery,
+embeddedviewerreturn withouttopnavigation, currentcustomizer and390x844 fit.
+Fullcanonical28,537,352byteGLBreadback matches SHA256
+9ec10ea2a6cb3172d6603c2c647c84cab62088990467e2f4b779f12ba3b66e8c.
+Livebrowserwarnings/errors empty. Nginx -t passed before reload.
+
+Rollback: restore prior currentreleasehair-volume-1 and remove only the new
+avatar-main.conf include from /etc/nginx/sites-available/kevinatruong.com, test
+Nginx thenreload. Previousvhost backup is under
+/srv/kevin/backups/avatar-consolidation-20261207/. Uploadedmodelstores unchanged.

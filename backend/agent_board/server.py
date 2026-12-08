@@ -110,9 +110,12 @@ def handler(board):
             return r
         def do_GET(self):
             parts=urlsplit(self.path);path=parts.path.rstrip('/') or '/'
-            match=re.fullmatch(r'/progress/([a-f0-9]{32})(?:/(manifest\.json|assets/([a-f0-9]{32})\.glb))?',path)
+            match=re.fullmatch(r'/(progress|studio)/([a-f0-9]{32})(?:/(manifest\.json|assets/([a-f0-9]{32})\.glb))?',path)
             if match:
-                project,tail,revision=match.groups()
+                surface,project,tail,revision=match.groups()
+                consolidated=surface=='studio'
+                if consolidated and project!=os.environ.get('AVATAR_CLAUDE_CODEX_PROJECT'):
+                    self.respond(404,{'error':'Avatar studio not found'});return
                 manifest=progress.manifest(project)
                 if not manifest:self.respond(404,{'error':'Progress project not found'});return
                 if tail=='manifest.json':self.respond(200,manifest);return
@@ -129,6 +132,12 @@ def handler(board):
                 elif project==os.environ.get('AVATAR_CODEX_PROJECT'):
                     html=html.replace('Claude avatar progress','Codex avatar progress').replace('data-provider="Claude"','data-provider="Codex"').replace('For Claude Code uploads','For Codex uploads').replace('/avatar/claude/upload','/avatar/codex/upload')
                     html=html.replace('<!-- progress-source-link -->','<a class="source-link" href="/avatar/rebuild-v24/">Blender checkpoint</a>')
+                if consolidated:
+                    html=re.sub(r'<title>[^<]*</title>','<title>Kevin avatar</title>',html,count=1)
+                    html=html.replace('data-provider="Codex"','data-provider="Codex" data-consolidated="true" data-default-hair="lab_volume"',1)
+                    html=html.replace('/avatar/claude/codex/upload','/avatar/upload')
+                    html=html.replace('/avatar/claude/codex/compare/hair-lab/','/avatar/compare/hair-lab/')
+                    html=html.replace('/avatar/claude/codex/compare/','/avatar/compare/body/')
                 self.respond(200,html.encode(),'text/html; charset=utf-8');return
             if path.startswith('/viewer/'):
                 allowed={'progress.js':'application/javascript; charset=utf-8','draco/draco_decoder.js':'application/javascript; charset=utf-8','draco/draco_decoder.wasm':'application/wasm','draco/draco_wasm_wrapper.js':'application/javascript; charset=utf-8','basis/basis_transcoder.js':'application/javascript; charset=utf-8','basis/basis_transcoder.wasm':'application/wasm'}

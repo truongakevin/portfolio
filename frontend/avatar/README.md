@@ -1,5 +1,57 @@
 # Mini Kevin avatar studio
 
+`https://kevinatruong.com/avatar/` is the canonical consolidated app. Avatar,
+Compare, References and History stay in one page. It uses the existing working
+progress project, so current and future uploaded revisions share the same model
+store rather than copying GLBs into another deployment.
+
+- Avatar: current rig, five real clips, all hairstyle experiments, customizer,
+  local saved/default looks, model download and camera controls. Volume locks is
+  the initial choice when no saved working look exists.
+- Compare: latest fixed hair overlays, earlier body contour study, bald study and
+  original Codex body study. Historical studies retain their version labels.
+- References: front/three/back/T-pose, bald and original concept gallery, with the
+  existing complete reference ZIP download.
+- History: current working revisions, independent Claude uploads and original
+  Codex exports. Source switching retains compatible current looks and view state.
+  Earlier experiments and the rejected Blender checkpoint remain accessible.
+
+Current shell source is `src/progress-viewer.js` and
+`backend/agent_board/progress-viewer.html`. Shared customization lives in
+`src/progress-customizer.js`. `public/claude-compare/` owns the comparison studies;
+`public/references/` owns the gallery. Historical builders and snapshots remain
+in this project and the original upload stores.
+
+## Current studio build and deployment
+
+Use Node22 from the repository root:
+
+```sh
+node frontend/avatar/scripts/build-progress-viewer.mjs
+node frontend/avatar/scripts/test-progress-customizer.mjs
+node frontend/avatar/scripts/test-progress-look.mjs
+python3 -m unittest discover -s backend/agent_board -p 'test*.py'
+```
+
+Deploy the built `dist-progress/` plus `server.py` and HTML to an immutable
+agent-board release. Its existing service uses loopback9553 and private storage
+under `/srv/kevin/data/agent-board/progress`. Nginx's maintained
+`deployment/nginx/avatar-main.conf.template` routes the canonical root, history,
+references and comparison aliases. Render it using the three existing public
+project IDs, test Nginx, then reload. Upload routes still require scoped tokens.
+See `backend/agent_board/README.md` for service operation and rollback.
+
+Older `/avatar/claude/`, `/avatar/codex/` and `/avatar/claude/codex/` URLs remain
+compatible. `/avatar/compare/` now opens the latest hair study. Old comparison
+files remain under `/avatar/compare/original/` and their original static storage.
+The regular Astro frontend workflow still ships static references and snapshots;
+it does not replace the canonical studio's backend-served root.
+
+The material below documents the preserved earlier static viewer and modeling
+history. Its four-clip model is available through Original Codex history.
+
+# Historical static avatar viewer
+
 Maintained source for the standalone public `https://kevinatruong.com/avatar/` viewer.
 The source was promoted from the local `mini-kevin-avatar-studio` experiment.
 

@@ -9,20 +9,34 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const $=selector=>document.querySelector(selector);
 const provider=document.body.dataset.provider||'Claude';
+const consolidated=document.body.dataset.consolidated==='true';
+const sources={current:{base:'/avatar/',label:'Current',lookKey:'kevin-claude-codex-avatar-default-v1'},claude:{base:'/avatar/history/claude/',label:'Claude uploads',lookKey:'kevin-claude-avatar-default-v1'},codex:{base:'/avatar/history/codex/',label:'Original Codex',lookKey:'kevin-original-codex-avatar-default-v1'}};
+let selectedSource='current',manifestBase=consolidated?sources.current.base:location.pathname,workspace='avatar',refreshGeneration=0;
+const sourceLooks=new Map();let pendingSourceView=null;
+const sourceMatches=()=>!consolidated||active?.item.sourceKey===selectedSource;
+
 const customizationEnabled=provider==='Claude'||document.body.dataset.customizer==='true';
 const canvas=$('#canvas'),stage=canvas.parentElement;
 const ui={revision:$('#revision'),animation:$('#animation'),play:$('#play'),speed:$('#speed'),speedValue:$('#speedValue'),rotate:$('#rotate'),skeleton:$('#skeleton'),status:$('#status'),pose:$('#poseLabel'),empty:$('#empty'),emptyTitle:$('#emptyTitle'),emptyText:$('#emptyText'),retry:$('#retry')};
 let renderer,controls,scene,camera,active=null,manifest=null,selectedRevision='latest',desiredAnimation=document.body.dataset.defaultAnimation||'rest',loadingId=null,requestSerial=0,paused=false,contextLost=false,framePreset='three',pendingSwap=null,requestController=null;
 const DEFAULT_LOOK_KEY=document.body.dataset.defaultLookKey||(provider==='Claude'?'kevin-claude-avatar-default-v1':'kevin-claude-codex-avatar-default-v1');
+function defaultLookKey(){return consolidated?sources[selectedSource].lookKey:DEFAULT_LOOK_KEY;}
 function readDefaultLook(){
-  try{const state=JSON.parse(localStorage.getItem(DEFAULT_LOOK_KEY));return state&&!Array.isArray(state)&&typeof state==='object'&&state.slots&&typeof state.slots==='object'?state:null;}catch{return null;}
+  try{const state=JSON.parse(localStorage.getItem(defaultLookKey()));return state&&!Array.isArray(state)&&typeof state==='object'&&state.slots&&typeof state.slots==='object'?state:null;}catch{return null;}
 }
 let customizationState=customizationEnabled?readDefaultLook():null;
 let colorOverrides={...(customizationState?.colors||{})};
-function revisionLook(customizer){return resolveRevisionLook(customizationState,customizer.defaults,colorOverrides);}
+function revisionLook(customizer){
+  const next=resolveRevisionLook(customizationState,customizer.defaults,colorOverrides);
+  const preferred=document.body.dataset.defaultHair||'lab_volume';
+  if(consolidated&&selectedSource==='current'&&!customizationState&&customizer.slots.get('hair')?.has(preferred))next.slots.hair=preferred;
+  return next;
+}
 function applyExplicitLook(state){
   colorOverrides={...(state?.colors||{})};
-  customizationState=active.customizer.apply(state||active.customizer.defaults);
+  const next=state||JSON.parse(JSON.stringify(active.customizer.defaults));
+  if(!state&&consolidated&&selectedSource==='current'&&active.customizer.slots.get('hair')?.has(document.body.dataset.defaultHair||'lab_volume'))next.slots.hair=document.body.dataset.defaultHair||'lab_volume';
+  customizationState=active.customizer.apply(next);
 }
 const cache=new Map(),clock=new THREE.Clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,10 +56,17 @@ function errorMessage(error){return error?.message||'The model could not be load
 function formatTime(value){const date=new Date(typeof value==='number'?value*1000:value);return Number.isFinite(date.getTime())?date.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Unknown';}
 function formatBytes(value){return Number.isFinite(Number(value))?`${(Number(value)/1048576).toFixed(1)} MB`:'—';}
 function revisionLabel(item){return item.note?.split('\n')[0]?.slice(0,100)||formatTime(item.created_at);}
-function safeAsset(value){
+function revisionStatus(item){
+  if(!consolidated)return revisionLabel(item);
+  const index=manifest?.revisions.findIndex(revision=>revision.id===item.id)??-1;
+  const version=index>=0?`Version ${manifest.revisions.length-index}`:'Model';
+  return `${sources[selectedSource].label} · ${version}`;
+}
+function safeAsset(value,base=manifestBase){
   if(typeof value!=='string')throw Error('The revision has no model URL.');
-  const url=new URL(value,location.href);
-  if(url.origin!==location.origin||!url.pathname.startsWith(location.pathname+'assets/')||url.search||url.hash)throw Error('The revision model URL is invalid.');
+  if(consolidated&&!Object.values(sources).some(source=>source.base===base))throw Error('Unknown model source.');
+  const url=new URL(value,new URL(base,location.origin));
+  if(url.origin!==location.origin||!url.pathname.startsWith(base+'assets/')||url.search||url.hash)throw Error('The revision model URL is invalid.');
   return url.href;
 }
 function dispose(root){
@@ -150,6 +171,7 @@ function visibleBounds(root){
   return result;
 }
 function customizerChanged(state,userChange=false){
+  if(!sourceMatches())return;
   if(userChange&&active?.customizer?.supported)colorOverrides=updateColorOverrides(colorOverrides,customizationState,state,active.customizer.defaults);
   customizationState=state;
   if(active?.customizer?.supported){
@@ -162,7 +184,7 @@ function customizerChanged(state,userChange=false){
 function renderHairComparison(){
   const card=$('#hairComparison'),choices=$('#hairChoices');if(!card||!choices)return;
   const c=active?.customizer,variants=c?.slots?.get('hair');
-  card.hidden=!variants?.has('v10');if(card.hidden){choices.replaceChildren();return;}
+  card.hidden=!sourceMatches()||!variants?.has('v10');if(card.hidden){choices.replaceChildren();return;}
   const labels={messy:'V9 original',v10:'V10 experiment',lab_shell:'Sculpted shell',lab_curves:'Curve clumps',lab_reshape:'Reshaped V9',lab_refined:'Improved reshape',lab_scratch:'Reference traced',lab_hull:'Two-view volume',lab_codex:'Codex v22 hair',lab_connected:'Connected sculpt',lab_layered:'Layered locks',lab_clean:'Cleaned v22',lab_volume:'Volume locks'};
   const options=Object.entries(labels).filter(([key])=>variants.has(key));options.push([null,'Bald']);choices.classList.toggle('many',options.length>6);
   const note=$('#hairComparisonNote');if(note)note.hidden=!(variants.get(c.state.slots.hair)?.records.some(r=>r.hatFallback)&&c.state.accessories.some(x=>['beanie','buckethat'].includes(x)));
@@ -173,7 +195,7 @@ function renderHairComparison(){
   }));
 }
 function renderCustomizer(){
-  const enabled=customizationEnabled&&Boolean(active?.customizer?.supported);
+  const enabled=customizationEnabled&&sourceMatches()&&Boolean(active?.customizer?.supported);
   $('#showCustomize').hidden=!enabled;
   if(enabled){active.customizer.render($('#customizerContent'),state=>customizerChanged(state,true));customizerChanged(active.customizer.snapshot());}
   else if($('#customizerPanel').open)$('#customizerPanel').close();
@@ -201,7 +223,7 @@ function initialise(){
   });return true;
 }
 async function prepareEntry(item,serial,signal){
-  const url=safeAsset(item.url||`assets/${item.id}.glb`),response=await fetch(url,{cache:'force-cache',signal});
+  const url=safeAsset(item.url||`assets/${item.id}.glb`,item.manifestBase||manifestBase),response=await fetch(url,{cache:'force-cache',signal});
   if(!response.ok)throw Error(`Model request failed (HTTP ${response.status}).`);
   const gltf=await loader.parseAsync(await response.arrayBuffer(),new URL('.',url).href);
   if(!gltf.scene)throw Error('The GLB contains no scene.');
@@ -232,18 +254,21 @@ async function prepareEntry(item,serial,signal){
 }
 function commitEntry(entry){
   const hadModel=Boolean(active),previous=active,phase=active?.action&&active.clip?active.action.time/active.clip.duration:0;
-  const matched=useAnimation(entry,desiredAnimation,phase);
+  if(consolidated&&!entry.clips.some(clip=>clip.name===desiredAnimation)&&desiredAnimation!=='rest'){const compatible=entry.clips.find(clip=>clip.name.toLowerCase()===desiredAnimation.toLowerCase());if(compatible)desiredAnimation=compatible.name;}
+  const matched=useAnimation(entry,desiredAnimation,pendingSourceView?.phase??phase);
   entry.skeleton.visible=ui.skeleton.checked&&entry.bones>0;
   if(previous){scene.remove(previous.wrapper);scene.remove(previous.skeleton);}
   scene.add(entry.wrapper);scene.add(entry.skeleton);active=entry;remember(entry);
   if(previous&&previous!==entry&&![...cache.values()].includes(previous))disposeEntry(previous);
-  stage.dataset.displayedRevision=entry.item.id;stage.dataset.loadingRevision='';loadingId=null;
+  stage.dataset.displayedRevision=entry.item.id;stage.dataset.displayedSource=entry.item.sourceKey||provider;stage.dataset.loadingRevision='';loadingId=null;
   ui.skeleton.disabled=entry.bones===0;
-  if(!hadModel)frame();
+  if(pendingSourceView?.camera){camera.position.fromArray(pendingSourceView.camera);controls.target.fromArray(pendingSourceView.target);framePreset=pendingSourceView.preset;camera.updateProjectionMatrix();controls.update();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===framePreset)));}
+  else if(!hadModel)frame();
+  pendingSourceView=null;
   renderAnimationButtons();updateRevisionButtons();renderCustomizer();
   const item=entry.item;$('#uploaded').textContent=formatTime(item.created_at);$('#bytes').textContent=formatBytes(item.bytes);$('#clipCount').textContent=String(entry.clips.length);$('#revisionId').textContent=String(item.id).slice(0,12);$('#note').textContent=item.note||'';
   $('#download').href=entry.url;$('#download').hidden=false;ui.empty.classList.add('hidden');
-  status(`${revisionLabel(item)}${matched?'':` · ${desiredAnimation} is unavailable; showing rest pose`}`);
+  status(`${revisionStatus(item)}${matched?'':` · ${desiredAnimation} is unavailable; showing rest pose`}`);
 }
 function selectedItem(){if(!manifest)return null;const id=selectedRevision==='latest'?manifest.current_revision:selectedRevision;return manifest.revisions.find(x=>x.id===id)||null;}
 function cancelPending(){
@@ -254,10 +279,18 @@ async function loadRevision(item,force=false){
   if(!renderer||contextLost||!item)return;
   if(!force&&loadingId===item.id)return;
   const serial=++requestSerial;cancelPending();
-  if(!force&&active?.item.id===item.id){loadingId=null;stage.dataset.loadingRevision='';updateRevisionButtons();status(revisionLabel(item));return;}
+  if(!force&&active?.item.id===item.id){
+    loadingId=null;stage.dataset.loadingRevision='';
+    if(pendingSourceView){
+      useAnimation(active,desiredAnimation,pendingSourceView.phase??0);
+      if(pendingSourceView.camera){camera.position.fromArray(pendingSourceView.camera);controls.target.fromArray(pendingSourceView.target);framePreset=pendingSourceView.preset;camera.updateProjectionMatrix();controls.update();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===framePreset)));}
+      pendingSourceView=null;renderAnimationButtons();renderCustomizer();
+    }
+    updateRevisionButtons();status(revisionStatus(item));return;
+  }
   loadingId=item.id;stage.dataset.loadingRevision=item.id;updateRevisionButtons();
   if(!active)empty('Loading this revision','Reading the uploaded GLB and its materials.');
-  status(`Preparing ${revisionLabel(item)}${active?' · current model stays visible':''}`);
+  status(`${consolidated?'Loading '+sources[selectedSource].label.toLowerCase():'Preparing '+revisionLabel(item)}${active?' · current model stays visible':''}`);
   try{
     let entry=force?null:cache.get(item.id);
     if(!entry){requestController=new AbortController();entry=await prepareEntry(item,serial,requestController.signal);}
@@ -272,18 +305,20 @@ async function loadRevision(item,force=false){
 }
 function chooseRevision(value){selectedRevision=value;loadRevision(selectedItem());}
 async function refresh(){
+  const base=manifestBase,generation=refreshGeneration,sourceKey=selectedSource;
   try{
-    const response=await fetch('manifest.json',{cache:'no-store'});
+    const response=await fetch(new URL('manifest.json',new URL(base,location.origin)),{cache:'no-store'});
     if(!response.ok)throw Error(response.status===404?'This progress link was not found.':`Progress request failed (HTTP ${response.status}).`);
-    const data=await response.json();if(!Array.isArray(data.revisions))throw Error('The progress manifest is invalid.');
+    const data=await response.json();if(generation!==refreshGeneration||base!==manifestBase)return;if(!Array.isArray(data.revisions))throw Error('The progress manifest is invalid.');
+    data.revisions=data.revisions.map(item=>({...item,manifestBase:base,sourceKey}));
     const changed=JSON.stringify(manifest?.revisions)!==JSON.stringify(data.revisions)||manifest?.current_revision!==data.current_revision;
     manifest=data;
     if(selectedRevision!=='latest'&&!data.revisions.some(r=>r.id===selectedRevision))selectedRevision='latest';
     if(changed)renderRevisionButtons();
     if(!data.revisions.length){if(!active&&!loadingId){empty('Waiting for first upload',`${provider} has not published a model to this progress page yet.`);status('No model uploaded yet.');}return;}
     const item=selectedItem();if(!item)throw Error('The current revision was not found.');
-    if(item.id!==active?.item.id&&item.id!==loadingId)await loadRevision(item);
-  }catch(error){status(errorMessage(error),true);if(!active&&!loadingId)empty('Could not check progress',errorMessage(error),true);}
+    if((item.id!==active?.item.id||pendingSourceView)&&item.id!==loadingId)await loadRevision(item);
+  }catch(error){if(generation!==refreshGeneration)return;status(errorMessage(error),true);if(!active&&!loadingId)empty('Could not check progress',errorMessage(error),true);}
 }
 ui.play.addEventListener('click',()=>{paused=!paused;ui.play.textContent=paused?'Play':'Pause';stage.dataset.paused=String(paused);});
 ui.speed.addEventListener('input',()=>{ui.speedValue.textContent=`${Number(ui.speed.value)}×`;});
@@ -292,6 +327,67 @@ $('#fit').addEventListener('click',()=>frame());document.querySelectorAll('[data
 ui.retry.addEventListener('click',()=>{if(contextLost||!renderer){location.reload();return;}const item=selectedItem();if(item)loadRevision(item,true);else refresh();});
 canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();contextLost=true;empty('3D preview was interrupted','The browser released its graphics context. Reload the viewer to continue.',true);status('Graphics context lost. Reload to retry.',true);});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
+const studies={hair:{url:'/avatar/compare/hair-lab/',label:'Hair comparison'},body:{url:'/avatar/compare/body/',label:'Earlier body study'},bald:{url:'/avatar/compare/bald/compare/',label:'Bald comparison'},original:{url:'/avatar/compare/original/',label:'Original model comparison'},experiments:{url:'/avatar/experiments/',label:'Earlier experiments'},checkpoint:{url:'/avatar/rebuild-v24/',label:'Blender checkpoint'}};
+const studyFrames=new Map();
+function embeddedNavigation(frame){
+  frame.addEventListener('load',()=>{
+    try{
+      const doc=frame.contentDocument;if(!doc)return;
+      doc.addEventListener('click',event=>{
+        const anchor=event.target.closest?.('a[href]');if(!anchor||anchor.hasAttribute('download'))return;
+        const url=new URL(anchor.href,frame.src);
+        if(url.origin===location.origin){
+          if(['/avatar/','/avatar/claude/codex/','/avatar/claude/','/avatar/codex/'].includes(url.pathname)){event.preventDefault();setWorkspace('avatar');return;}
+          const match=Object.entries(studies).find(([,study])=>new URL(study.url,location.origin).pathname===url.pathname);
+          const old=url.pathname.replace('/avatar/claude/codex/compare/','/avatar/compare/');
+          const known=match?.[0]||(old==='/avatar/compare/'?'body':old==='/avatar/compare/hair-lab/'?'hair':old==='/avatar/compare/bald/compare/'?'bald':null);
+          if(known){event.preventDefault();setWorkspace('compare');setStudy(known);return;}
+        }
+        // Evidence and source files open separately rather than replacing the
+        // embedded comparison with another full app or a raw image.
+        anchor.target='_blank';anchor.rel='noopener';
+      });
+    }catch{}
+  });
+}
+function setStudy(key){
+  if(!consolidated||!studies[key])return;
+  if(!studyFrames.has(key)){
+    const frame=document.createElement('iframe');frame.className='workspace-frame';frame.title=studies[key].label;frame.src=studies[key].url;embeddedNavigation(frame);$('#studyFrames').append(frame);studyFrames.set(key,frame);
+  }
+  for(const [name,frame]of studyFrames)frame.hidden=name!==key;
+  for(const b of document.querySelectorAll('[data-study]'))b.setAttribute('aria-pressed',String(b.dataset.study===key));
+  $('#compareWorkspace').dataset.study=key;
+}
+function setWorkspace(next){
+  if(!consolidated||!['avatar','compare','references','history'].includes(next))return;
+  workspace=next;document.body.dataset.workspace=next;
+  const modelVisible=next==='avatar'||next==='history';$('#modelWorkspace').hidden=!modelVisible;$('#compareWorkspace').hidden=next!=='compare';$('#referencesWorkspace').hidden=next!=='references';$('#historySources').hidden=next!=='history';
+  for(const b of document.querySelectorAll('[data-workspace-tab]'))b.setAttribute('aria-pressed',String(b.dataset.workspaceTab===next));
+  if(next==='avatar'&&selectedSource!=='current')chooseSource('current');
+  if(next==='compare'&&!studyFrames.size)setStudy('hair');
+  if(next==='references'&&!$('#referencesWorkspace').firstElementChild){const frame=document.createElement('iframe');frame.className='workspace-frame';frame.title='Character references';frame.src='/avatar/references/';embeddedNavigation(frame);$('#referencesWorkspace').append(frame);}
+  if(!modelVisible&&$('#customizerPanel').open)$('#customizerPanel').close();
+}
+function chooseSource(key){
+  if(!consolidated||!sources[key]||key===selectedSource)return;
+  sourceLooks.set(selectedSource,{state:customizationState,colors:colorOverrides,...(sourceMatches()?{animation:desiredAnimation,paused,speed:ui.speed.value,camera:camera?.position.toArray(),target:controls?.target.toArray(),preset:framePreset,phase:active?.action&&active.clip?active.action.time/active.clip.duration:0}:{})});
+  selectedSource=key;manifestBase=sources[key].base;refreshGeneration++;requestSerial++;cancelPending();loadingId=null;manifest=null;selectedRevision='latest';ui.revision.replaceChildren();
+  const look=sourceLooks.get(key);customizationState=look?.state??readDefaultLook();colorOverrides=look?.colors??{...(customizationState?.colors||{})};pendingSourceView=look||null;desiredAnimation=look?.animation||document.body.dataset.defaultAnimation||'rest';paused=look?.paused??false;ui.speed.value=look?.speed||'1';ui.speedValue.textContent=`${Number(ui.speed.value)}×`;
+  document.body.dataset.modelSource=key;
+  for(const b of document.querySelectorAll('[data-source]'))b.setAttribute('aria-pressed',String(b.dataset.source===key));
+  renderCustomizer();renderHairComparison();status(`Loading ${sources[key].label.toLowerCase()}. Current model stays visible.`);refresh();
+}
+if(consolidated){
+  $('#workspaceNav').hidden=false;document.body.dataset.modelSource='current';ui.emptyTitle.textContent='Loading avatar';ui.emptyText.textContent='Preparing the latest model.';
+  for(const b of document.querySelectorAll('[data-workspace-tab]'))b.addEventListener('click',()=>setWorkspace(b.dataset.workspaceTab));
+  for(const b of document.querySelectorAll('[data-study]'))b.addEventListener('click',()=>setStudy(b.dataset.study));
+  for(const b of document.querySelectorAll('[data-source]'))b.addEventListener('click',()=>chooseSource(b.dataset.source));
+  for(const b of document.querySelectorAll('[data-archive]'))b.addEventListener('click',()=>{setWorkspace('compare');setStudy(b.dataset.archive);});
+  $('#hairComparison a').addEventListener('click',event=>{event.preventDefault();setWorkspace('compare');setStudy('hair');});
+  document.querySelector('.source-link')?.addEventListener('click',event=>{event.preventDefault();setWorkspace('compare');setStudy('body');});
+  setWorkspace('avatar');
+}
 renderAnimationButtons();
 if(initialise()){refresh();setInterval(()=>{if(!document.hidden)refresh();},10000);document.addEventListener('visibilitychange',()=>{clock.getDelta();if(!document.hidden)refresh();});}
 
@@ -312,7 +408,7 @@ $('#uploadForm').addEventListener('submit',async event=>{
     const bytes=await new Blob([file,noteBytes]).arrayBuffer();
     const hash=await crypto.subtle.digest('SHA-256',bytes);
     const clientId=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-    const endpoint=/^\/avatar\/(?:claude(?:\/codex)?|codex)\/$/.test(location.pathname)?location.pathname.replace(/\/$/,'')+'/upload':'/agent-board/api/progress/upload';
+    const endpoint=consolidated?manifestBase+'upload':/^\/avatar\/(?:claude(?:\/codex)?|codex)\/$/.test(location.pathname)?location.pathname.replace(/\/$/,'')+'/upload':'/agent-board/api/progress/upload';
     const response=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream','X-Progress-Note':encodeURIComponent(note),'X-Upload-ID':clientId},body:file});
     let payload={};try{payload=await response.json();}catch{}
     if(!response.ok)throw Error(typeof payload.error==='string'?payload.error.slice(0,350):`Upload failed (HTTP ${response.status}).`);
@@ -339,20 +435,20 @@ $('#modelColors')?.addEventListener('click',()=>{
   customizationState=active.customizer.apply(revisionLook(active.customizer));
   const saved=savedLookWithModelColors(readDefaultLook());
   let persisted=true;
-  if(saved)try{localStorage.setItem(DEFAULT_LOOK_KEY,JSON.stringify(saved));}catch{persisted=false;}
+  if(saved)try{localStorage.setItem(defaultLookKey(),JSON.stringify(saved));}catch{persisted=false;}
   renderCustomizer();$('#lookStatus').textContent=persisted?'Model colors restored. Outfit and expression kept.':'Model colors restored for this visit. This browser could not save the preference.';
 });
 $('#setDefaultLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
-  try{localStorage.setItem(DEFAULT_LOOK_KEY,JSON.stringify(active.customizer.snapshot()));colorOverrides={...active.customizer.snapshot().colors};$('#lookStatus').textContent='Default set. This look will open automatically in this browser.';}catch{$('#lookStatus').textContent='This browser could not save the default.';}
+  try{localStorage.setItem(defaultLookKey(),JSON.stringify(active.customizer.snapshot()));colorOverrides={...active.customizer.snapshot().colors};$('#lookStatus').textContent='Default set. This look will open automatically in this browser.';}catch{$('#lookStatus').textContent='This browser could not save the default.';}
 });
 $('#saveLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
-  try{localStorage.setItem('kevin-claude-avatar-look',JSON.stringify(active.customizer.snapshot()));$('#lookStatus').textContent='Look saved on this device.';}catch{$('#lookStatus').textContent='This browser could not save the look.';}
+  try{localStorage.setItem(consolidated?defaultLookKey()+'-saved':'kevin-claude-avatar-look',JSON.stringify(active.customizer.snapshot()));$('#lookStatus').textContent='Look saved on this device.';}catch{$('#lookStatus').textContent='This browser could not save the look.';}
 });
 $('#loadLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
-  try{const raw=localStorage.getItem('kevin-claude-avatar-look');if(!raw)throw Error();applyExplicitLook(JSON.parse(raw));renderCustomizer();$('#lookStatus').textContent='Saved look applied.';}catch{$('#lookStatus').textContent='No compatible saved look was found.';}
+  try{const raw=localStorage.getItem(consolidated?defaultLookKey()+'-saved':'kevin-claude-avatar-look')||(consolidated&&selectedSource!=='codex'?localStorage.getItem('kevin-claude-avatar-look'):null);if(!raw)throw Error();applyExplicitLook(JSON.parse(raw));renderCustomizer();$('#lookStatus').textContent='Saved look applied.';}catch{$('#lookStatus').textContent='No compatible saved look was found.';}
 });
 $('#exportLook').addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;

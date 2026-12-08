@@ -1,0 +1,120 @@
+# Canonical avatar studio. Include alongside the existing Claude/Codex snippets.
+# Replace all three project placeholders with their existing public 32-hex IDs.
+# Exact/prefix locations below deliberately leave older static /avatar/* paths
+# and the independently token-authenticated Claude/Codex upload routes intact.
+location = /avatar { return 308 /avatar/; }
+location = /avatar/index.html { return 308 /avatar/; }
+location = /avatar/ {
+    proxy_pass http://127.0.0.1:9553/studio/__CLAUDE_CODEX_PROJECT_ID__/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 30s;
+    access_log off;
+}
+location = /avatar/manifest.json {
+    proxy_pass http://127.0.0.1:9553/studio/__CLAUDE_CODEX_PROJECT_ID__/manifest.json;
+    proxy_set_header Host $host;
+    proxy_read_timeout 30s;
+    access_log off;
+}
+location ^~ /avatar/assets/ {
+    # Large immutable GLBs stream without relying on proxy temp permissions.
+    proxy_max_temp_file_size 0;
+    proxy_pass http://127.0.0.1:9553/studio/__CLAUDE_CODEX_PROJECT_ID__/assets/;
+    proxy_set_header Host $host;
+    proxy_read_timeout 120s;
+    access_log off;
+}
+location = /avatar/upload {
+    limit_req zone=agent_board_api burst=5 nodelay;
+    limit_req_status 429;
+    client_max_body_size 32m;
+    client_body_timeout 60s;
+    proxy_request_buffering on;
+    proxy_pass http://127.0.0.1:9553/api/progress/upload;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;
+    proxy_connect_timeout 3s;
+    access_log off;
+}
+
+# Historical exports remain independent projects. Their relative manifest and
+# asset URLs can be selected by the main viewer without navigating away.
+location = /avatar/history/claude { return 308 /avatar/history/claude/; }
+location = /avatar/history/codex { return 308 /avatar/history/codex/; }
+location = /avatar/history/claude/upload {
+    limit_req zone=agent_board_api burst=5 nodelay;
+    limit_req_status 429;
+    client_max_body_size 32m;
+    client_body_timeout 60s;
+    proxy_pass http://127.0.0.1:9553/api/progress/upload;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;
+    access_log off;
+}
+location = /avatar/history/codex/upload {
+    limit_req zone=agent_board_api burst=5 nodelay;
+    limit_req_status 429;
+    client_max_body_size 32m;
+    client_body_timeout 60s;
+    proxy_pass http://127.0.0.1:9553/api/progress/upload;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 120s;
+    access_log off;
+}
+location ^~ /avatar/history/claude/ {
+    proxy_max_temp_file_size 0;
+    proxy_pass http://127.0.0.1:9553/progress/__CLAUDE_PROJECT_ID__/;
+    proxy_set_header Host $host;
+    proxy_read_timeout 120s;
+    access_log off;
+}
+location ^~ /avatar/history/codex/ {
+    proxy_max_temp_file_size 0;
+    proxy_pass http://127.0.0.1:9553/progress/__CODEX_PROJECT_ID__/;
+    proxy_set_header Host $host;
+    proxy_read_timeout 120s;
+    access_log off;
+}
+
+location = /avatar/compare { return 308 /avatar/compare/; }
+location = /avatar/compare/ { return 302 /avatar/compare/hair-lab/; }
+location = /avatar/compare/hair-lab { return 308 /avatar/compare/hair-lab/; }
+location ^~ /avatar/compare/hair-lab/ {
+    alias /srv/kevin/web/kevinatruong.com/avatar/claude-compare/hair-lab/;
+    index index.html;
+    autoindex off;
+}
+location = /avatar/compare/body { return 308 /avatar/compare/body/; }
+location ^~ /avatar/compare/body/ {
+    alias /srv/kevin/web/kevinatruong.com/avatar/claude-compare/;
+    index index.html;
+    autoindex off;
+}
+location = /avatar/compare/bald { return 308 /avatar/compare/bald/; }
+location ^~ /avatar/compare/bald/ {
+    alias /srv/kevin/web/kevinatruong.com/avatar/claude-compare/bald/;
+    index index.html;
+    autoindex off;
+}
+# Older Codex comparison files stay at their original on-disk location. This
+# more-specific alias exposes them without changing or overwriting snapshots.
+location = /avatar/compare/original { return 308 /avatar/compare/original/; }
+location ^~ /avatar/compare/original/ {
+    alias /srv/kevin/web/kevinatruong.com/avatar/compare/;
+    index index.html;
+    autoindex off;
+}
+location = /avatar/references { return 308 /avatar/references/; }
+location ^~ /avatar/references/ {
+    alias /srv/kevin/web/kevinatruong.com/avatar/references/;
+    index index.html;
+    autoindex off;
+}

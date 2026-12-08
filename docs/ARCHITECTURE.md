@@ -29,9 +29,10 @@ No real environment file or TikTok archive data is committed.
 ## Public routes
 
 - Frontend: `https://kevinatruong.com/`
-- Mini Kevin avatar studio: `https://kevinatruong.com/avatar/`. Maintained source
-  is `frontend/avatar`; the frontend build emits its static output to `dist/avatar`.
-  See `frontend/avatar/README.md` for model and animation validation.
+- Mini Kevin canonical studio: `https://kevinatruong.com/avatar/`. Shared viewer
+  source is `frontend/avatar/src/progress-viewer.js` and `backend/agent_board`.
+  The existing progress service serves the main app; frontend static output owns
+  reference/comparison studies. See `frontend/avatar/README.md` for deployment.
 - Contact backend: `https://kevinatruong.com/api/contact`
 - Spotify data: `https://kevinatruong.com/api/spotify/data`
 - TikTok backend: `https://kevinatruong.com/api/tiktok`
@@ -148,3 +149,15 @@ Layered-volume retains the preferred layered outlines but gives each lock a
 closed convex cross-section. Layered-seams removes detached sourceclipping
 fragments without deleting coveragebands. Both feed the optional Volume locks
 variant; exact face/body/rigdata and earlier styles remain protected.
+
+## Canonical consolidated avatar studio
+
+/avatar/ now serves the existing working-project model through /studio/{project}/
+on agent-board, with Avatar/Compare/References/History views. Nginx template
+`avatar-main.conf.template` owns exactroot, manifest, asset, upload, history and
+staticstudy aliases. It streams large GLBs without proxytempfiles. Existing
+independent projects/tokens/revisions remain unchanged; older URLs still work.
+Canonical comparisons are /avatar/compare/{hair-lab,body,bald,original}/.
+The gallery is /avatar/references/. Current Volume locks is selected only when
+no savedworkinglook is present. ManualSave has a legacy-key Load fallback.
+The earlier route-separation notes above describe the preserved history.
