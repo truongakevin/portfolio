@@ -1,4 +1,4 @@
-"""Selected Mini Kevin room rig, four quiet activity loops in actual bone basis."""
+"""Selected Mini Kevin room rig, four lively activity loops in actual bone basis."""
 import bpy,math,json,hashlib
 from pathlib import Path
 from mathutils import Vector,Matrix,Quaternion
@@ -21,6 +21,7 @@ for o in bpy.data.objects:
   if o.data.shape_keys.animation_data:o.data.shape_keys.animation_data_clear()
   for k in o.data.shape_keys.key_blocks:k.value=0
 scene=bpy.context.scene;scene.render.fps=24
+DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8}
 rest={b.name:b.matrix_local.to_quaternion()for b in rig.data.bones}
 rest_direction={b.name:(b.tail_local-b.head_local).normalized()for b in rig.data.bones}
 def direction(name,v):
@@ -32,38 +33,88 @@ def reset():
  for p in rig.pose.bones:p.rotation_mode='QUATERNION';p.location=(0,0,0);p.scale=(1,1,1);p.rotation_quaternion=(1,0,0,0)
  bpy.context.view_layer.update()
 def pose(activity,t):
- reset();wave=math.sin(t*2*math.pi);quiet=math.sin(t*2*math.pi)
+ reset()
+ # Big readable beats are driven through world directions (Blender: +Z up, -Y front),
+ # so they cannot bend the wrong way. All terms loop seamlessly over t in [0,1].
+ S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
+ def bump(c,w):
+  d=((t-c+.5)%1)-.5;return math.exp(-(d/w)**2)
+ def mix(a,b,k):return tuple(x+(y-x)*k for x,y in zip(a,b))
+ stretch=bump(.86,.055)if activity=='DeskWork'else 0
+ laugh=bump(.55,.06)if activity=='LoungePhone'else 0
+ hunch=bump(.30,.12)if activity=='ToiletSit'else 0
+ knee=bump(.6,.14)if activity=='Sleep'else 0
+ typing=(1-bump(.62,.11))*(1-stretch)if activity=='DeskWork'else 0
  # Upright body directions. Sleep whole-rig orientation is applied last.
- lean=-.04 if activity=='DeskWork' else .28 if activity=='LoungePhone' else 0
+ lean=(-.04+.24*stretch if activity=='DeskWork' else .28+laugh*(.14+.08*S(16)) if activity=='LoungePhone' else -.22*hunch)
  direction('spine',(0,lean,1));direction('chest',(0,lean,1))
  if activity=='Sleep':direction('neck',(0,-.65,1));direction('head',(0,-.65,1))
- elif activity=='LoungePhone':direction('neck',(0,-.16,1));direction('head',(0,-.16,1))
- elif activity=='DeskWork':direction('head',(0,-.12,1))
+ elif activity=='LoungePhone':direction('neck',(0,-.16+.22*laugh,1));direction('head',(0,-.16+.22*laugh,1))
+ elif activity=='DeskWork':direction('head',(0,-.12+.30*stretch,1))
  for side,s in [('L',1),('R',-1)]:
   if activity=='Sleep':
-   direction('thigh.'+side,(s*.045,-.02,-1));direction('shin.'+side,(0,.04,-1));direction('foot.'+side,(0,-1,-.35))
+   k=knee if side=='L' else 0
+   direction('thigh.'+side,mix((s*.045,-.02,-1),(s*.07,-.62,-.78),k));direction('shin.'+side,mix((0,.04,-1),(0,.55,-.84),k));direction('foot.'+side,(0,-1,-.35))
    direction('upper_arm.'+side,(s*.15,-.06,-1));direction('forearm.'+side,(-s*.15,-.08,-1));direction('hand.'+side,(-s*.05,-.1,-1))
   else:
    spread=.10 if activity=='ToiletSit' else .03
-   direction('thigh.'+side,(s*spread,-1,-.015));direction('shin.'+side,(s*.025,.04,-1));direction('foot.'+side,(0,-1,-.20))
+   kick=.26*(.5+.5*S(6))if(activity=='LoungePhone'and side=='L')else 0
+   direction('thigh.'+side,(s*spread,-1,-.015));direction('shin.'+side,(s*.025,.04-kick,-1));direction('foot.'+side,(0,-1,-.20))
    if activity=='DeskWork':
-    direction('upper_arm.'+side,(s*.16,-.40,-.90));direction('forearm.'+side,(-s*.34,-1,.43+(.045*wave if side=='L' else -.045*wave)));direction('hand.'+side,(0,-1,-.10))
+    tap=.43+.17*typing*(S(12)if side=='L'else S(12,.5))
+    direction('upper_arm.'+side,mix((s*.16,-.40,-.90),(s*.45,.10,.90),stretch));direction('forearm.'+side,mix((-s*.34,-1,tap),(-s*.85,.15,.35),stretch));direction('hand.'+side,mix((0,-1,-.10),(-s*.6,.2,.2),stretch))
    elif activity=='LoungePhone':
     direction('upper_arm.'+side,(s*.02,-.32,-1));direction('forearm.'+side,(-s*.46,-.76,.42));direction('hand.'+side,(-s*.30,-.85,.45))
    else:
     direction('upper_arm.'+side,(s*.08,-.35,-.94));direction('forearm.'+side,(-s*.18,-.9,-.6));direction('hand.'+side,(0,-1,-.12))
   direction('fingers.'+side,(-s*.35,-.82,.12)if activity=='LoungePhone'else(0,-1,-.06)if activity=='DeskWork'else(0,-.1,-1))
- # Very small chest/neck breathing through rotation, not limb scale.
- p=rig.pose.bones['chest'];p.rotation_quaternion=p.rotation_quaternion@Quaternion((1,0,0),.003*quiet)
+ motion(activity,t)
  if activity=='Sleep':rig.pose.bones['root'].rotation_quaternion=Quaternion((1,0,0),-math.pi/2)
- if activity=='LoungePhone':
-  p=rig.pose.bones['fingertips.R'];p.rotation_quaternion=Quaternion((1,0,0),.06+.06*wave)
  bpy.context.view_layer.update()
+X,Y,Z=(1,0,0),(0,1,0),(0,0,1)
+def rot(name,axis,angle):
+ # Local-axis offset layered on the base pose; children inherit it.
+ if abs(angle)>1e-6:p=rig.pose.bones[name];p.rotation_quaternion=p.rotation_quaternion@Quaternion(axis,angle)
+def motion(activity,t):
+ """Lively loops. Every term repeats a whole number of times per clip, so loops are seamless.
+ Hips and the seat/mattress contact stay fixed; only spine, head, limbs and fingers move."""
+ S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
+ def bump(c,w):
+  d=((t-c+.5)%1)-.5;return math.exp(-(d/w)**2)
+ up=lambda v:max(0.,v)
+ if activity=='DeskWork':
+  look=bump(.62,.11);typing=(1-look)*(1-bump(.86,.055))
+  rot('spine',X,.035*S(1));rot('spine',Y,.06*look);rot('chest',X,.02*S(4))
+  rot('neck',X,.04*S(2));rot('head',Y,.38*look);rot('head',Z,.05*S(1));rot('head',X,.05*up(S(6))*typing)
+  rot('hand.L',X,.18*S(12,.15)*typing);rot('hand.R',X,.18*S(12,.65)*typing)
+  rot('forearm.R',Z,.14*S(3)*look);rot('hand.R',Z,.10*S(3,.25)*look)
+  for s,ph in [('L',0),('R',.5)]:rot('fingers.'+s,X,.6*up(S(24,ph))*typing)
+  rot('foot.L',X,.28*up(S(8))*bump(.22,.13))
+ elif activity=='LoungePhone':
+  laugh=bump(.55,.05)
+  rot('spine',Z,.045*S(1));rot('chest',X,.022*S(4)+.07*S(16)*laugh)
+  rot('head',Z,.11*S(1,.1));rot('head',X,.05*S(2)+.09*S(16,.1)*laugh)
+  rot('fingertips.R',X,.06+.40*up(S(8)));rot('fingers.R',X,.05*S(8,.1))
+  rot('upper_arm.L',X,.30*bump(.28,.08));rot('forearm.L',X,.45*bump(.28,.08))
+  rot('foot.L',X,.18*S(6,.4))
+ elif activity=='ToiletSit':
+  tap=bump(.22,.17)
+  rot('spine',X,.06*S(2));rot('chest',X,.02*S(4))
+  rot('head',Y,.55*bump(.45,.07)-.55*bump(.70,.07));rot('head',X,.05*S(2,.2))
+  rot('foot.L',X,.30*up(S(8))*tap);rot('foot.R',X,.30*up(S(8,.5))*tap)
+  for s,ph in [('L',0),('R',.25)]:rot('fingers.'+s,X,.40*up(S(16,ph))*bump(.86,.07))
+  rot('upper_arm.R',X,.25*bump(.58,.06));rot('forearm.R',X,.45*bump(.58,.06))
+ elif activity=='Sleep':
+  rot('chest',X,.065*S(4));rot('spine',X,.03*S(4,.1))
+  rot('head',Y,.28*S(1));rot('head',X,.03*S(4,.2))
+  rot('upper_arm.R',Z,.22*bump(.35,.06));rot('forearm.R',X,.25*bump(.35,.06))
+  rot('hand.L',X,.25*bump(.78,.04))
+
 metadata={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'units':'meters in authored GLB; integration scales uniformly to room','axes':{'up':'+Y','standing_front':'+Z','sleep_head_toward':'-Z','sleep_face':'+Y'},'activities':{}}
-for name,duration in [('Sleep',6),('DeskWork',3),('LoungePhone',4),('ToiletSit',5)]:
+for name,duration in DURATIONS.items():
  action=bpy.data.actions.new(name);rig.animation_data.action=action
  frames=int(duration*24)
- for frame in range(0,frames+1,6):
+ for frame in range(0,frames+1,2):
   rig.animation_data.action=None;scene.frame_set(frame);pose(name,frame/frames);rig.animation_data.action=action
   for p in rig.pose.bones:p.keyframe_insert('rotation_quaternion',frame=frame,group=p.name)
  track=rig.animation_data.nla_tracks.new();track.name=name;strip=track.strips.new(name,0,action);strip.name=name;track.mute=True
@@ -79,7 +130,7 @@ rig.animation_data.action=None
 for tr in rig.animation_data.nla_tracks:tr.mute=False
 # Body remains canonical selected appearance, separate phone attachment is integration-owned.
 rig['room_activity_rig']=True
-scene.frame_start=0;scene.frame_end=144
+scene.frame_start=0;scene.frame_end=240
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'room-avatar.blend'))
 bpy.ops.export_scene.gltf(filepath=str(OUT/'room-avatar.glb'),export_format='GLB',export_animations=True,export_animation_mode='NLA_TRACKS',export_nla_strips=True,export_force_sampling=True,export_frame_range=False,export_skins=True,export_morph=True,export_extras=True,export_yup=True)
 metadata['sha256']=hashlib.sha256((OUT/'room-avatar.glb').read_bytes()).hexdigest();metadata['bytes']=(OUT/'room-avatar.glb').stat().st_size
