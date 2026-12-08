@@ -5,7 +5,7 @@ Compare, References and History stay in one page. It uses the existing working
 progress project, so current and future uploaded revisions share the same model
 store rather than copying GLBs into another deployment.
 
-- Avatar: current rig, five real clips, all hairstyle experiments, customizer,
+- Avatar: current rig, five real clips, four selected hairstyles, customizer,
   local saved/default looks, model download and camera controls. Volume locks is
   the initial choice when no saved working look exists.
 - Compare: latest fixed hair overlays, earlier body contour study, bald study and
@@ -197,3 +197,11 @@ The v19 method tests are documented in `blender/method-tests-v19/` and published
 The viewer offers a static T-pose alongside Idle, Wave, Walk and Dance. It derives a constant rig clip at load time from the named upper-arm, forearm and hand bones, retaining the idle torso/legs and aligning actual distal hand geometry horizontally. This uses the comparison pose recipe and does not alter the GLB or default arms-down idle. Mixer crossfades preserve transitions; wave morph corrections reset on entry to T-pose. A model without the required named arm rig disables this control.
 
 Run `node avatar/scripts/verify-tpose.mjs avatar/public/models/kevin.glb` from `frontend` to verify evaluated horizontal arms/hands, static pose stability, morph reset, and return to the existing clips. This check also runs before deployment.
+
+## Selected hairstyles
+
+The active menus and haircomparison offer only Bald, Volume locks, Curve clumps
+and V9 original. The sharedviewer passes an explicit hairvariantallowlist to
+the customizer so removed saved/imported styles do not reappear. Underlying
+immutable modelhistory is preserved. After regenerating hair overlays, run
+blender/hair-lab/select-styles.py to retain the four-way comparison.

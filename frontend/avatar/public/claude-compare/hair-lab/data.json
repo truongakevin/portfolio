@@ -13,56 +13,38 @@
     }
   },
   "styles": {
-    "v9": {
-      "label": "V9 original",
-      "source_glb_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
+    "bald": {
+      "label": "Bald",
+      "note": "V9 head with hair hidden, same frozen registration",
       "views": {
         "front": {
-          "model": "assets/v9-front.png",
-          "overlay": "assets/overlay-v9-front.jpg",
-          "source_registered_model_sha256": "00ecf0967a369b64557f06d4b5723fd22aec4ea516e80e2bbed28bd6ad384902"
+          "model": "assets/bald-front.png",
+          "overlay": "assets/overlay-bald-front.jpg",
+          "source_registered_model_sha256": "1a94d169c9e81a91b5f1a4a140e479b2e024e585f0828828d0c4ecc5fe5ac847"
         },
         "three": {
-          "model": "assets/v9-three.png",
-          "overlay": "assets/overlay-v9-three.jpg",
-          "source_registered_model_sha256": "2fb76e2a49232e18a42b6f626e49b71858a8eb894069182e6c466d6e371394f1"
+          "model": "assets/bald-three.png",
+          "overlay": "assets/overlay-bald-three.jpg",
+          "source_registered_model_sha256": "8dee5bc1f4d6cde77eed00060e23114a276e6df7bda31a52b5ec4a82f03b9ad8"
         }
-      },
-      "note": "Restored viewer default"
+      }
     },
-    "v10": {
-      "label": "V10 experiment",
-      "source_glb_sha256": "c693828b52a64373ff344136c65297d68d0db04a294da1caad9c330abc8c2b36",
+    "volume": {
+      "label": "Volume locks",
+      "source_glb_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
       "views": {
         "front": {
-          "model": "assets/v10-front.png",
-          "overlay": "assets/overlay-v10-front.jpg",
-          "source_registered_model_sha256": "408180e8cbe3595f74f3f706e297cf955a1d5ddd7be5e6e3324812f3c5a7d34c"
+          "model": "assets/volume-front.png",
+          "overlay": "assets/overlay-volume-front.jpg",
+          "source_registered_model_sha256": "8a035745169f89ecb9cab8ba3086204855d1219b12515a440ea5ed1e37c73424"
         },
         "three": {
-          "model": "assets/v10-three.png",
-          "overlay": "assets/overlay-v10-three.jpg",
-          "source_registered_model_sha256": "53aee309a65b7a7ff29a9949e2f165863427b9c2f314a13047369a9f655c4627"
+          "model": "assets/volume-three.png",
+          "overlay": "assets/overlay-volume-three.jpg",
+          "source_registered_model_sha256": "25660dfb449033f7e37192a8bd887b6417db29058b130f4068cbb5a0069d02de"
         }
       },
-      "note": "Rejected experiment, retained for comparison"
-    },
-    "shell": {
-      "label": "Sculpted shell",
-      "source_glb_sha256": "8cbd69cc081278827b1091bbcde98768319bafcedbf5bf3ebb0fa86cf6db4f30",
-      "views": {
-        "front": {
-          "model": "assets/shell-front.png",
-          "overlay": "assets/overlay-shell-front.jpg",
-          "source_registered_model_sha256": "80c58ac3113b47bab59efd246cf09aba9d692db4102720ee0204cd107787beef"
-        },
-        "three": {
-          "model": "assets/shell-three.png",
-          "overlay": "assets/overlay-shell-three.jpg",
-          "source_registered_model_sha256": "815afbc33ea4d8172cae7870a009e766647aa953b4e71f10437367a23e7c8f9a"
-        }
-      },
-      "note": "Fresh shell, cap-like"
+      "note": "Rounded solid locks; detached cheek fragments removed, minor side/nape seams remain"
     },
     "curves": {
       "label": "Curve clumps",
@@ -81,164 +63,22 @@
       },
       "note": "Rounded locks, separate roots remain"
     },
-    "reshape": {
-      "label": "Reshaped V9",
-      "source_glb_sha256": "2214edb597b8b1d25bc3f45a13714e72056f05138cc9667cb60f770940ddea59",
+    "v9": {
+      "label": "V9 original",
+      "source_glb_sha256": "9d749149eee56e31fae9c0d2fbaf613eda07cf1099138390782c0bcee7bd3438",
       "views": {
         "front": {
-          "model": "assets/reshape-front.png",
-          "overlay": "assets/overlay-reshape-front.jpg",
-          "source_registered_model_sha256": "ebd8f2f929d0db33c30bd3362eb5145dbe816b50b667de136190b411a4c9dc07"
+          "model": "assets/v9-front.png",
+          "overlay": "assets/overlay-v9-front.jpg",
+          "source_registered_model_sha256": "00ecf0967a369b64557f06d4b5723fd22aec4ea516e80e2bbed28bd6ad384902"
         },
         "three": {
-          "model": "assets/reshape-three.png",
-          "overlay": "assets/overlay-reshape-three.jpg",
-          "source_registered_model_sha256": "d1e311024291b2aae652a83015e9aa7563d85c68ac489bdf4e4c633a0b4816fa"
+          "model": "assets/v9-three.png",
+          "overlay": "assets/overlay-v9-three.jpg",
+          "source_registered_model_sha256": "2fb76e2a49232e18a42b6f626e49b71858a8eb894069182e6c466d6e371394f1"
         }
       },
-      "note": "Closest initial approach, near-tie with V9"
-    },
-    "improved": {
-      "label": "Improved reshape",
-      "source_glb_sha256": "aaf61245105847603996c66fd6170ae1dfc4fc40e02a15173102c66991a13474",
-      "views": {
-        "front": {
-          "model": "assets/improved-front.png",
-          "overlay": "assets/overlay-improved-front.jpg",
-          "source_registered_model_sha256": "1e87a370e25d664e6a6fd3dc4a1f5780d12758ab705a7b8fcc680f0679505d54"
-        },
-        "three": {
-          "model": "assets/improved-three.png",
-          "overlay": "assets/overlay-improved-three.jpg",
-          "source_registered_model_sha256": "9b220f47144a9d0635f0e65010dce7bcc8d7c39ceb976cbfdb2c5ee411276ff3"
-        }
-      },
-      "note": "Rounder sweep and closed canopy hole; limited improvement"
-    },
-    "scratch": {
-      "label": "Reference traced",
-      "source_glb_sha256": "94da6c818dd6d3381eee5926584655d6b72f440c1f72c1c5bd75676838442ad9",
-      "views": {
-        "front": {
-          "model": "assets/scratch-front.png",
-          "overlay": "assets/overlay-scratch-front.jpg",
-          "source_registered_model_sha256": "2764c1aeb650cbfda44ccc03c91a26b454bff7d398aaba268fd79b4184242920"
-        },
-        "three": {
-          "model": "assets/scratch-three.png",
-          "overlay": "assets/overlay-scratch-three.jpg",
-          "source_registered_model_sha256": "2d8f8ceb53e4553976d443e256ce258d625479a38fa32c143e12d023cc812099"
-        }
-      },
-      "note": "Entirely new mesh, not closer than Improved reshape"
-    },
-    "hull": {
-      "label": "Two-view volume",
-      "source_glb_sha256": "b04763858eb5a9882a2a96f486691d2fa76c23b1766dfe81f09f2a02325e3716",
-      "views": {
-        "front": {
-          "model": "assets/hull-front.png",
-          "overlay": "assets/overlay-hull-front.jpg",
-          "source_registered_model_sha256": "5b8ec180c02ac47fd3b2e5d7cd68b40688a8423a596fb9ed2883c509b25687b8"
-        },
-        "three": {
-          "model": "assets/hull-three.png",
-          "overlay": "assets/overlay-hull-three.jpg",
-          "source_registered_model_sha256": "734824d269f1fc0424ab226e7b8d69254f50d81365555f9acc964ff7e0a677ab"
-        }
-      },
-      "note": "Fresh two-view volumes; detached roots remain"
-    },
-    "codex": {
-      "label": "Codex v22 hair",
-      "source_glb_sha256": "e603efe0217ebbcd19ef4b893fdd568a59ecee4b53fd1c94ce669581d2160e4a",
-      "views": {
-        "front": {
-          "model": "assets/codex-front.png",
-          "overlay": "assets/overlay-codex-front.jpg",
-          "source_registered_model_sha256": "a808298e729735283218bf8954925d22b9e8f83eb8f79293db35f09c82d376fb"
-        },
-        "three": {
-          "model": "assets/codex-three.png",
-          "overlay": "assets/overlay-codex-three.jpg",
-          "source_registered_model_sha256": "a21eed6df691d433c6f9c4c453c90b540ff9d45356eec60a64f3f11bd4888381"
-        }
-      },
-      "note": "Extracted v22 hair, fitted to current head; charcoal cleaned of source skin flecks",
-      "back_review": {
-        "model": "assets/codex-back.png",
-        "contact": "assets/codex-three-view.jpg",
-        "source_registered_model_sha256": "4eccb0abaf3d5f71a7be21d73cc020fa3f6ec6645eb0df9098329a581972a357",
-        "note": "Back review uses the same frozen registration and head crop. No back reference overlay is claimed."
-      }
-    },
-    "connected": {
-      "label": "Connected sculpt",
-      "source_glb_sha256": "a5a9a9032a50bcef3a757605febd02732cc844fbb4766b6d20bf1d117048b8f1",
-      "views": {
-        "front": {
-          "model": "assets/connected-front.png",
-          "overlay": "assets/overlay-connected-front.jpg",
-          "source_registered_model_sha256": "c03ee8bd9ded149a3cc1166ae20fa985f41773332e1e6ac92f82148a3cc122ab"
-        },
-        "three": {
-          "model": "assets/connected-three.png",
-          "overlay": "assets/overlay-connected-three.jpg",
-          "source_registered_model_sha256": "f4146ebdcd6776bc5eaffd4394d732f8d5f40cdf949b32209cea05b410a946f8"
-        }
-      },
-      "note": "Voxel-united v22 volume; smoother edges, inherited nape folds remain"
-    },
-    "layered": {
-      "label": "Layered locks",
-      "source_glb_sha256": "3e990c810c2313e91e848cadcacd6b52dab263243ff2827e7df32957cf85a239",
-      "views": {
-        "front": {
-          "model": "assets/layered-front.png",
-          "overlay": "assets/overlay-layered-front.jpg",
-          "source_registered_model_sha256": "777f0187a3346d6420f2ec08f69f438e36a1a63abc1c65e343e7aff770872dec"
-        },
-        "three": {
-          "model": "assets/layered-three.png",
-          "overlay": "assets/overlay-layered-three.jpg",
-          "source_registered_model_sha256": "76b6f112023c581ee4090fff110d65cc2d15fa63d4d91e0193566692de4e11f7"
-        }
-      },
-      "note": "Experimental broad slabs; flatter crown and low fringe remain off"
-    },
-    "clean": {
-      "label": "Cleaned v22",
-      "source_glb_sha256": "23d264a55353ad82f310762bc8abe16fa6dca453bf967f7be3c3aad63cebd6f0",
-      "views": {
-        "front": {
-          "model": "assets/clean-front.png",
-          "overlay": "assets/overlay-clean-front.jpg",
-          "source_registered_model_sha256": "baff67e3539d701378153ae4b3d2d76b43e42d0e221c67baf1d1fe892a99ba07"
-        },
-        "three": {
-          "model": "assets/clean-three.png",
-          "overlay": "assets/overlay-clean-three.jpg",
-          "source_registered_model_sha256": "aa4c87a5283a5aa20260d5f75a57512ba01103fb9d669a42c8cd29cb0b96d534"
-        }
-      },
-      "note": "Smoothed v22 boundaries; broad locks preserved, temple/nape seams remain"
-    },
-    "volume": {
-      "label": "Volume locks",
-      "source_glb_sha256": "294eb6ed0902415cf3ceddd7686ff4f2b21bb4904ab534b371a859f03a163bfa",
-      "views": {
-        "front": {
-          "model": "assets/volume-front.png",
-          "overlay": "assets/overlay-volume-front.jpg",
-          "source_registered_model_sha256": "8a035745169f89ecb9cab8ba3086204855d1219b12515a440ea5ed1e37c73424"
-        },
-        "three": {
-          "model": "assets/volume-three.png",
-          "overlay": "assets/overlay-volume-three.jpg",
-          "source_registered_model_sha256": "25660dfb449033f7e37192a8bd887b6417db29058b130f4068cbb5a0069d02de"
-        }
-      },
-      "note": "Rounded solid locks; detached cheek fragments removed, minor side/nape seams remain"
+      "note": "Restored viewer default"
     }
   },
   "crop": {

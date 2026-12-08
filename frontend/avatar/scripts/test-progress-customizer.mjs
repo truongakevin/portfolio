@@ -42,3 +42,13 @@ test('experimental hair returns after removing a hat while the fitted baseline i
  s.accessories=['beanie'];c.apply(s);assert.equal(c.state.slots.hair,'lab_shell');assert.equal(shell.visible,false);assert.equal(f.objects.hair_messy.visible,true);
  s.accessories=[];c.apply(s);assert.equal(shell.visible,true);assert.equal(f.objects.hair_messy.visible,false);
 });
+
+test('selected hairstyle menu rejects removed saved styles while retaining bald and fitted hat fallback',()=>{
+ const f=fixture();
+ for(const name of ['lab_volume','lab_curves']){const o=new THREE.Group();o.userData={mk_slot:'hair',mk_variant:name,mk_hat_fallback:'messy'};f.root.add(o);}
+ const c=createCustomizer(f.root,{hairVariants:['lab_volume','lab_curves','messy']});
+ assert.deepEqual([...c.slots.get('hair').keys()],['lab_volume','lab_curves','messy']);
+ const look=c.snapshot();look.slots.hair='crop';assert.equal(c.apply(look).slots.hair,'messy');assert.equal(f.objects.hair_crop.visible,false);
+ look.slots.hair=null;assert.equal(c.apply(look).slots.hair,null);assert.equal(f.objects.hair_messy.visible,false);
+ look.slots.hair='lab_volume';look.accessories=['beanie'];assert.equal(c.apply(look).slots.hair,'lab_volume');assert.equal(f.objects.hair_messy.visible,true);
+});

@@ -153,3 +153,9 @@ Rollback: restore prior currentreleasehair-volume-1 and remove only the new
 avatar-main.conf include from /etc/nginx/sites-available/kevinatruong.com, test
 Nginx thenreload. Previousvhost backup is under
 /srv/kevin/backups/avatar-consolidation-20261207/. Uploadedmodelstores unchanged.
+
+Releaseavatar-four-hair-1 limits quickbuttons and Customize to Bald,Volume locks,
+Curve clumps,V9 original; comparisondata has the same4choices. Source model
+bytes/history unchanged. Removed imported/saved hairchoices normalize to an
+available default, while fittedV9 hatfallback remains usable. Sixcustomizer
+tests pass, including filteredsavedchoice andhatfallback; all3menus verifiedlive.

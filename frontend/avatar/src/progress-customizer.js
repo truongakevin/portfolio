@@ -11,7 +11,7 @@ export const EXPRESSION_PRESETS=Object.freeze({
 });
 const EXPRESSION_LABELS={neutral:'Neutral',tired:'Tired',happy:'Happy',grin:'Grin',sad:'Sad',angry:'Angry',surprised:'Surprised',wink:'Wink',blink:'Blink'};
 
-export function createCustomizer(model){
+export function createCustomizer(model,{hairVariants=null}={}){
   const tagged=[],groups=new Map(),materials=new Map(),morphs=new Map();
   model.traverse(object=>{
     const meta=object.userData||{},slot=meta.mk_slot,variant=meta.mk_variant;
@@ -33,6 +33,9 @@ export function createCustomizer(model){
       morphs.get(name).push({object,index});
     }
   });
+  if(hairVariants&&groups.has('hair')){
+    const available=groups.get('hair');groups.set('hair',new Map(hairVariants.filter(key=>available.has(key)).map(key=>[key,available.get(key)])));
+  }
   const supported=tagged.some(x=>Object.hasOwn(SLOT_LABELS,x.slot));
   const defaults={slots:{},accessories:[],colors:{},morphs:{},expression:'neutral'};
   for(const slot of Object.keys(SLOT_LABELS)){

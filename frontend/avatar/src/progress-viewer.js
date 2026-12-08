@@ -184,9 +184,8 @@ function customizerChanged(state,userChange=false){
 function renderHairComparison(){
   const card=$('#hairComparison'),choices=$('#hairChoices');if(!card||!choices)return;
   const c=active?.customizer,variants=c?.slots?.get('hair');
-  card.hidden=!sourceMatches()||!variants?.has('v10');if(card.hidden){choices.replaceChildren();return;}
-  const labels={messy:'V9 original',v10:'V10 experiment',lab_shell:'Sculpted shell',lab_curves:'Curve clumps',lab_reshape:'Reshaped V9',lab_refined:'Improved reshape',lab_scratch:'Reference traced',lab_hull:'Two-view volume',lab_codex:'Codex v22 hair',lab_connected:'Connected sculpt',lab_layered:'Layered locks',lab_clean:'Cleaned v22',lab_volume:'Volume locks'};
-  const options=Object.entries(labels).filter(([key])=>variants.has(key));options.push([null,'Bald']);choices.classList.toggle('many',options.length>6);
+  card.hidden=!sourceMatches()||!variants?.has('lab_volume');if(card.hidden){choices.replaceChildren();return;}
+  const options=[[null,'Bald'],['lab_volume','Volume locks'],['lab_curves','Curve clumps'],['messy','V9 original']].filter(([key])=>key===null||variants.has(key));choices.classList.remove('many');
   const note=$('#hairComparisonNote');if(note)note.hidden=!(variants.get(c.state.slots.hair)?.records.some(r=>r.hatFallback)&&c.state.accessories.some(x=>['beanie','buckethat'].includes(x)));
   choices.replaceChildren(...options.map(([key,label])=>{
     const el=button(label,key??'bald','data-hairstyle',()=>{
@@ -228,7 +227,7 @@ async function prepareEntry(item,serial,signal){
   const gltf=await loader.parseAsync(await response.arrayBuffer(),new URL('.',url).href);
   if(!gltf.scene)throw Error('The GLB contains no scene.');
   const model=gltf.scene;
-  const customizer=customizationEnabled?createCustomizer(model):null;
+  const customizer=customizationEnabled?createCustomizer(model,{hairVariants:['lab_volume','lab_curves','messy']}):null;
   model.updateMatrixWorld(true);
   const bounds=customizer?.supported?visibleBounds(model):new THREE.Box3().setFromObject(model,true),size=bounds.getSize(new THREE.Vector3());
   if(bounds.isEmpty()||![size.x,size.y,size.z].every(Number.isFinite)||Math.max(size.x,size.y,size.z)<=.00001){dispose(model);throw Error('The model has no usable visible bounds.');}
