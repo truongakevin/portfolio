@@ -111,8 +111,8 @@ def brush_pose(t):
  for side,s in [('L',1),('R',-1)]:
   direction('thigh.'+side,(s*.03,0,-1));direction('shin.'+side,(0,0,-1))
  head=rig.pose.bones['head'];mouth=head.matrix@head.bone.matrix_local.inverted()@MOUTH
- scrub=.022*S(16)*(1-spit)
- wrist=mouth+Vector((-.085+scrub,-.025,-.075-.07*spit))
+ scrub=.013*S(12)*(1-spit)
+ wrist=mouth+Vector((-.085+scrub,-.025,-.075+.012*spit))
  reach('R',wrist,(-1,.1,-.6),(.62,-.15,.55))
  reach('L',(.15,-.14-.03*spit,.455),(1,.35,-.4),(-.1,-1,-.2))
  direction('fingers.R',(.55,-.5,.1));direction('fingers.L',(0,-1,-.35))
@@ -180,10 +180,18 @@ choose_sleep_root()
 metadata={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'units':'meters in authored GLB; integration scales uniformly to room','axes':{'up':'+Y','standing_front':'+Z','sleep_head_toward':'-Z','sleep_face':'+Y'},'activities':{}}
 for name,duration in DURATIONS.items():
  action=bpy.data.actions.new(name);rig.animation_data.action=action
- frames=int(duration*24)
- for frame in range(0,frames+1,2):
-  rig.animation_data.action=None;scene.frame_set(frame);pose(name,frame/frames);rig.animation_data.action=action
-  for p in rig.pose.bones:p.keyframe_insert('rotation_quaternion',frame=frame,group=p.name)
+ frames=int(duration*24);previous={}
+ for frame in range(0,frames+1,1 if name=='BrushTeeth' else 2):
+  rig.animation_data.action=None;scene.frame_set(frame);pose(name,frame/frames)
+  # q and -q are the same rotation, but interpolating across a sign flip swings the limb
+  # through a wrong orientation for a frame. Keep each key in the previous key's hemisphere.
+  turned={}
+  for p in rig.pose.bones:
+   q=p.rotation_quaternion.copy()
+   if p.name in previous:q.make_compatible(previous[p.name])
+   turned[p.name]=previous[p.name]=q
+  rig.animation_data.action=action
+  for p in rig.pose.bones:p.rotation_quaternion=turned[p.name];p.keyframe_insert('rotation_quaternion',frame=frame,group=p.name)
  track=rig.animation_data.nla_tracks.new();track.name=name;strip=track.strips.new(name,0,action);strip.name=name;track.mute=True
  pose(name,0)
  dg=bpy.context.evaluated_depsgraph_get();points=[]
