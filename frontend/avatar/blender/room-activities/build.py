@@ -206,9 +206,9 @@ def make_blanket():
   for j in range(nz-1):
    a=i*nz+j;faces.append((a,a+1,a+nz+1,a+nz));band.append(1 if j*dz<.075 else 0)
  mesh=bpy.data.meshes.new('sleep_blanket');mesh.from_pydata(verts,[],faces);mesh.update()
- for name,color in [('blanket',(.105,.150,.255,1)),('blanket_fold',(.66,.63,.57,1))]:
+ for name,color in [('blanket',(.0976,.1046,.1170,1)),('blanket_fold',(.1590,.1683,.1812,1))]:
   m=bpy.data.materials.new(name);m.use_nodes=True;bsdf=m.node_tree.nodes['Principled BSDF']
-  bsdf.inputs['Base Color'].default_value=color;bsdf.inputs['Roughness'].default_value=.95;m.diffuse_color=color;m.use_backface_culling=False
+  bsdf.inputs['Base Color'].default_value=color;bsdf.inputs['Roughness'].default_value=.95;m.diffuse_color=color;bsdf.inputs['Roughness'].default_value=1;m.use_backface_culling=False
   mesh.materials.append(m)
  for p,k in zip(mesh.polygons,band):p.material_index=k;p.use_smooth=True
  o=bpy.data.objects.new('sleep_blanket',mesh);bpy.context.scene.collection.objects.link(o)
