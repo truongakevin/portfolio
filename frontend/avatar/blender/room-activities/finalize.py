@@ -5,9 +5,9 @@ P=Path('/tmp/room-avatar-activities/room-avatar.glb');raw=P.read_bytes();n=struc
 def acc(vals):
  b.extend(b'\0'*(-len(b)%4));off=len(b);b.extend(struct.pack('<'+'f'*len(vals),*vals));vi=len(d['bufferViews']);d['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':len(vals)*4});ai=len(d['accessors']);d['accessors'].append({'bufferView':vi,'componentType':5126,'count':len(vals),'type':'SCALAR','min':[min(vals)],'max':[max(vals)]});return ai
 for a in d['animations']:
- duration={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8,'BrushTeeth':8}[a['name']];weights=[0.]*count
+ duration={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8,'BrushTeeth':8,'Shower':8}[a['name']];weights=[0.]*count
  bi=names.index('Blink')
- if a['name']=='Sleep':
+ if a['name'] in ('Sleep','Shower'):
   weights[bi]=1;times=[0,duration];frames=weights*2
  else:
   # Occasional quick blinks (about 0.15 s each), at loop-safe times.
@@ -17,5 +17,5 @@ for a in d['animations']:
     w=[0.]*count;w[bi]=v;times.append(c+dt);frames+=w
   times.append(float(duration));frames+=list(weights)
  sampler=len(a['samplers']);a['samplers'].append({'input':acc(times),'output':acc(frames),'interpolation':'LINEAR'});a['channels'].append({'sampler':sampler,'target':{'node':eye,'path':'weights'}})
-d['extras']={'roomAvatar':{'up':'+Y','forward':'+Z','sleepClipContainsLyingRotation':True,'standingHeight':.98,'contactAnchors':{'Sleep':[.038,-.247,-.396],'DeskWork':[0,.235,0],'LoungePhone':[0,.235,.085],'ToiletSit':[0,.235,0],'CouchTV':[0,.235,.036],'BrushTeeth':[0,0,0]}}}
+d['extras']={'roomAvatar':{'up':'+Y','forward':'+Z','sleepClipContainsLyingRotation':True,'standingHeight':.98,'contactAnchors':{'Sleep':[.038,-.247,-.396],'DeskWork':[0,.235,0],'LoungePhone':[0,.235,.085],'ToiletSit':[0,.235,0],'CouchTV':[0,.235,.036],'BrushTeeth':[0,0,0],'Shower':[0,0,0]}}}
 d['buffers'][0]['byteLength']=len(b);js=json.dumps(d,separators=(',',':')).encode();js+=b' '*(-len(js)%4);b.extend(b'\0'*(-len(b)%4));ch=struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b;P.write_bytes(struct.pack('<4sII',b'glTF',2,len(ch)+12)+ch);print(hashlib.sha256(P.read_bytes()).hexdigest())

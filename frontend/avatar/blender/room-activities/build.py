@@ -1,4 +1,4 @@
-"""Selected Mini Kevin room rig, six lively activity loops in actual bone basis."""
+"""Selected Mini Kevin room rig, seven lively activity loops in actual bone basis."""
 import bpy,math,json,hashlib
 from pathlib import Path
 from mathutils import Vector,Matrix,Quaternion
@@ -7,11 +7,13 @@ SOURCE=Path('/tmp/hair-lab-layered-volume/candidate.glb')
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(SOURCE))
 rig=next(o for o in bpy.data.objects if o.type=='ARMATURE')
 # Export only authored default outfit, with all covered base surfaces hidden.
+SHOWER_MESHES={'pants_shorts','body_torso','body_upperarms','body_thighs','body_shins','body_feet'}
 meshes=[o for o in bpy.data.objects if o.type=='MESH'];hides=set()
 for o in meshes:
  if o.get('mk_default') or o.get('mk_always'):hides.update(filter(None,o.get('mk_hides','').split(',')))
 for o in meshes:
  keep=bool(o.get('mk_default') or o.get('mk_always'))and not(o.get('mk_slot')=='body' and o.get('mk_variant')in hides)
+ keep=keep or o.name in SHOWER_MESHES
  if not keep:bpy.data.objects.remove(o,do_unlink=True)
 for tr in list(rig.animation_data.nla_tracks):rig.animation_data.nla_tracks.remove(tr)
 rig.animation_data.action=None
@@ -21,7 +23,7 @@ for o in bpy.data.objects:
   if o.data.shape_keys.animation_data:o.data.shape_keys.animation_data_clear()
   for k in o.data.shape_keys.key_blocks:k.value=0
 scene=bpy.context.scene;scene.render.fps=24
-DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8,'BrushTeeth':8}
+DURATIONS={'Sleep':10,'DeskWork':8,'LoungePhone':8,'ToiletSit':8,'CouchTV':8,'BrushTeeth':8,'Shower':8}
 MOUTH=None
 rest={b.name:b.matrix_local.to_quaternion()for b in rig.data.bones}
 rest_direction={b.name:(b.tail_local-b.head_local).normalized()for b in rig.data.bones}
@@ -36,6 +38,7 @@ def reset():
 def pose(activity,t):
  reset()
  if activity=='BrushTeeth':return brush_pose(t)
+ if activity=='Shower':return shower_pose(t)
  # Big readable beats are driven through world directions (Blender: +Z up, -Y front),
  # so they cannot bend the wrong way. All terms loop seamlessly over t in [0,1].
  S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
@@ -94,13 +97,44 @@ def mouth_rest():
  o=next(o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('mouth'))
  pts=[o.matrix_world@v.co for v in o.data.vertices]
  return sum(pts,Vector())/len(pts)
-def reach(side,wrist,pole,hand_dir):
+def reach(side,wrist,pole,hand_dir,turn=None):
+ turn=turn or direction
  # Two-bone IK: place the wrist on a target, elbow bent toward the pole.
  up=rig.pose.bones['upper_arm.'+side];a=up.bone.length;b=rig.pose.bones['forearm.'+side].bone.length
  shoulder=up.head.copy();d=Vector(wrist)-shoulder;n=max(abs(a-b)+1e-4,min(d.length,a+b-1e-4));d.normalize()
  along=(a*a-b*b+n*n)/(2*n);out=math.sqrt(max(0,a*a-along*along))
  p=Vector(pole);p=(p-d*p.dot(d)).normalized();elbow=shoulder+d*along+p*out
- direction('upper_arm.'+side,elbow-shoulder);direction('forearm.'+side,shoulder+d*n-elbow);direction('hand.'+side,hand_dir)
+ turn('upper_arm.'+side,elbow-shoulder);turn('forearm.'+side,shoulder+d*n-elbow);turn('hand.'+side,hand_dir)
+def aim(name,v):
+ # Swing from where the parent already carries the bone, so raised arms keep a stable twist.
+ p=rig.pose.bones[name];p.rotation_quaternion=(1,0,0,0);bpy.context.view_layer.update()
+ carried=p.matrix.to_quaternion();current=(p.tail-p.head).normalized()
+ wanted=current.rotation_difference(Vector(v).normalized())@carried
+ p.rotation_quaternion=carried.inverted()@wanted;bpy.context.view_layer.update()
+def shower_pose(t):
+ """Under the shower: lather the hair, tip back to rinse, then wash chest and shoulder."""
+ S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
+ def window(a,b,e=.17):
+  step=lambda v:0 if v<=0 else 1 if v>=1 else v*v*(3-2*v)
+  return max(step((x-a)/e+.5)*step((b-x)/e+.5)for x in (t-1,t,t+1))
+ lather=window(0,.48);rinse=window(.48,.72);wash=max(0,1-lather-rinse)
+ lean=.17*rinse-.04*wash
+ sway=.06*S(2)
+ direction('spine',(sway*.5,lean*.5,1));direction('chest',(sway,lean,1));direction('neck',(sway*.5,lean*1.2-.02,1))
+ direction('head',(.07*S(4)*lather+.05*S(2),lean*1.6-.05*lather,1))
+ for side,s in [('L',1),('R',-1)]:
+  direction('thigh.'+side,(s*.05,0,-1));direction('shin.'+side,(0,0,-1))
+ chest=rig.pose.bones['chest'].head
+ for side,s in [('L',1),('R',-1)]:
+  ph=0 if side=='L' else .5
+  hair=Vector((s*.20,-.085+.015*math.cos(2*math.pi*(7*t+ph)),.655+.015*S(7,ph)))
+  front=Vector((s*.105,-.13,.40+.02*S(5,ph)))
+  if side=='R':rub=Vector((.02+.035*S(6),-.185,.46+.022*S(6,.25)))
+  else:rub=Vector((.15,-.07,.37))
+  wrist=hair*lather+front*rinse+rub*wash
+  hand=Vector((-s*.25,-.15,1))*lather+Vector((-s*.7,-.3,.4))*rinse+Vector((-s*.8,-.3,.15))*wash
+  reach(side,wrist,(s,.25,-.55),hand,aim)
+  aim('fingers.'+side,Vector((-s*.5,-.2,.8))*lather+Vector((-s*.8,-.3,0))*(1-lather))
 def brush_pose(t):
  """Standing on a step stool at the vanity: scrub, glance side to side, lean in to spit."""
  S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
@@ -181,7 +215,7 @@ metadata={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'units
 for name,duration in DURATIONS.items():
  action=bpy.data.actions.new(name);rig.animation_data.action=action
  frames=int(duration*24);previous={}
- for frame in range(0,frames+1,1 if name=='BrushTeeth' else 2):
+ for frame in range(0,frames+1,1 if name in ('BrushTeeth','Shower') else 2):
   rig.animation_data.action=None;scene.frame_set(frame);pose(name,frame/frames)
   # q and -q are the same rotation, but interpolating across a sign flip swings the limb
   # through a wrong orientation for a frame. Keep each key in the previous key's hemisphere.
@@ -199,7 +233,7 @@ for name,duration in DURATIONS.items():
   ev=o.evaluated_get(dg);me=ev.to_mesh();points.extend(ev.matrix_world@v.co for v in me.vertices);ev.to_mesh_clear()
  def gl(v):return [v.x,v.z,-v.y]
  bounds={'min':[min(gl(v)[i]for v in points)for i in range(3)],'max':[max(gl(v)[i]for v in points)for i in range(3)]}
- seat=[0,0,0]if name=='BrushTeeth'else[0,.235,0]if name!='Sleep'else[0,-.080,-.36]
+ seat=[0,0,0]if name in ('BrushTeeth','Shower')else[0,.235,0]if name!='Sleep'else[0,-.080,-.36]
  metadata['activities'][name]={'duration':duration,'contactAnchor':seat,'contact':'seat center under hips'if name!='Sleep'else'mattress body-back contact, longitudinal center','bounds':bounds,'hands':{side:gl(rig.pose.bones['hand.'+side].head)for side in ['L','R']}}
 rig.animation_data.action=None
 for tr in rig.animation_data.nla_tracks:tr.mute=False
