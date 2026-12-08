@@ -137,40 +137,41 @@ def shower_pose(t):
   reach(side,wrist,(s,.25,-.55),hand,aim)
   aim('fingers.'+side,Vector((-s*.5,-.2,.8))*lather+Vector((-s*.8,-.3,0))*(1-lather))
 def toilet_pose(t):
- """Think with chin in hand, strain, sag back in relief, then pull some toilet paper."""
+ """Scroll a phone and swing the legs, laugh at something, then pull some toilet paper."""
  S=lambda k,ph=0:math.sin(2*math.pi*(k*t+ph))
  def window(a,b,e=.09):
   step=lambda v:0 if v<=0 else 1 if v>=1 else v*v*(3-2*v)
   return max(step((x-a)/e+.5)*step((b-x)/e+.5)for x in (t-1,t,t+1))
- strain=window(.30,.50);relief=window(.50,.67);paper=window(.67,.93,.08);think=max(0,1-strain-relief-paper)
- shake=S(48)*strain
- lean=-.26*think-.40*strain+.24*relief-.14*paper
- direction('spine',(.012*shake,lean*.8,1));direction('chest',(.02*shake,lean,1))
- direction('neck',(0,lean*.7+.18*relief,1))
- tilt=.16*think*S(2,.1)+.12*paper
- direction('head',(tilt,-.20*think-.38*strain+.42*relief-.30*paper,1))
+ paper=window(.67,.93,.08);laugh=window(.34,.46,.08)
+ lean=(-.10+.26*laugh+.02*laugh*S(30))*(1-paper)-.14*paper
+ direction('spine',(0,lean*.8,1));direction('chest',(.025*S(5)*(1-paper),lean,1))
+ direction('neck',(0,lean*.6-.12*(1-laugh)*(1-paper),1))
+ direction('head',(.10*S(2,.1)*(1-paper)+.12*paper,(-.32+.55*laugh+.05*laugh*S(30,.2))*(1-paper)-.30*paper,1))
  for side,s in [('L',1),('R',-1)]:
-  tap=max(0,S(14,0 if side=='L' else .5))*think
-  swing=S(5,0 if side=='L' else .5)*relief
-  direction('thigh.'+side,(s*(.10+.05*relief),-1,-.015+.10*strain))
-  direction('shin.'+side,(s*.025,.04+.22*strain-.30*swing,-1))
-  direction('foot.'+side,(s*.05,-1,-.20+.28*tap+.25*strain))
- head=rig.pose.bones['head'];chin=head.matrix@head.bone.matrix_local.inverted()@MOUTH
+  # Legs take turns kicking out, wider while laughing, and settle for the paper.
+  swing=.5+.5*S(9,0 if side=='L' else .5)
+  kick=swing*swing*(1.0+.3*laugh)*(1-.85*paper)
+  direction('thigh.'+side,(s*.10,-1,-.015+.07*kick))
+  direction('shin.'+side,(s*.025,.12-1.05*kick,-1))
+  direction('foot.'+side,(s*.05,-1,-.35+.75*kick))
+ arms=[bone+'.'+side for side in 'LR' for bone in ('upper_arm','forearm','hand','fingers')]
+ # Phone hold: the same arm directions as the lounge chair, so the phone sits the same way.
+ for side,s in [('L',1),('R',-1)]:
+  direction('upper_arm.'+side,(s*.10,-.42,-.90));direction('forearm.'+side,(-s*.56,-.68,.46));direction('hand.'+side,(-s*.40,-.50,.76))
+  direction('fingers.'+side,(-s*.60,-.45,.66))
+ rot('fingertips.R',X,.06+.40*max(0.,S(14))*(1-laugh));rot('fingers.R',X,.05*S(14,.1))
+ if paper<1e-6:return
+ phone={n:rig.pose.bones[n].rotation_quaternion.copy()for n in arms}
  pull=.5-.5*math.cos(2*math.pi*max(0,min(1,(t-.72)/.18))*2)
  for side,s in [('L',1),('R',-1)]:
-  knee=Vector((s*.085,-.15,.355))
-  fist=Vector((s*(.055+.006*shake),-.165,.385+.006*shake))
-  loose=Vector((s*.19,-.02,.33))
-  if side=='R':
-   rest=chin+Vector((-.055,-.012,-.07+.006*S(6)));rest_hand=(.60,-.12,.55)
-   sheet=Vector((-.015-.12*pull,-.185,.43-.05*pull));pole=(-1,.15,-.6)
-  else:
-   rest=knee;rest_hand=(-.25,-.8,-.35)
-   sheet=Vector((.085,-.17,.43));pole=(1,.2,-.5)
-  wrist=rest*think+fist*strain+loose*relief+sheet*paper
-  hand=Vector(rest_hand)*think+Vector((-s*.5,-.8,.1))*strain+Vector((s*.1,-.2,-1))*relief+Vector((-s*.65,-.65,.1))*paper
-  reach(side,wrist,pole,hand,aim)
-  aim('fingers.'+side,Vector((-s*.2,-.5,-.8))*(1-paper)+Vector((-s*.7,-.6,-.1))*paper)
+  if side=='R':sheet=Vector((-.015-.12*pull,-.185,.43-.05*pull));pole=(-1,.15,-.6)
+  else:sheet=Vector((.085,-.17,.43));pole=(1,.2,-.5)
+  reach(side,sheet,pole,(-s*.65,-.65,.1),aim)
+  aim('fingers.'+side,(-s*.7,-.6,-.1))
+ for n in arms:
+  q=rig.pose.bones[n].rotation_quaternion.copy();q.make_compatible(phone[n])
+  rig.pose.bones[n].rotation_quaternion=phone[n].slerp(q,paper)
+ bpy.context.view_layer.update()
 def make_blanket():
  """A blanket draped over the sleeping pose: the envelope of the body across the whole loop,
  resting just above the puffy duvet (model y -0.137), open above the shoulders."""

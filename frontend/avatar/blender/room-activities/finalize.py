@@ -9,14 +9,10 @@ for a in d['animations']:
  bi=names.index('Blink')
  if a['name'] in ('Sleep','Shower'):
   weights[bi]=1;times=[0,duration];frames=weights*2
- elif a['name']=='ToiletSit':
-  times=[];frames=[]
-  for at,v in [(0,0),(1.9,0),(1.96,1),(2.05,0),(3.7,0),(3.9,1),(7.6,1),(7.9,0),(10.2,0),(10.26,1),(10.35,0),(12,0)]:
-   w=[0.]*count;w[bi]=v;times.append(float(at));frames+=w
  else:
   # Occasional quick blinks (about 0.15 s each), at loop-safe times.
   times=[0.];frames=list(weights)
-  for c in {'DeskWork':[1.4,4.9,5.3],'LoungePhone':[2.2,6.1],'CouchTV':[1.8,4.4,7.0],'BrushTeeth':[1.3,3.9,5.6]}[a['name']]:
+  for c in {'DeskWork':[1.4,4.9,5.3],'LoungePhone':[2.2,6.1],'ToiletSit':[1.9,3.6,7.4,10.4],'CouchTV':[1.8,4.4,7.0],'BrushTeeth':[1.3,3.9,5.6]}[a['name']]:
    for dt,v in [(-.06,0),(0,1),(.09,0)]:
     w=[0.]*count;w[bi]=v;times.append(c+dt);frames+=w
   times.append(float(duration));frames+=list(weights)
