@@ -17,5 +17,5 @@ for a in d['animations']:
     w=[0.]*count;w[bi]=v;times.append(c+dt);frames+=w
   times.append(float(duration));frames+=list(weights)
  sampler=len(a['samplers']);a['samplers'].append({'input':acc(times),'output':acc(frames),'interpolation':'LINEAR'});a['channels'].append({'sampler':sampler,'target':{'node':eye,'path':'weights'}})
-d['extras']={'roomAvatar':{'up':'+Y','forward':'+Z','sleepClipContainsLyingRotation':True,'standingHeight':.98,'contactAnchors':{'Sleep':[0,-.146,-.36],'DeskWork':[0,.235,0],'LoungePhone':[0,.235,0],'ToiletSit':[0,.235,0]}}}
+d['extras']={'roomAvatar':{'up':'+Y','forward':'+Z','sleepClipContainsLyingRotation':True,'standingHeight':.98,'contactAnchors':{'Sleep':[.038,-.247,-.396],'DeskWork':[0,.235,0],'LoungePhone':[0,.235,0],'ToiletSit':[0,.235,0]}}}
 d['buffers'][0]['byteLength']=len(b);js=json.dumps(d,separators=(',',':')).encode();js+=b' '*(-len(js)%4);b.extend(b'\0'*(-len(b)%4));ch=struct.pack('<II',len(js),0x4e4f534a)+js+struct.pack('<II',len(b),0x004e4942)+b;P.write_bytes(struct.pack('<4sII',b'glTF',2,len(ch)+12)+ch);print(hashlib.sha256(P.read_bytes()).hexdigest())

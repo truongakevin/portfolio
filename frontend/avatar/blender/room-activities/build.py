@@ -48,14 +48,21 @@ def pose(activity,t):
  # Upright body directions. Sleep whole-rig orientation is applied last.
  lean=(-.04+.24*stretch if activity=='DeskWork' else .28+laugh*(.14+.08*S(16)) if activity=='LoungePhone' else -.22*hunch)
  direction('spine',(0,lean,1));direction('chest',(0,lean,1))
- if activity=='Sleep':direction('neck',(0,-.65,1));direction('head',(0,-.65,1))
+ if activity=='Sleep':direction('spine',(0,-.10,1));direction('chest',(0,-.16,1));direction('neck',(0,-.10,1));direction('head',(0,-.06,1))
  elif activity=='LoungePhone':direction('neck',(0,-.16+.22*laugh,1));direction('head',(0,-.16+.22*laugh,1))
  elif activity=='DeskWork':direction('head',(0,-.12+.30*stretch,1))
  for side,s in [('L',1),('R',-1)]:
   if activity=='Sleep':
-   k=knee if side=='L' else 0
-   direction('thigh.'+side,mix((s*.045,-.02,-1),(s*.07,-.62,-.78),k));direction('shin.'+side,mix((0,.04,-1),(0,.55,-.84),k));direction('foot.'+side,(0,-1,-.35))
-   direction('upper_arm.'+side,(s*.15,-.06,-1));direction('forearm.'+side,(-s*.15,-.08,-1));direction('hand.'+side,(-s*.05,-.1,-1))
+   # Side sleeper (left side down, applied by the root rotation): knees drawn up and
+   # staggered, bottom (left) forearm up by the face, top (right) arm draped forward.
+   if side=='L':
+    direction('thigh.L',(.02,-.70,-.71));direction('shin.L',(0,.42,-.91))
+    direction('upper_arm.L',(.04,-.88,-.47));direction('forearm.L',(-.05,-.35,.94));direction('hand.L',(-.05,-.2,1))
+   else:
+    k=knee
+    direction('thigh.R',mix((-.02,-.86,-.51),(-.02,-.98,-.18),k));direction('shin.R',mix((0,.30,-.95),(0,.62,-.78),k))
+    direction('upper_arm.R',(-.10,-.55,-.83));direction('forearm.R',(.05,-.97,-.22));direction('hand.R',(.05,-.9,-.42))
+   direction('foot.'+side,(0,-1,-.25))
   else:
    spread=.10 if activity=='ToiletSit' else .03
    kick=.26*(.5+.5*S(6))if(activity=='LoungePhone'and side=='L')else 0
@@ -69,9 +76,22 @@ def pose(activity,t):
     direction('upper_arm.'+side,(s*.08,-.35,-.94));direction('forearm.'+side,(-s*.18,-.9,-.6));direction('hand.'+side,(0,-1,-.12))
   direction('fingers.'+side,(-s*.35,-.82,.12)if activity=='LoungePhone'else(0,-1,-.06)if activity=='DeskWork'else(0,-.1,-1))
  motion(activity,t)
- if activity=='Sleep':rig.pose.bones['root'].rotation_quaternion=Quaternion((1,0,0),-math.pi/2)
+ if activity=='Sleep':rig.pose.bones['root'].rotation_quaternion=SLEEP_ROOT
  bpy.context.view_layer.update()
 X,Y,Z=(1,0,0),(0,1,0),(0,0,1)
+def side_root(sign):
+ r0=rig.data.bones['root'].matrix_local.to_quaternion();l0=Quaternion((1,0,0),-math.pi/2)
+ w0=r0@l0@r0.inverted();long=w0@Vector((0,0,1))
+ return r0.inverted()@Quaternion(long,sign*math.pi/2)@w0@r0
+def choose_sleep_root():
+ # Pick the roll that puts Kevin's left side on the mattress (left hand lower than right).
+ global SLEEP_ROOT
+ for sign in (1,-1):
+  SLEEP_ROOT=side_root(sign);pose('Sleep',0)
+  m=rig.matrix_world;l=(m@rig.pose.bones['upper_arm.L'].head).z;r=(m@rig.pose.bones['upper_arm.R'].head).z
+  if l<r-.05:print('sleep roll sign',sign,'left shoulder',round(l,3),'right',round(r,3));return
+ raise SystemExit('no roll puts the left side down')
+SLEEP_ROOT=None
 def rot(name,axis,angle):
  # Local-axis offset layered on the base pose; children inherit it.
  if abs(angle)>1e-6:p=rig.pose.bones[name];p.rotation_quaternion=p.rotation_quaternion@Quaternion(axis,angle)
@@ -106,10 +126,11 @@ def motion(activity,t):
   rot('upper_arm.R',X,.25*bump(.58,.06));rot('forearm.R',X,.45*bump(.58,.06))
  elif activity=='Sleep':
   rot('chest',X,.065*S(4));rot('spine',X,.03*S(4,.1))
-  rot('head',Y,.28*S(1));rot('head',X,.03*S(4,.2))
+  rot('head',Z,.06*S(1));rot('head',X,.04*S(4,.2))
   rot('upper_arm.R',Z,.22*bump(.35,.06));rot('forearm.R',X,.25*bump(.35,.06))
   rot('hand.L',X,.25*bump(.78,.04))
 
+choose_sleep_root()
 metadata={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),'units':'meters in authored GLB; integration scales uniformly to room','axes':{'up':'+Y','standing_front':'+Z','sleep_head_toward':'-Z','sleep_face':'+Y'},'activities':{}}
 for name,duration in DURATIONS.items():
  action=bpy.data.actions.new(name);rig.animation_data.action=action

@@ -14,5 +14,5 @@ for name,duration in [('Sleep',10),('DeskWork',8),('LoungePhone',8),('ToiletSit'
    ev=o.evaluated_get(dg);me=ev.to_mesh();points.extend(gl(ev.matrix_world@v.co)for v in me.vertices);ev.to_mesh_clear()
   assert all(math.isfinite(x)for p in points for x in p)
   samples.append({'phase':t,'bounds':{'min':[min(p[i]for p in points)for i in range(3)],'max':[max(p[i]for p in points)for i in range(3)]},'hips':gl(rig.pose.bones['hips'].head),'hands':{s:gl(rig.pose.bones['hand.'+s].head)for s in ['L','R']},'feet':{s:gl(rig.pose.bones['foot.'+s].head)for s in ['L','R']}})
- report['activities'][name]={'duration':duration,'contactAnchor':[0,-.146,-.36]if name=='Sleep'else[0,.235,0],'contact':'body-back mattress plane'if name=='Sleep'else'underside of pants beneath hips','samples':samples}
+ report['activities'][name]={'duration':duration,'contactAnchor':[.038,-.247,-.396]if name=='Sleep'else[0,.235,0],'contact':'left-side mattress plane'if name=='Sleep'else'underside of pants beneath hips','samples':samples}
 (OUT/'metadata.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
