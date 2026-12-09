@@ -3,19 +3,22 @@ import bpy,math,json,hashlib
 from pathlib import Path
 from mathutils import Vector,Matrix,Quaternion
 OUT=Path('/tmp/room-avatar-activities');OUT.mkdir(exist_ok=True)
-# Kept beside this script: the lab output it came from lived in /tmp.
+# Kept beside this script, made from a studio export by trim_source.py.
 SOURCE=Path(__file__).resolve().with_name('source.glb')
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(SOURCE))
 rig=next(o for o in bpy.data.objects if o.type=='ARMATURE')
-# Export only authored default outfit, with all covered base surfaces hidden.
-SHOWER_MESHES={'pants_shorts','body_torso','body_upperarms','body_thighs','body_shins','body_feet'}
-meshes=[o for o in bpy.data.objects if o.type=='MESH'];hides=set()
+# Every outfit, face and accessory ships, so minime can wear whatever the studio
+# shows. "worn" is the default look, used to drape the blanket and measure poses.
+meshes=[o for o in bpy.data.objects if o.type=='MESH']
+for o in meshes:
+ if o.get('mk_slot')=='hair':o['mk_default']=1 if o.get('mk_variant')=='lab_volume' else 0
+hides=set()
 for o in meshes:
  if o.get('mk_default') or o.get('mk_always'):hides.update(filter(None,o.get('mk_hides','').split(',')))
+worn={o.name for o in meshes if(o.get('mk_default') or o.get('mk_always'))and not(o.get('mk_slot')=='body' and o.get('mk_variant')in hides)}
 for o in meshes:
- keep=bool(o.get('mk_default') or o.get('mk_always'))and not(o.get('mk_slot')=='body' and o.get('mk_variant')in hides)
- keep=keep or o.name in SHOWER_MESHES
- if not keep:bpy.data.objects.remove(o,do_unlink=True)
+ if not o.get('mk_slot'):bpy.data.objects.remove(o,do_unlink=True)
+if not rig.animation_data:rig.animation_data_create()
 for tr in list(rig.animation_data.nla_tracks):rig.animation_data.nla_tracks.remove(tr)
 rig.animation_data.action=None
 for a in list(bpy.data.actions):bpy.data.actions.remove(a)
@@ -183,7 +186,7 @@ def make_blanket():
  for k in range(20):
   pose('Sleep',k/20);dg=bpy.context.evaluated_depsgraph_get()
   for o in bpy.data.objects:
-   if o.type!='MESH' or o.name.startswith(skip) or o.name.startswith('Icosphere'):continue
+   if o.type!='MESH' or o.name not in worn or o.name.startswith(skip):continue
    ev=o.evaluated_get(dg);me=ev.to_mesh()
    for v in me.vertices:
     w=ev.matrix_world@v.co;x,y,z=w.x,w.z,-w.y
@@ -302,7 +305,7 @@ for name,duration in DURATIONS.items():
  track=rig.animation_data.nla_tracks.new();track.name=name;strip=track.strips.new(name,0,action);strip.name=name;track.mute=True
  pose(name,0)
  dg=bpy.context.evaluated_depsgraph_get();points=[]
- for o in [o for o in bpy.data.objects if o.type=='MESH']:
+ for o in [o for o in bpy.data.objects if o.type=='MESH' and o.name in worn]:
   ev=o.evaluated_get(dg);me=ev.to_mesh();points.extend(ev.matrix_world@v.co for v in me.vertices);ev.to_mesh_clear()
  def gl(v):return [v.x,v.z,-v.y]
  bounds={'min':[min(gl(v)[i]for v in points)for i in range(3)],'max':[max(gl(v)[i]for v in points)for i in range(3)]}

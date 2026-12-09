@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import {createCustomizer} from './progress-customizer.js';
 import {resolveRevisionLook,updateColorOverrides,savedLookWithModelColors} from './progress-look.js';
+import {rememberWorn,shareWorn} from './share-look.js';
+shareWorn({fallbackKey:'kevin-claude-codex-avatar-default-v1'});
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
@@ -37,6 +39,7 @@ function applyExplicitLook(state){
   const next=state||JSON.parse(JSON.stringify(active.customizer.defaults));
   if(!state&&consolidated&&selectedSource==='current'&&active.customizer.slots.get('hair')?.has(document.body.dataset.defaultHair||'lab_volume'))next.slots.hair=document.body.dataset.defaultHair||'lab_volume';
   customizationState=active.customizer.apply(next);
+  if(selectedSource==='current')rememberWorn(customizationState,colorOverrides);
 }
 const cache=new Map(),clock=new THREE.Clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -174,6 +177,7 @@ function customizerChanged(state,userChange=false){
   if(!sourceMatches())return;
   if(userChange&&active?.customizer?.supported)colorOverrides=updateColorOverrides(colorOverrides,customizationState,state,active.customizer.defaults);
   customizationState=state;
+  if(userChange&&selectedSource==='current')rememberWorn(state,colorOverrides);
   if(active?.customizer?.supported){
     stage.dataset.customization=JSON.stringify(active.customizer.snapshot());
     const visible=[];active.model.traverseVisible(node=>{if(node.userData.mk_slot)visible.push(node.userData.mk_slot+':'+node.userData.mk_variant);});
@@ -432,6 +436,7 @@ $('#modelColors')?.addEventListener('click',()=>{
   if(!active?.customizer?.supported)return;
   colorOverrides={};
   customizationState=active.customizer.apply(revisionLook(active.customizer));
+  if(selectedSource==='current')rememberWorn(customizationState,colorOverrides);
   const saved=savedLookWithModelColors(readDefaultLook());
   let persisted=true;
   if(saved)try{localStorage.setItem(defaultLookKey(),JSON.stringify(saved));}catch{persisted=false;}
