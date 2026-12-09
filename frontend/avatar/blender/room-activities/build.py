@@ -3,7 +3,8 @@ import bpy,math,json,hashlib
 from pathlib import Path
 from mathutils import Vector,Matrix,Quaternion
 OUT=Path('/tmp/room-avatar-activities');OUT.mkdir(exist_ok=True)
-SOURCE=Path('/tmp/hair-lab-layered-volume/candidate.glb')
+# Kept beside this script: the lab output it came from lived in /tmp.
+SOURCE=Path(__file__).resolve().with_name('source.glb')
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(SOURCE))
 rig=next(o for o in bpy.data.objects if o.type=='ARMATURE')
 # Export only authored default outfit, with all covered base surfaces hidden.
