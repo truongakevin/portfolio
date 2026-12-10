@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import {rememberWorn,shareWorn,MINIME} from '../src/share-look.js';
+import {rememberWorn,shareWorn,ME} from '../src/share-look.js';
 const store=new Map(),storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
 const sent=[];let closed=0;
 const page=hash=>({location:{hash},opener:{postMessage:(...message)=>sent.push(message)},close:()=>closed++});
 assert.equal(shareWorn({page:page(''),storage}),false);
 assert.equal(shareWorn({page:page('#share-look'),storage}),true);
-assert.deepEqual(sent.pop(),[{type:'minime-look',look:null},MINIME]);
+assert.deepEqual(sent.pop(),[{type:'me-look',look:null},ME]);
 rememberWorn({slots:{pants:'jogger'},accessories:[],morphs:{Smile:1},expression:'happy'},{MK_Hair:'#aa3300'},storage);
 shareWorn({page:page('#share-look'),storage});
 assert.deepEqual(sent.pop()[0].look,{slots:{pants:'jogger'},accessories:[],colors:{MK_Hair:'#aa3300'},morphs:{Smile:1}});

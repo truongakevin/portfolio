@@ -1,7 +1,7 @@
-// What is being worn right now, remembered so minime's "Pull from Avatar" can
+// What is being worn right now, remembered so the Me page's "Pull from Avatar" can
 // copy it. Only outfit, face and color choices; nothing else is shared.
 export const WORN_KEY='kevin-avatar-worn-look-v1';
-export const MINIME='https://personal.kevinatruong.com';
+export const ME='https://personal.kevinatruong.com';
 
 export function rememberWorn(state,colors,storage=globalThis.localStorage){
   try{
@@ -10,7 +10,7 @@ export function rememberWorn(state,colors,storage=globalThis.localStorage){
   }catch{}
 }
 
-// Opened by minime as /avatar/#share-look: hand the look to that window only.
+// Opened by the Me page as /avatar/#share-look: hand the look to that window only.
 export function shareWorn({fallbackKey,page=globalThis,storage}={}){
   if(page.location?.hash!=='#share-look'||!page.opener)return false;
   let look=null;
@@ -19,7 +19,7 @@ export function shareWorn({fallbackKey,page=globalThis,storage}={}){
     const found=JSON.parse(saved.getItem(WORN_KEY)||saved.getItem(fallbackKey));
     if(found?.slots)look={slots:found.slots,accessories:found.accessories||[],colors:found.colors||{},morphs:found.morphs||{}};
   }catch{}
-  page.opener.postMessage({type:'minime-look',look},MINIME);
+  page.opener.postMessage({type:'me-look',look},ME);
   page.close();
   return true;
 }
