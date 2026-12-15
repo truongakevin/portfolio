@@ -49,8 +49,8 @@ if(uploadHash.has('upload')){
   history.replaceState(null,'',location.pathname+location.search);
   $('#uploadPanel').showModal();
 }
-const draco=new DRACOLoader().setDecoderPath('/agent-board/viewer/draco/');
-const ktx=new KTX2Loader().setTranscoderPath('/agent-board/viewer/basis/');
+const draco=new DRACOLoader().setDecoderPath('/avatar/viewer/draco/');
+const ktx=new KTX2Loader().setTranscoderPath('/avatar/viewer/basis/');
 const loader=new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx);
 
 function status(text,error=false){ui.status.textContent=text;ui.status.classList.toggle('error',error);}
@@ -411,7 +411,7 @@ $('#uploadForm').addEventListener('submit',async event=>{
     const bytes=await new Blob([file,noteBytes]).arrayBuffer();
     const hash=await crypto.subtle.digest('SHA-256',bytes);
     const clientId=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
-    const endpoint=consolidated?manifestBase+'upload':/^\/avatar\/(?:claude(?:\/codex)?|codex)\/$/.test(location.pathname)?location.pathname.replace(/\/$/,'')+'/upload':'/agent-board/api/progress/upload';
+    const endpoint=consolidated?manifestBase+'upload':/^\/avatar\/(?:claude(?:\/codex)?|codex)\/$/.test(location.pathname)?location.pathname.replace(/\/$/,'')+'/upload':'/avatar/upload';
     const response=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream','X-Progress-Note':encodeURIComponent(note),'X-Upload-ID':clientId},body:file});
     let payload={};try{payload=await response.json();}catch{}
     if(!response.ok)throw Error(typeof payload.error==='string'?payload.error.slice(0,350):`Upload failed (HTTP ${response.status}).`);

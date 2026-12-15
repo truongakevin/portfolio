@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-DEFAULT_URL = 'https://kevinatruong.com/agent-board/api/progress/upload'
+DEFAULT_URL = 'https://kevinatruong.com/avatar/upload'
 MAX_BYTES = 32 * 1024 * 1024
 TOKEN_PATH = Path.home() / '.config/kevin-avatar-upload/token'
 

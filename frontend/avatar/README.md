@@ -17,7 +17,7 @@ store rather than copying GLBs into another deployment.
   Earlier experiments and the rejected Blender checkpoint remain accessible.
 
 Current shell source is `src/progress-viewer.js` and
-`backend/agent_board/progress-viewer.html`. Shared customization lives in
+`backend/avatar/progress-viewer.html`. Shared customization lives in
 `src/progress-customizer.js`. `public/claude-compare/` owns the comparison studies;
 `public/references/` owns the gallery. Historical builders and snapshots remain
 in this project and the original upload stores.
@@ -30,16 +30,16 @@ Use Node22 from the repository root:
 node frontend/avatar/scripts/build-progress-viewer.mjs
 node frontend/avatar/scripts/test-progress-customizer.mjs
 node frontend/avatar/scripts/test-progress-look.mjs
-python3 -m unittest discover -s backend/agent_board -p 'test*.py'
+python3 -m unittest discover -s backend/avatar -p 'test*.py'
 ```
 
 Deploy the built `dist-progress/` plus `server.py` and HTML to an immutable
 agent-board release. Its existing service uses loopback9553 and private storage
-under `/srv/kevin/data/agent-board/progress`. Nginx's maintained
+under `/srv/kevin/data/avatar/manifest.json`. Nginx's maintained
 `deployment/nginx/avatar-main.conf.template` routes the canonical root, history,
 references and comparison aliases. Render it using the three existing public
 project IDs, test Nginx, then reload. Upload routes still require scoped tokens.
-See `backend/agent_board/README.md` for service operation and rollback.
+See `backend/avatar/README.md` for service operation and rollback.
 
 Older `/avatar/claude/`, `/avatar/codex/` and `/avatar/claude/codex/` URLs remain
 compatible. `/avatar/compare/` now opens the latest hair study. Old comparison
